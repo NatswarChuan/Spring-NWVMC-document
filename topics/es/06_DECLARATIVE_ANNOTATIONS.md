@@ -1,8 +1,8 @@
-# 06. Especificación Completa de las 60 Anotaciones Declarativas (`0.1.0`)
+# 06. Especificación Completa de las 60 Anotaciones Declarativas (`0.1.1`)
 
 > **Idiomas**: **Español** | [English](../en/06_DECLARATIVE_ANNOTATIONS.md) | [Tiếng Việt](../vi/06_DECLARATIVE_ANNOTATIONS.md) | [日本語](../ja/06_DECLARATIVE_ANNOTATIONS.md) | [中文](../zh/06_DECLARATIVE_ANNOTATIONS.md) | [Los 20 Idiomas](../README.md) | [Manual Completo (EN)](../../GUIDE_EN.md) | [Portal Interactivo (20 Idiomas)](../../index.html#annotations)
 
-Referencia técnica exhaustiva de las **60 Anotaciones Declarativas** de `io.github.natswarchuan:spring-nwvmc:0.1.0`, extraídas directamente del código Java `@interface`: paquete exacto, `@Target`, **todos los atributos**, tipo Java, valor por defecto, indicador obligatorio/opcional, **cómo usar**, **cuándo usar**, **cuándo NO usar y errores comunes**, y fragmentos Java verificados.
+Referencia técnica exhaustiva de las **60 Anotaciones Declarativas** de `io.github.natswarchuan:spring-nwvmc:0.1.1`, extraídas directamente del código Java `@interface`: paquete exacto, `@Target`, **todos los atributos**, tipo Java, valor por defecto, indicador obligatorio/opcional, **cómo usar**, **cuándo usar**, **cuándo NO usar y errores comunes**, y fragmentos Java verificados.
 
 ## Índice Rápido (60 Anotaciones)
 
@@ -135,7 +135,7 @@ ApiResponse<Map<String, String>> getTaxonomyEscapeHatchStats();
 - **Comportamiento en Ejecución**: Invoca delegateBean.delegateMethod mediante MethodHandle cacheado con validación completa y envoltura transaccional.
 - **Cómo Usar**: Declare un método en la interfaz con `path`, `httpMethod`, `delegateBean` y `delegateMethod` apuntando a un helper `@Component`.
 - **Cuándo Usar**: Úselo para acciones de dominio complejas como checkout, reembolso, aprobación o transacciones multi-entidad.
-- **Cuándo NO Usar y Precauciones**: NO espere interceptores proxy en `@CustomEndpoint` (despacha antes vía `ControllerProxySpecialRouteUtil`); coloque seguridad/AOP en el bean `@Component`/`@Service` delegado y use `@BusinessAction` para transiciones simples.
+- **Cuándo NO Usar y Precauciones**: En `0.1.1`, `@CustomEndpoint` se ejecuta dentro de `invokeProtectedOperation` (`@EntitySecurity` resuelve primero por verbo HTTP —`GET`/`HEAD`→`readRoles`, `DELETE`→`deleteRoles`, mutaciones→`writeRoles`— más `@RateLimit` e `@Idempotent` activos); coloque `@Transactional` en el `@Lazy @Service` delegado y use `@BusinessAction` para transiciones simples.
 
 | Atributo | Tipo Java | Valor por Defecto | Obligatorio | Valores Aceptados y Ejemplo | Descripción y Notas de Ejecución |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -266,7 +266,7 @@ ApiResponse<Void> deleteById(@AutoVariable("id") UUID id);
 - **Comportamiento en Ejecución**: Se extrae mediante DynamicQueryParameterParserHelper con validación de QueryGuardrailEnforcerUtil.
 - **Cómo Usar**: Colóquelo en parámetros de método como `@AutoParam(name = "status", required = false, defaultValue = "ACTIVE")`.
 - **Cuándo Usar**: Úselo cuando quiera interfaces 100% Pure Java sin imports de Spring Web para parámetros de consulta.
-- **Cuándo NO Usar y Precauciones**: No lo use para placeholders de ruta (`@AutoVariable`) ni cuerpo JSON (`@AutoBody`). `v0.1.0` también soporta `@RequestParam`.
+- **Cuándo NO Usar y Precauciones**: No lo use para placeholders de ruta (`@AutoVariable`) ni cuerpo JSON (`@AutoBody`). `v0.1.1` también soporta `@RequestParam`.
 
 | Atributo | Tipo Java | Valor por Defecto | Obligatorio | Valores Aceptados y Ejemplo | Descripción y Notas de Ejecución |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -547,7 +547,7 @@ private String nationalId;
 - **Comportamiento en Ejecución**: Inspeccionable en GET /human-policy y sobrescribible en YAML bajo spring-nwvmc.human-policies.<Entity>.
 - **Cómo Usar**: Colóquelo en la entidad o configúrelo vía YAML `spring-nwvmc.human-policies`; se compila al inicio en `HumanPolicyDefinitionDto`.
 - **Cuándo Usar**: Cuando equipos de producto o cumplimiento necesitan reglas legibles externamente sin editar código Java.
-- **Cuándo NO Usar y Precauciones**: NO redacte ensayos libres ni otros idiomas: `HumanPolicyRegexCompilerHelper` parsea plantillas inglesas deterministas.
+- **Cuándo NO Usar y Precauciones**: NO redacte ensayos libres ni otros idiomas: `HumanLanguagePolicyParserHelper` parsea plantillas inglesas deterministas.
 
 | Atributo | Tipo Java | Valor por Defecto | Obligatorio | Valores Aceptados y Ejemplo | Descripción y Notas de Ejecución |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -1204,7 +1204,7 @@ private String effect; // ALLOW or DENY
 | Atributo | Tipo Java | Valor por Defecto | Obligatorio | Valores Aceptados y Ejemplo | Descripción y Notas de Ejecución |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | `value` | `String[]` | `{}` | No (Opcional) | Arreglo de cero o más valores válidos: `{"productCatalog"}` (Caffeine/Redis cache region names).<br/>`@AutoCacheable(value = {"productCatalog"}, key = "#id")` | Nombres lógicos de caché respaldados por Caffeine L1 o Redis L2.<br/>*Precaución:* Los nombres deben coincidir con sus regiones Caffeine/Redis; empareje cada escritura con `@AutoCacheEvict` para evitar datos obsoletos. |
-| `key` | `String` | `""` | No (Opcional) | Expresión SpEL referenciando argumentos del método (ej. `"'product:' + #id"`) o `""` para clave automática.<br/>`@AutoCacheable(value = {"products"}, key = "'sku:' + #skuCode")` | Expresión SpEL de clave (v0.1.0 resuelve `EntityName:id` de forma determinista).<br/>*Precaución:* En aplicaciones multi-tenant, incluya siempre el ID de inquilino en la clave para evitar contaminación entre inquilinos. |
+| `key` | `String` | `""` | No (Opcional) | Expresión SpEL referenciando argumentos del método (ej. `"'product:' + #id"`) o `""` para clave automática.<br/>`@AutoCacheable(value = {"products"}, key = "'sku:' + #skuCode")` | Expresión SpEL de clave (v0.1.1 resuelve `EntityName:id` de forma determinista).<br/>*Precaución:* En aplicaciones multi-tenant, incluya siempre el ID de inquilino en la clave para evitar contaminación entre inquilinos. |
 
 ```java
 @AutoCacheable(value = {"products"}, key = "#id")

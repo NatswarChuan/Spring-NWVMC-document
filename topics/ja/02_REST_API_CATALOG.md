@@ -1,4 +1,4 @@
-# 02. 自動生成される 40 REST 契約とプラットフォームコントローラー一覧（`0.1.0`）
+# 02. 自動生成される 40 REST 契約とプラットフォームコントローラー一覧（`0.1.1`）
 
 > **言語**: [English](../en/02_REST_API_CATALOG.md) | [Tiếng Việt](../vi/02_REST_API_CATALOG.md) | **日本語** | [中文](../zh/02_REST_API_CATALOG.md) | [全 20 言語一覧](../README.md) | [完全リファレンスマニュアル](../../GUIDE_JA.md) | [20言語インタラクティブポータル](../../index.html#endpoints)
 

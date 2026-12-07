@@ -1,4 +1,4 @@
-# 04. Безопасность, мультиоблачное хранилище, `@ServiceOverride`, метрики и i18n на 20 языках (`0.1.0`)
+# 04. Безопасность, мультиоблачное хранилище, `@ServiceOverride`, метрики и i18n на 20 языках (`0.1.1`)
 
 > **Языки**: **Русский** | [English](../en/04_ADVANCED_ENTERPRISE_FEATURES.md) | [Tiếng Việt](../vi/04_ADVANCED_ENTERPRISE_FEATURES.md) | [日本語](../ja/04_ADVANCED_ENTERPRISE_FEATURES.md) | [中文](../zh/04_ADVANCED_ENTERPRISE_FEATURES.md) | [Все 20 языков](../README.md) | [Полное руководство (EN)](../../GUIDE_EN.md) | [Интерактивный портал (20 языков)](../../index.html#security-rbac)
 

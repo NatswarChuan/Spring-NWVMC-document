@@ -1,4 +1,4 @@
-# 07. Bộ Kit Hướng Dẫn AI-Agent (`SKILL` · `RULES` · `INTRO` · `CHECKLIST` & `llms.txt`, `0.1.0`)
+# 07. Bộ Kit Hướng Dẫn AI-Agent (`SKILL` · `RULES` · `INTRO` · `CHECKLIST` & `llms.txt`, `0.1.1`)
 
 > **Ngôn ngữ**: [English](../en/07_AI_AGENT_ADOPTION_KIT.md) | **Tiếng Việt** | [日本語](../ja/07_AI_AGENT_ADOPTION_KIT.md) | [中文](../zh/07_AI_AGENT_ADOPTION_KIT.md) | [Đủ 20 Ngôn Ngữ](../README.md) | [Cẩm Nang Đầy Đủ](../../GUIDE_VI.md) | [Cổng Tài Liệu 20 Ngôn Ngữ](../../index.html#ai-agent-kit)
 
@@ -6,16 +6,16 @@
 
 ## 1. Mục Tiêu & Kiến Trúc Bộ Kit (`ai-agent-kit/`)
 
-**Spring-NWVMC AI-Agent Adoption Kit** ([`ai-agent-kit/`](../../ai-agent-kit/)) trang bị cho **mọi AI-Agent và mô hình LLM trên thị trường** dữ liệu đã kiểm chứng tự động 1:1 từ mã nguồn (`60` annotation trên đúng `6` package Java, `133` thuộc tính, `40` auto-endpoint, thuộc tính `app.framework.*` và toàn bộ bẫy runtime thực chiến của `0.1.0`), giúp đội ngũ áp dụng framework chính xác ngay lần đầu mà không ảo giác annotation hay vấp lỗi khởi động.
+**Spring-NWVMC AI-Agent Adoption Kit** ([`ai-agent-kit/`](../../../ai-agent-kit/)) trang bị cho **mọi AI-Agent và mô hình LLM trên thị trường** dữ liệu đã kiểm chứng tự động 1:1 từ mã nguồn (`60` annotation trên đúng `6` package Java, `133` thuộc tính, `40` auto-endpoint, thuộc tính `app.framework.*` và toàn bộ bẫy runtime thực chiến của `0.1.1`), giúp đội ngũ áp dụng framework chính xác ngay lần đầu mà không ảo giác annotation hay vấp lỗi khởi động.
 
 | Tệp / Thư mục | Vai Trò |
 | :--- | :--- |
-| [`ai-agent-kit/INTRO.md`](../../ai-agent-kit/INTRO.md) | Định hướng kiến trúc: Maven Central `io.github.natswarchuan:spring-nwvmc:0.1.0` & JitPack `v0.1.0`, Hợp đồng 2 thư mục (`entity/` + `controller/`), 9 capability interfaces (`AutoReadApi`..`AutoAiApi`), 6 package annotation, 6 subsystem |
-| [`ai-agent-kit/RULES.md`](../../ai-agent-kit/RULES.md) | Luật sắt chống ảo giác khóa chặt toàn bộ bẫy runtime thực chiến |
-| [`ai-agent-kit/SKILL.md`](../../ai-agent-kit/SKILL.md) | Kỹ năng `spring-nwvmc-adoption` gồm 7 workflow thực thi từng bước + bảng chẩn đoán nguyên nhân gốc cho 15 lỗi phổ biến |
-| [`ai-agent-kit/CHECKLIST.md`](../../ai-agent-kit/CHECKLIST.md) | Cổng soát xét 7 giai đoạn (Pre-Flight -> Thiết kế -> Bẫy Runtime -> Khóa Bảo Mật Production -> Hiệu năng -> `mvn clean verify`) |
-| [`ai-agent-kit/references/01..06`](../../ai-agent-kit/references/) | 6 (+ `templates/`) tài liệu tham chiếu sâu theo cơ chế Progressive Disclosure (60 annotation / 133 thuộc tính, 40 API + 13 toán tử dấu chấm, YAML + Multi-Datasource, cookbook gồm `@MultiTenant` + DB-RBAC 4 thực thể + `JwtTokenService`, và bảng import/chữ ký lớp ngoài annotation không cần `javap`) |
-| [`llms.txt`](../../llms.txt) & [`docs/llms.txt`](../../llms.txt) | Bản đồ chuẩn `llmstxt.org` giúp trình thu thập dữ liệu và AI-Agent đọc tự động |
+| [`ai-agent-kit/INTRO.md`](../../../ai-agent-kit/INTRO.md) | Định hướng kiến trúc: Maven Central `io.github.natswarchuan:spring-nwvmc:0.1.1` & JitPack `v0.1.1`, Hợp đồng 2 thư mục (`entity/` + `controller/`), 9 capability interfaces (`AutoReadApi`..`AutoAiApi`), 6 package annotation, 6 subsystem |
+| [`ai-agent-kit/RULES.md`](../../../ai-agent-kit/RULES.md) | Luật sắt chống ảo giác khóa chặt toàn bộ bẫy runtime thực chiến |
+| [`ai-agent-kit/SKILL.md`](../../../ai-agent-kit/SKILL.md) | Kỹ năng `spring-nwvmc-adoption` gồm 7 workflow thực thi từng bước + bảng chẩn đoán nguyên nhân gốc cho 15 lỗi phổ biến |
+| [`ai-agent-kit/CHECKLIST.md`](../../../ai-agent-kit/CHECKLIST.md) | Cổng soát xét 7 giai đoạn (Pre-Flight -> Thiết kế -> Bẫy Runtime -> Khóa Bảo Mật Production -> Hiệu năng -> `mvn clean verify`) |
+| [`ai-agent-kit/references/01..06`](../../../ai-agent-kit/references/) | 6 (+ `templates/`) tài liệu tham chiếu sâu theo cơ chế Progressive Disclosure (60 annotation / 133 thuộc tính, 40 API + 13 toán tử dấu chấm, YAML + Multi-Datasource, cookbook gồm `@MultiTenant` + DB-RBAC 4 thực thể + `JwtTokenService`, và bảng import/chữ ký lớp ngoài annotation không cần `javap`) |
+| [`llms.txt`](../../../llms.txt) & [`docs/llms.txt`](../../llms.txt) | Bản đồ chuẩn `llmstxt.org` giúp trình thu thập dữ liệu và AI-Agent đọc tự động |
 
 ---
 
@@ -86,4 +86,4 @@ Toàn bộ adapter và skill đều cưỡng chế quy trình Đặc tả trư�
 
 - **SDD — Phát Triển Hướng Đặc Tả (`specs/<feature>/`):** Chu trình 6 cổng (`Specify → Clarify → Plan → Tasks → Implement → Contract-Sync`): viết `spec.md` với tiêu chí `REQ-ID` (`Given/When/Then`), dừng ngay tại `[NEEDS CLARIFICATION]` để xác nhận, lập ma trận truy vết 1:1 trong `plan.md` và đối chiếu không lệch với `/v3/api-docs`, `/metadata`, `/schema/zod`.
 - **TDD — Red → Green → Refactor (Kim Tự Tháp Kiểm Thử 4 Tầng):** Viết test JUnit 5 / `MockMvc` thất bại trước gắn `@DisplayName("REQ-XXX: ...")` (mọi bug fix phải có regression test trước), viết code khai báo tối thiểu cho tới khi GREEN rồi REFACTOR. Phủ đủ 4 tầng: Unit, Tích hợp Bảo mật/Nghiệp vụ, Chống lệch Contract, và Đồng thời `@DistributedLock` + JMeter `0.0%` lỗi — cấm `@Disabled`.
-- **Playbook & Bộ Mẫu Chuẩn:** [`06-sdd-and-tdd-playbook.md`](../../ai-agent-kit/references/06-sdd-and-tdd-playbook.md) · [`spec.template.md`](../../ai-agent-kit/templates/spec.template.md) · [`plan.template.md`](../../ai-agent-kit/templates/plan.template.md) · [`tasks.template.md`](../../ai-agent-kit/templates/tasks.template.md)
+- **Playbook & Bộ Mẫu Chuẩn:** [`06-sdd-and-tdd-playbook.md`](../../../ai-agent-kit/references/06-sdd-and-tdd-playbook.md) · [`spec.template.md`](../../../ai-agent-kit/templates/spec.template.md) · [`plan.template.md`](../../../ai-agent-kit/templates/plan.template.md) · [`tasks.template.md`](../../../ai-agent-kit/templates/tasks.template.md)

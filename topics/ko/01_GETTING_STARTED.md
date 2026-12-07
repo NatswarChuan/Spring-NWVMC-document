@@ -1,4 +1,4 @@
-# 01. 빠른 시작, 2-디렉터리 계약 및 Fail-Fast 기동 진단 (`0.1.0`)
+# 01. 빠른 시작, 2-디렉터리 계약 및 Fail-Fast 기동 진단 (`0.1.1`)
 
 > **언어**: **한국어** | [English](../en/01_GETTING_STARTED.md) | [Tiếng Việt](../vi/01_GETTING_STARTED.md) | [日本語](../ja/01_GETTING_STARTED.md) | [中文](../zh/01_GETTING_STARTED.md) | [전체 20개 언어](../README.md) | [전체 매뉴얼 (EN)](../../GUIDE_EN.md) | [20개 언어 인터랙티브 포털](../../index.html#quickstart)
 
@@ -6,7 +6,7 @@
 
 ## 1. 엄격한 2-디렉터리 도메인 계약 (`entity/` & `controller/`)
 
-**`io.github.natswarchuan:spring-nwvmc:0.1.0`** 기반 Spring Boot 애플리케이션은 비즈니스 도메인을 두 개의 디렉터리로 깔끔하게 구성합니다:
+**`io.github.natswarchuan:spring-nwvmc:0.1.1`** 기반 Spring Boot 애플리케이션은 비즈니스 도메인을 두 개의 디렉터리로 깔끔하게 구성합니다:
 
 1. `entity/`: `BaseAuditEntity`(내장 UUIDv7 기본 키 및 `@Version` 낙관적 락 포함)를 상속하는 JPA 엔티티. Bean Validation(`jakarta.validation.constraints.*`), B-Tree 인덱스, 선언적 애노테이션(`@EntitySecurity`, `@FieldSecurity`, `@StateMachine`, `@AutoCode`, `@AutoSlug`, `@UniqueField`, `@ComputedField`, `@AuditTrail`, `@MultiTenant`)을 선언합니다.
 2. `controller/`: `@AutoRestController`를 부착하고 `AutoApiController<E>` 또는 `AutoReadApi<E>` 같은 조합형 하위 인터페이스를 상속하는 마커 인터페이스(표준 Spring MVC의 `@RequestBody`/`@RequestParam`/`@PathVariable`도 함께 지원).
@@ -26,7 +26,7 @@
   <dependency>
     <groupId>io.github.natswarchuan</groupId>
     <artifactId>spring-nwvmc</artifactId>
-    <version>0.1.0</version>
+    <version>0.1.1</version>
   </dependency>
 </dependencies>
 
@@ -46,7 +46,7 @@
 ```kotlin
 // Gradle (Kotlin DSL — build.gradle.kts)
 dependencies {
-    implementation("io.github.natswarchuan:spring-nwvmc:0.1.0")
+    implementation("io.github.natswarchuan:spring-nwvmc:0.1.1")
 }
 tasks.withType<JavaCompile> {
     options.compilerArgs.add("-parameters")
@@ -67,7 +67,7 @@ tasks.withType<JavaCompile> {
   <dependency>
     <groupId>com.github.NatswarChuan</groupId>
     <artifactId>Spring-NWVMC</artifactId>
-    <version>v0.1.0</version>
+    <version>v0.1.1</version>
   </dependency>
 </dependencies>
 ```

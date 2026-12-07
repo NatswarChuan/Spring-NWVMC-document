@@ -1,9 +1,9 @@
-# GitHub Copilot Instructions — Spring-NWVMC (`0.1.0`, SDD + TDD)
+# GitHub Copilot Instructions — Spring-NWVMC (`0.1.1`, SDD + TDD)
 
-> Install at `.github/copilot-instructions.md` in any Java 21 + Spring Boot 3.x repository using **Spring-NWVMC (`io.github.natswarchuan:spring-nwvmc:0.1.0`)**.
+> Install at `.github/copilot-instructions.md` in any Java 21 + Spring Boot 3.x repository using **Spring-NWVMC (`io.github.natswarchuan:spring-nwvmc:0.1.1`)**.
 
 ## Framework Context & Reference Files
-This codebase uses **Spring-NWVMC (`0.1.0`)** from Maven Central (`io.github.natswarchuan:spring-nwvmc:0.1.0`; optional JitPack mirror `v0.1.0`).
+This codebase uses **Spring-NWVMC (`0.1.1`)** from Maven Central (`io.github.natswarchuan:spring-nwvmc:0.1.1`; optional JitPack mirror `v0.1.1`).
 Full verified references live in `.agents/skills/spring-nwvmc-adoption/`:
 - `SKILL.md` — SDD + TDD workflows & troubleshooting table
 - `INTRO.md`, `RULES.md`, `CHECKLIST.md` — Orientation, SDD/TDD & anti-hallucination guardrails, 7-phase sign-off
@@ -36,10 +36,10 @@ Full verified references live in `.agents/skills/spring-nwvmc-adoption/`:
    - Query filters: use dot syntax (`retailPrice.gte=1000&productName.like=MacBook`), NEVER `__gte`.
    - CamelCase base paths: `ECommerceOrder` resolves to `/api/v1/e-commerce-orders`; specify `@AutoRestController(basePath = "...")` if custom URI needed.
    - Inject framework `@AutoComponent` helpers (`DynamicEntityAiMetadataProviderHelper`, `AiNaturalLanguageQueryParserHelper`, `ThirdPartyRestClientHelper`, `WebhookDispatcherHelper`) via `ObjectProvider<T>` and call `.getObject()` at runtime.
-   - Consumer `@Service` beans annotated with `@DistributedLock`, `@AutoCacheable`, `@AutoCacheEvict`, or `@TargetDataSource` MUST be **non-final** and **`@Lazy`**, AND callers injecting them MUST use **`ObjectProvider<MyService>`** or **`@Lazy`** (`0.1.0` supports method-level `@TargetDataSource` natively). NEVER place `@Transactional` on `public final class` Helpers. Use `HttpHeaderConstant.HEADER_X_IDEMPOTENCY_KEY` for `"X-Idempotency-Key"`.
+   - Consumer `@Service` beans annotated with `@DistributedLock`, `@AutoCacheable`, `@AutoCacheEvict`, or `@TargetDataSource` MUST be **non-final** and **`@Lazy`**, AND callers injecting them MUST use **`ObjectProvider<MyService>`** or **`@Lazy`** (`0.1.1` supports method-level `@TargetDataSource` natively). NEVER place `@Transactional` on `public final class` Helpers. Use `HttpHeaderConstant.HEADER_X_IDEMPOTENCY_KEY` for `"X-Idempotency-Key"`.
    - Dev JWT endpoint is **`POST /api/v1/auth/token?username=admin&role=ROLE_ADMIN`**; `JwtTokenService.generateToken(username, userId, roles)` takes **`username` FIRST**.
    - Controllers declaring `readDto = X.class` map all responses through `X`; move custom DTO endpoints to a controller without `readDto`.
-   - `@ServiceOverride` custom methods default to `writeRoles` (fail-closed); `@CustomEndpoint` dispatches directly to the delegated Spring bean (apply security/AOP inside the delegated bean).
+   - Both `@ServiceOverride` and `@CustomEndpoint` pass through `invokeProtectedOperation` (`0.1.1` resolves HTTP verb annotations first: `GET`/`HEAD` -> `readRoles`, `DELETE` -> `deleteRoles`, other HTTP verbs -> `writeRoles`; unannotated methods fallback to `SecurityConstant.READ_OPERATIONS` / `writeRoles`); keep `@Transactional` on the delegated `@Lazy @Service` bean.
    - Outbox event types use `EventConstant` (`ENTITY_CREATED`); `POST /api/v1/storage/upload` returns `201 Created`.
 5. **Security Baseline:**
    - Keep `app.framework.studio.enabled: false`, `demo-token-endpoint-enabled: false`, `fail-fast-weak-jwt-secret: true`, and `JWT_SECRET >= 32` UTF-8 bytes in `application.yml` / `application-prod.yml`.

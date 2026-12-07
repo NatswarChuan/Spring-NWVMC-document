@@ -1,6 +1,6 @@
-# AGENTS.md — Spring-NWVMC (`0.1.0`) Consumer Agent Directives
+# AGENTS.md — Spring-NWVMC (`0.1.1`) Consumer Agent Directives
 
-> Drop this file at the root of any Java 21 + Spring Boot 3.x project using **Spring-NWVMC (`io.github.natswarchuan:spring-nwvmc:0.1.0` on Maven Central; optional JitPack mirror `v0.1.0`)**.
+> Drop this file at the root of any Java 21 + Spring Boot 3.x project using **Spring-NWVMC (`io.github.natswarchuan:spring-nwvmc:0.1.1` on Maven Central; optional JitPack mirror `v0.1.1`)**.
 > Compatible with **OpenAI Codex**, **Google Antigravity**, **OpenCode**, **Zed**, **Amp**, **Jules**, and any agent supporting the open `AGENTS.md` standard.
 
 ## 1. Progressive Disclosure Knowledge Base
@@ -32,7 +32,7 @@ Before inventing annotations, endpoints, or YAML keys, load the installed skill 
 
 1. **Verified Dependency & Build Requirements:**
    - Java **21 LTS** + Spring Boot **3.2.5 / 3.3.5 / 3.4.0**.
-   - **Maven Central:** `io.github.natswarchuan:spring-nwvmc:0.1.0` (no custom repository needed; optional JitPack mirror: `com.github.NatswarChuan:Spring-NWVMC:v0.1.0`).
+   - **Maven Central:** `io.github.natswarchuan:spring-nwvmc:0.1.1` (no custom repository needed; optional JitPack mirror: `com.github.NatswarChuan:Spring-NWVMC:v0.1.1`).
    - `maven-compiler-plugin` MUST configure `<parameters>true</parameters>`.
 2. **2-Directory Contract First:**
    - Put JPA entities extending `BaseAuditEntity` in `entity/`. NEVER use `@Data` on JPA entities (`@Getter @Setter @NoArgsConstructor @AllArgsConstructor @SuperBuilder @EqualsAndHashCode(callSuper = true)`). NEVER invent `@SoftDelete` (soft-delete + UUIDv7 + `@Version` live on `BaseAuditEntity`).
@@ -51,11 +51,10 @@ Before inventing annotations, endpoints, or YAML keys, load the installed skill 
    - **Filter operators use DOT syntax** (`retailPrice.gte=1000&productName.like=MacBook`), NEVER `__gte`.
    - **Auto base path splits camelCase strictly:** `ECommerceOrder` → `/api/v1/e-commerce-orders`. Set `@AutoRestController(basePath = "...")` if you need a custom path.
    - **Inject framework `@AutoComponent` helpers via `ObjectProvider<T>`** inside consumer `@Component` / `@Service` beans (`DynamicEntityAiMetadataProviderHelper`, `AiNaturalLanguageQueryParserHelper`, `ThirdPartyRestClientHelper`, `WebhookDispatcherHelper`) and call `.getObject()` at runtime.
-   - **AOP-intercepted consumer `@Service` classes** (`@DistributedLock`, `@AutoCacheable`, `@AutoCacheEvict`, `@TargetDataSource`) MUST be **non-final** and **`@Lazy`**, AND any `@Component` injecting them MUST ALSO use **`ObjectProvider<MyService>`** or **`@Lazy`** (`0.1.0` supports method-level and class-level `@TargetDataSource` natively). NEVER place `@Transactional` on `public final class` Helpers. Use `HttpHeaderConstant.HEADER_X_IDEMPOTENCY_KEY` (or `AopConstant.HEADER_IDEMPOTENCY_KEY`) for `"X-Idempotency-Key"`.
+   - **AOP-intercepted consumer `@Service` classes** (`@DistributedLock`, `@AutoCacheable`, `@AutoCacheEvict`, `@TargetDataSource`) MUST be **non-final** and **`@Lazy`**, AND any `@Component` injecting them MUST ALSO use **`ObjectProvider<MyService>`** or **`@Lazy`** (`0.1.1` supports method-level and class-level `@TargetDataSource` natively). NEVER place `@Transactional` on `public final class` Helpers. Use `HttpHeaderConstant.HEADER_X_IDEMPOTENCY_KEY` (or `AopConstant.HEADER_IDEMPOTENCY_KEY`) for `"X-Idempotency-Key"`.
    - **Dev JWT & Testing:** Dev token endpoint is **`POST /api/v1/auth/token?username=admin&role=ROLE_ADMIN`** (NOT `GET /system/studio/demo-token`); `JwtTokenService.generateToken(username, userId, roles)` takes **`username` FIRST**.
    - **`readDto` projection scope:** Every route on a controller with `readDto = X.class` projects responses through `X`. Mount endpoints returning other DTO shapes on a separate controller without `readDto`.
-   - **`@ServiceOverride` fail-closed RBAC:** Custom `@AutoGet` + `@ServiceOverride` method names not in `SecurityConstant.READ_OPERATIONS` default to `writeRoles` unless explicitly opened via `@SecurityPolicyEntity` or `SecurityIdentityCustomizer`.
-   - **`@CustomEndpoint` direct dispatch:** Apply security/AOP inside the delegated Spring bean (not on the proxy method).
+   - **`@ServiceOverride` & `@CustomEndpoint` unified dispatch (`0.1.1`):** Both pass through `invokeProtectedOperation` (`@EntitySecurity`, `@RateLimit`, `@Idempotent`, `@FieldSecurity`). `ControllerOperationVerbUtil` inspects HTTP verb annotations first (`@AutoGet`/`@GetMapping`/`@CustomEndpoint(httpMethod="GET"|"HEAD")` -> `readRoles`; `DELETE` -> `deleteRoles`; other HTTP verbs -> `writeRoles`; unannotated methods fallback to `SecurityConstant.READ_OPERATIONS` / `writeRoles`); keep `@Transactional` and domain checks inside the delegated Spring bean.
    - **Outbox & Storage:** Outbox event types match `EventConstant` (`ENTITY_CREATED`, not `CREATED`); `POST /api/v1/storage/upload` returns `201 Created`.
 5. **Production Security Lockdown (Mandatory):**
    - `application.yml` / `application-prod.yml` MUST keep `app.framework.studio.enabled: false`, `demo-token-endpoint-enabled: false`, `fail-fast-weak-jwt-secret: true`, and load `JWT_SECRET` (`>= 32` UTF-8 bytes) from environment variables.

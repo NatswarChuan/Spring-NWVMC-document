@@ -1,4 +1,4 @@
-# 04. सुरक्षा, मल्टी-क्लाउड स्टोरेज, `@ServiceOverride`, मेट्रिक्स और 20-भाषा i18n (`0.1.0`)
+# 04. सुरक्षा, मल्टी-क्लाउड स्टोरेज, `@ServiceOverride`, मेट्रिक्स और 20-भाषा i18n (`0.1.1`)
 
 > **भाषाएँ**: **हिन्दी** | [English](../en/04_ADVANCED_ENTERPRISE_FEATURES.md) | [Tiếng Việt](../vi/04_ADVANCED_ENTERPRISE_FEATURES.md) | [日本語](../ja/04_ADVANCED_ENTERPRISE_FEATURES.md) | [中文](../zh/04_ADVANCED_ENTERPRISE_FEATURES.md) | [सभी 20 भाषाएँ](../README.md) | [संपूर्ण मैनुअल (EN)](../../GUIDE_EN.md) | [20-भाषा इंटरैक्टिव पोर्टल](../../index.html#security-rbac)
 

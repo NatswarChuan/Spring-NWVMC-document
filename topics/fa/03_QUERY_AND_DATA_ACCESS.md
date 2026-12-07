@@ -1,4 +1,4 @@
-# 03. ۱۳ عملگر فیلتر پویا، محافظ‌های پرس‌وجو، Keyset O(1) و GraphQL SDL (`0.1.0`)
+# 03. ۱۳ عملگر فیلتر پویا، محافظ‌های پرس‌وجو، Keyset O(1) و GraphQL SDL (`0.1.1`)
 
 > **زبان‌ها**: **فارسی** | [English](../en/03_QUERY_AND_DATA_ACCESS.md) | [Tiếng Việt](../vi/03_QUERY_AND_DATA_ACCESS.md) | [日本語](../ja/03_QUERY_AND_DATA_ACCESS.md) | [中文](../zh/03_QUERY_AND_DATA_ACCESS.md) | [هر ۲۰ زبان](../README.md) | [راهنمای کامل (EN)](../../GUIDE_EN.md) | [پورتال تعاملی ۲۰ زبانه](../../index.html#query-operators)
 

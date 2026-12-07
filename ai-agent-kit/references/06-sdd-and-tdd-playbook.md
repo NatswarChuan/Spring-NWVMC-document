@@ -1,6 +1,6 @@
-# 06 — SDD (Spec-Driven Development) & TDD (Test-Driven Development) Playbook for Spring-NWVMC (`0.1.0`)
+# 06 — SDD (Spec-Driven Development) & TDD (Test-Driven Development) Playbook for Spring-NWVMC (`0.1.1`)
 
-> **Purpose:** Turn every AI coding agent and developer into a disciplined, zero-defect **Spec-First + Test-First** engineer when building on **`io.github.natswarchuan:spring-nwvmc:0.1.0`**.
+> **Purpose:** Turn every AI coding agent and developer into a disciplined, zero-defect **Spec-First + Test-First** engineer when building on **`io.github.natswarchuan:spring-nwvmc:0.1.1`**.
 >
 > **Core Principle:** **No production Java code is written before an unambiguous specification (`spec.md`), technical plan (`plan.md`), atomic task list (`tasks.md`), and failing test (`RED`) exist.**
 
@@ -63,7 +63,7 @@ Copy starter templates directly from `../templates/`:
 
 1. **Zero Silent Guessing (`[NEEDS CLARIFICATION]` Gate):** If role permissions, tenant claim verification, deletable states, uniqueness keys, rate limits, or public DTO fields are unspecified, insert `[NEEDS CLARIFICATION: <exact question>]` in `spec.md` and ask the user before proceeding to `plan.md`.
 2. **Traceable Requirement IDs (`REQ-001`, `REQ-002`, …):** Every acceptance criterion in `spec.md` MUST have a unique `REQ-ID` written in testable **Given / When / Then** format and appear in BOTH `plan.md`'s Traceability Matrix and the JUnit 5 `@DisplayName("REQ-001: ...")` test annotation.
-3. **2-Directory Contract First:** In `plan.md`, justify why a feature fits `@AutoRestController` + composable interface (`AutoReadApi<E>`..`AutoAiApi<E>`), `@CustomEndpoint` (note: bypasses proxy-level `@EntitySecurity`), `@ServiceOverride`, or SPI `*Customizer`. Never plan hand-written CRUD boilerplate for auto-managed entities.
+3. **2-Directory Contract First:** In `plan.md`, justify why a feature fits `@AutoRestController` + composable interface (`AutoReadApi<E>`..`AutoAiApi<E>`), `@CustomEndpoint` (in `0.1.1+`, routes through `invokeProtectedOperation` with verb-first `@EntitySecurity`, `@RateLimit`, and `@Idempotent`), `@ServiceOverride`, or SPI `*Customizer`. Never plan hand-written CRUD boilerplate for auto-managed entities.
 4. **Living Specification (Zero Drift):** If an implementation discovery requires altering a URI, HTTP status code, DTO field, state transition, or security role, update `spec.md` in the same atomic commit.
 5. **Machine-Verified Spec-vs-Runtime Parity:** Spring-NWVMC publishes live contracts at `GET /v3/api-docs`, `GET /api/v1/{entity}/metadata`, `GET /api/v1/{entity}/schema/{json,typescript,zod,client}`, and `GET /api/v1/graphql/schema`. Assert both positive fields/routes AND absence of sensitive internal fields (and diff against committed OpenAPI/Zod golden snapshots in CI for multi-team repos).
 
@@ -77,7 +77,7 @@ Copy starter templates directly from `../templates/`:
 
 ---
 
-## Part B — Test-Driven Development (TDD) Protocol for Spring-NWVMC (`0.1.0`)
+## Part B — Test-Driven Development (TDD) Protocol for Spring-NWVMC (`0.1.1`)
 
 ### B.1 — The Strict Red → Green → Refactor Cycle
 
@@ -95,7 +95,7 @@ Execute this loop for **every** `REQ-ID` in `tasks.md`:
 
 ### B.2 — Non-Negotiable TDD Guardrails (Anti-Cheating Laws)
 
-1. **Never Weaken or Delete Failing Tests:** Do NOT comment out assertions, loosen HTTP status checks (`is2xxSuccessful()` instead of `isCreated()`, or `is4xxClientError()` instead of exact `isUnprocessableEntity()` `422` + `$.errorCode`), mock out the security filter chain to bypass `403`, or add `@Disabled`. Fix production code (or revise `spec.md` with explicit user sign-off).
+1. **Never Weaken or Delete Failing Tests:** Do NOT comment out assertions, loosen HTTP status checks (`is2xxSuccessful()` instead of `isCreated()`, or `is4xxClientError()` instead of exact `isUnprocessableEntity()` `422` + `$.code`), mock out the security filter chain to bypass `403`, or add `@Disabled`. Fix production code (or revise `spec.md` with explicit user sign-off).
 2. **Bug-Fix Regression First:** Before fixing any bug, write a failing test reproducing the exact defect (RED), verify it fails, apply the fix (GREEN), and keep the regression test permanently.
 3. **Verify Real Spring-NWVMC Runtime Semantics (Not Over-Mocked Tests):**
    - Unit tests mock downstream collaborators for pure Helper/Service logic.
@@ -115,7 +115,7 @@ Execute this loop for **every** `REQ-ID` in `tasks.md`:
 
 ---
 
-## Part D — Copy-Paste Verified TDD Recipes for Spring-NWVMC (`0.1.0`)
+## Part D — Copy-Paste Verified TDD Recipes for Spring-NWVMC (`0.1.1`)
 
 > **Prerequisite:** Create `src/test/resources/application-test.yml` (see `03-yaml-properties-and-profiles.md` §4) with H2 + `ddl-auto: create-drop` + test `jwt-secret` (`>= 32` bytes) so `@ActiveProfiles("test")` boots cleanly.
 
@@ -231,7 +231,7 @@ class VoucherContractAndSecurityTddTest {
             .param("targetState", "DRAFT")
             .header("Authorization", adminJwt))
         .andExpect(status().isUnprocessableEntity())
-        .andExpect(jsonPath("$.errorCode").isNotEmpty());
+        .andExpect(jsonPath("$.code").isNotEmpty());
   }
 }
 ```

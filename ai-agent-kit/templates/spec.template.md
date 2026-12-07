@@ -2,7 +2,7 @@
 
 - **Feature Slug:** `<feature-slug>`
 - **Bounded Context / Module:** `<domain-module>`
-- **Framework Baseline:** `io.github.natswarchuan:spring-nwvmc:0.1.0` (Java 21 LTS + Spring Boot 3.x)
+- **Framework Baseline:** `io.github.natswarchuan:spring-nwvmc:0.1.1` (Java 21 LTS + Spring Boot 3.x)
 - **Status:** `DRAFT` | `CLARIFIED` | `APPROVED` | `IMPLEMENTED`
 
 ---
@@ -52,7 +52,7 @@ Extends `BaseAuditEntity` (inherits UUIDv7 `id`, `@Version`, `deleted`, audit ti
 - **Disabled Auto Endpoints:** `disabledEndpoints = {}` *(exact `AutoApiController` method names; evaluated before `enabledEndpoints`)*
 - **Custom Endpoints / Overrides:**
 
-> **CRITICAL Security Warning (`0.1.0`):** `@CustomEndpoint` dispatches directly via `ControllerProxySpecialRouteUtil` **before** proxy-level `@EntitySecurity`, `@RateLimit`, and `@Idempotent`. Always enforce authentication/authorization inside the delegated Spring bean (or enable `require-authenticated-api-paths: true` / use `@ServiceOverride`).
+> **Security Envelope (`0.1.1`):** Both `@CustomEndpoint` and `@ServiceOverride` execute inside `ControllerProxyInvocationHandler.invokeProtectedOperation` (enforcing `@EntitySecurity`, `@RateLimit`, `@Idempotent`, `@EntityCircuitBreaker`/`@EntityRetry`, `@TargetDataSource`, and `@FieldSecurity`). `ControllerOperationVerbUtil` resolves RBAC by HTTP verb first (`GET`/`HEAD` -> `readRoles`, `DELETE` -> `deleteRoles`, mutations -> `writeRoles`; unannotated methods fallback to `SecurityConstant.READ_OPERATIONS` / `writeRoles`); keep `@Transactional` and fine-grained domain checks inside the delegated `@Lazy @Service` bean.
 
 | HTTP | Full Path | Mechanism (`@CustomEndpoint` / `@ServiceOverride`) | Delegate Bean & Method | Auth Guard & Request / Response DTO | Status Codes |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -71,7 +71,7 @@ Extends `BaseAuditEntity` (inherits UUIDv7 `id`, `@Version`, `deleted`, audit ti
   - `@RateLimit(requests = ..., windowSeconds = ..., partitionKey = "IP|USER|TENANT")`
 - **Caching & Data Source:**
   - Read/Write ratio analysis: `<justify @AutoCacheable / @HttpCacheable or NO cache>`
-  - DataSource routing: `PRIMARY` | `REPLICA` (method-level or class-level `@TargetDataSource` natively supported in `0.1.0`)
+  - DataSource routing: `PRIMARY` | `REPLICA` (method-level or class-level `@TargetDataSource` ordered cleanly after `ExposeInvocationInterceptor` in `0.1.1`)
 - **Database Migrations, Retention & i18n:**
   - Schema migration: Flyway/Liquibase script (`V<N>__<slug>.sql`) + rollback notes (`ddl-auto: validate` in prod).
   - Soft-delete (`BaseAuditEntity.deleted`) vs GDPR physical purge retention policy: `<policy>`.

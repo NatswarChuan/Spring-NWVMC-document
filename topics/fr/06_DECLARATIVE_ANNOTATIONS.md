@@ -1,8 +1,8 @@
-# 06. Spécification Complète des 60 Annotations Déclaratives (`0.1.0`)
+# 06. Spécification Complète des 60 Annotations Déclaratives (`0.1.1`)
 
 > **Langues**: **Français** | [English](../en/06_DECLARATIVE_ANNOTATIONS.md) | [Tiếng Việt](../vi/06_DECLARATIVE_ANNOTATIONS.md) | [日本語](../ja/06_DECLARATIVE_ANNOTATIONS.md) | [中文](../zh/06_DECLARATIVE_ANNOTATIONS.md) | [Les 20 Langues](../README.md) | [Manuel Complet (EN)](../../GUIDE_EN.md) | [Portail Interactif (20 Langues)](../../index.html#annotations)
 
-Référence technique complète des **60 Annotations Déclaratives** de `io.github.natswarchuan:spring-nwvmc:0.1.0`, extraites directement des déclarations Java `@interface` : package exact, `@Target`, **chaque attribut**, type Java, valeur par défaut, caractère obligatoire/optionnel, **comment l’utiliser**, **quand l’utiliser**, **quand NE PAS l’utiliser et pièges**, avec exemples Java vérifiés.
+Référence technique complète des **60 Annotations Déclaratives** de `io.github.natswarchuan:spring-nwvmc:0.1.1`, extraites directement des déclarations Java `@interface` : package exact, `@Target`, **chaque attribut**, type Java, valeur par défaut, caractère obligatoire/optionnel, **comment l’utiliser**, **quand l’utiliser**, **quand NE PAS l’utiliser et pièges**, avec exemples Java vérifiés.
 
 ## Index Rapide (60 Annotations)
 
@@ -135,7 +135,7 @@ ApiResponse<Map<String, String>> getTaxonomyEscapeHatchStats();
 - **Comportement à l’Exécution**: Appelle delegateBean.delegateMethod via un MethodHandle mis en cache avec validation et transaction complètes.
 - **Comment Utiliser**: Déclarez une méthode sur l’interface avec `path`, `httpMethod`, `delegateBean` et `delegateMethod` pointant vers un helper `@Component`.
 - **Quand Utiliser**: À utiliser pour des actions métier dédiées (paiement, remboursement, validation, annulation) rattachées à une ressource.
-- **Quand NE PAS Utiliser et Pièges**: N’attendez PAS d’AOP proxy sur `@CustomEndpoint` (`ControllerProxySpecialRouteUtil` court-circuite `invokeProtectedOperation`) ; placez AOP/sécurité sur le bean délégué et préférez `@BusinessAction` pour les transitions simples.
+- **Quand NE PAS Utiliser et Pièges**: Depuis `0.1.1`, `@CustomEndpoint` passe dans `invokeProtectedOperation` (`@EntitySecurity` résout d’abord par verbe HTTP — `GET`/`HEAD`→`readRoles`, `DELETE`→`deleteRoles`, mutations→`writeRoles` — plus `@RateLimit` et `@Idempotent` actifs) ; placez `@Transactional` sur le bean `@Lazy @Service` délégué et préférez `@BusinessAction` pour les transitions simples.
 
 | Attribut | Type Java | Valeur par Défaut | Requis | Valeurs Acceptées & Exemple | Description & Mises en Garde |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -266,7 +266,7 @@ ApiResponse<Void> deleteById(@AutoVariable("id") UUID id);
 - **Comportement à l’Exécution**: Extrait via DynamicQueryParameterParserHelper avec validation par QueryGuardrailEnforcerUtil.
 - **Comment Utiliser**: Placez-le sur les paramètres d’interface : `@AutoParam(name = "status", required = false, defaultValue = "ACTIVE")`.
 - **Quand Utiliser**: Idéal pour conserver des interfaces 100 % Pure Java sans importer Spring Web pour les query params.
-- **Quand NE PAS Utiliser et Pièges**: NE l’utilisez PAS pour les variables de chemin (`@AutoVariable`) ni le corps JSON (`@AutoBody`). `@RequestParam` est aussi supporté en `v0.1.0`.
+- **Quand NE PAS Utiliser et Pièges**: NE l’utilisez PAS pour les variables de chemin (`@AutoVariable`) ni le corps JSON (`@AutoBody`). `@RequestParam` est aussi supporté en `v0.1.1`.
 
 | Attribut | Type Java | Valeur par Défaut | Requis | Valeurs Acceptées & Exemple | Description & Mises en Garde |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -1204,7 +1204,7 @@ private String effect; // ALLOW or DENY
 | Attribut | Type Java | Valeur par Défaut | Requis | Valeurs Acceptées & Exemple | Description & Mises en Garde |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | `value` | `String[]` | `{}` | Non (Optionnel) | Tableau de zéro ou plusieurs valeurs valides : `{"productCatalog"}` (Caffeine/Redis cache region names).<br/>`@AutoCacheable(value = {"productCatalog"}, key = "#id")` | Noms logiques des caches (Caffeine L1 ou Redis L2 selon configuration).<br/>*Attention:* Les noms doivent correspondre aux régions Caffeine/Redis ; associez `@AutoCacheEvict` à chaque écriture. |
-| `key` | `String` | `""` | Non (Optionnel) | Expression SpEL référençant les paramètres (ex. `"'product:' + #id"`) ou `""` pour une clé générée automatiquement.<br/>`@AutoCacheable(value = {"products"}, key = "'sku:' + #skuCode")` | Expression SpEL de clé (v0.1.0 résout `EntityName:id` sans erreur de `Class`).<br/>*Attention:* En multi-tenant, incluez toujours l’identifiant locataire dans la clé pour éviter toute fuite inter-locataires. |
+| `key` | `String` | `""` | Non (Optionnel) | Expression SpEL référençant les paramètres (ex. `"'product:' + #id"`) ou `""` pour une clé générée automatiquement.<br/>`@AutoCacheable(value = {"products"}, key = "'sku:' + #skuCode")` | Expression SpEL de clé (v0.1.1 résout `EntityName:id` sans erreur de `Class`).<br/>*Attention:* En multi-tenant, incluez toujours l’identifiant locataire dans la clé pour éviter toute fuite inter-locataires. |
 
 ```java
 @AutoCacheable(value = {"products"}, key = "#id")

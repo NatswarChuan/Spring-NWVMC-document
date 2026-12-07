@@ -1,6 +1,6 @@
-# Cline / Roo Code Rules — Spring-NWVMC (0.1.0 — SDD + TDD)
+# Cline / Roo Code Rules — Spring-NWVMC (0.1.1 — SDD + TDD)
 
-This repository uses Spring-NWVMC (`io.github.natswarchuan:spring-nwvmc:0.1.0` on Maven Central; optional JitPack `v0.1.0`) on Java 21 LTS and Spring Boot 3.x.
+This repository uses Spring-NWVMC (`io.github.natswarchuan:spring-nwvmc:0.1.1` on Maven Central; optional JitPack `v0.1.1`) on Java 21 LTS and Spring Boot 3.x.
 
 ## Knowledge Base (Progressive Disclosure)
 Read files under `.agents/skills/spring-nwvmc-adoption/` on demand before emitting specs, tests, annotations, routes, or YAML configuration:
@@ -20,7 +20,7 @@ Read files under `.agents/skills/spring-nwvmc-adoption/` on demand before emitti
 - **TDD Red → Green → Refactor:** Write a failing JUnit 5 / `MockMvc` test (`@DisplayName("REQ-XXX: ...")`) BEFORE production code (and regression test first for every bug fix), verify RED failure, implement minimal declarative code until GREEN, then REFACTOR. NEVER weaken assertions or add `@Disabled`. Cover all 4 tiers (Unit, `MockMvc` Integration, Contract Drift, Concurrency/JMeter).
 
 ## Mandatory Guardrails
-1. **Build:** Java 21 LTS, `<parameters>true</parameters>` in `maven-compiler-plugin`, Maven Central `io.github.natswarchuan:spring-nwvmc:0.1.0`.
+1. **Build:** Java 21 LTS, `<parameters>true</parameters>` in `maven-compiler-plugin`, Maven Central `io.github.natswarchuan:spring-nwvmc:0.1.1`.
 2. **2-Directory Contract:**
    - `entity/`: JPA `@Entity` extending `BaseAuditEntity`. NEVER use `@Data` on `@Entity` (`@Getter @Setter @NoArgsConstructor @AllArgsConstructor @SuperBuilder @EqualsAndHashCode(callSuper = true)`). NEVER invent `@SoftDelete` (soft-delete, UUIDv7 `id`, `@Version` are inherited from `BaseAuditEntity`).
    - `controller/`: `@AutoRestController` interface extending `AutoApiController<E>` or narrow `AutoReadApi<E>`..`AutoAiApi<E>`. Never scaffold boilerplate CRUD repositories/services/controllers for auto-managed entities.
@@ -36,10 +36,10 @@ Read files under `.agents/skills/spring-nwvmc-adoption/` on demand before emitti
    - Query filters: dot syntax (`retailPrice.gte=1000&productName.like=MacBook`), NEVER `__gte`.
    - CamelCase base paths: `ECommerceOrder` -> `/api/v1/e-commerce-orders` (or set explicit `basePath`).
    - Inject framework `@AutoComponent` helpers (`DynamicEntityAiMetadataProviderHelper`, `AiNaturalLanguageQueryParserHelper`, `ThirdPartyRestClientHelper`, `WebhookDispatcherHelper`) via `ObjectProvider<T>` and call `.getObject()` at runtime.
-   - Consumer `@Service` beans using `@DistributedLock`, `@AutoCacheable`, `@AutoCacheEvict`, or `@TargetDataSource` MUST be non-final and `@Lazy`, AND callers injecting them MUST use `ObjectProvider<MyService>` or `@Lazy` (`0.1.0` supports method-level `@TargetDataSource` natively). NEVER put `@Transactional` on `public final class` Helpers. Use `HttpHeaderConstant.HEADER_X_IDEMPOTENCY_KEY` for `"X-Idempotency-Key"`.
+   - Consumer `@Service` beans using `@DistributedLock`, `@AutoCacheable`, `@AutoCacheEvict`, or `@TargetDataSource` MUST be non-final and `@Lazy`, AND callers injecting them MUST use `ObjectProvider<MyService>` or `@Lazy` (`0.1.1` supports method-level `@TargetDataSource` natively). NEVER put `@Transactional` on `public final class` Helpers. Use `HttpHeaderConstant.HEADER_X_IDEMPOTENCY_KEY` for `"X-Idempotency-Key"`.
    - Dev JWT endpoint is `POST /api/v1/auth/token?username=admin&role=ROLE_ADMIN`; `JwtTokenService.generateToken(username, userId, roles)` takes `username` FIRST.
    - Controllers with `readDto = X.class` map ALL responses through `X`; put other DTO endpoints on a controller without `readDto`.
-   - `@ServiceOverride` custom methods default to `writeRoles` (fail-closed); `@CustomEndpoint` dispatches directly to the delegated Spring bean (place security/AOP on the delegated bean).
+   - Both `@ServiceOverride` and `@CustomEndpoint` pass through `invokeProtectedOperation` (`0.1.1` resolves HTTP verb annotations first: `GET`/`HEAD` -> `readRoles`, `DELETE` -> `deleteRoles`, other HTTP verbs -> `writeRoles`; unannotated methods fallback to `SecurityConstant.READ_OPERATIONS` / `writeRoles`); keep `@Transactional` on the delegated `@Lazy @Service` bean.
    - Outbox event types use `EventConstant` (`ENTITY_CREATED`); `POST /api/v1/storage/upload` returns `201 Created`.
 5. **Security & Verification:**
    - Keep `app.framework.studio.enabled: false`, `demo-token-endpoint-enabled: false`, `fail-fast-weak-jwt-secret: true`, and `JWT_SECRET >= 32` UTF-8 bytes in `application.yml` / `application-prod.yml`. Enable Studio ONLY in `application-dev.yml`.

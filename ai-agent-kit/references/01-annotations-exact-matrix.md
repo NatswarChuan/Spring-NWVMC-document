@@ -1,4 +1,4 @@
-# Spring-NWVMC (`v0.1.0`) — Exact 60 Annotations & 133 Attributes Reference
+# Spring-NWVMC (`v0.1.1`) — Exact 60 Annotations & 133 Attributes Reference
 
 > **100% Machine-Verified 1:1** against `controller-to-api-framework/src/main/java/**/annotation/*.java`.
 > AI agents MUST verify exact package, attribute name, type, and syntax here before writing any Spring-NWVMC annotation.
@@ -30,7 +30,7 @@
 | Attribute | Java Type | Default | Required | Allowed / Example | Caveat |
 | :--- | :--- | :--- | :---: | :--- | :--- |
 | `basePath` | `String` | `""` | no | `@AutoRestController(basePath = "/api/v1/product-catalogs")` | Primary route prefix read by `DynamicControllerProxyRegistrarHelper` on proxy interfaces. Always use `basePath` on `@AutoRestController` interfaces. |
-| `path` | `String` | `""` | no | `@AutoRestController(path = "/api/v1/orders")` | Only honored on concrete controllers (`SpringMvcEndpointBridge`); **ignored on proxy interfaces** by `DynamicControllerProxyRegistrarHelper` (`0.1.0`) — always use `basePath` instead. |
+| `path` | `String` | `""` | no | `@AutoRestController(path = "/api/v1/orders")` | Only honored on concrete controllers (`SpringMvcEndpointBridge`); **ignored on proxy interfaces** by `DynamicControllerProxyRegistrarHelper` (`0.1.1`) — always use `basePath` instead. |
 | `entityName` | `String` | `""` | no | `@AutoRestController(entityName = "ProductCatalog")` | Exposed directly in generated Swagger / OpenAPI 3.0 specifications and NWVMC Studio; extract repeated literals into a constant class for maintainability. |
 | `enabledEndpoints` | `String[]` | `{}` | no | `@AutoRestController(enabledEndpoints = {"getPage", "getById", "create"})` | Acts as a strict allowlist (exact `AutoApiController` method names, case-insensitive): when non-empty, every method NOT listed here is omitted from Spring MVC and Swagger UI. Prefer this for public read-only APIs. |
 | `disabledEndpoints` | `String[]` | `{}` | no | `@AutoRestController(disabledEndpoints = {"deleteById", "batchChunked", "importCsv"})` | Evaluated **before** `enabledEndpoints` (denylist wins in `EndpointFeatureFilterHelper`); use exact `AutoApiController` method names (`deleteById`, `createBatch`, `batchChunked`, `updateBatchByFilter`, `importCsv`). |
@@ -61,7 +61,7 @@
 - **Purpose:** Binds domain-specific workflow routes (checkout, refund, approval) to independent Spring @Component Helper beans.
 - **How to use:** Combine with `@AutoPost`/`@AutoGet` or specify `httpMethod`/`path` on a controller method and point `delegateBean` + `delegateMethod` to a custom Spring bean helper.
 - **When to use:** Use for rich domain actions such as checkout, refund, order cancellation, report generation, or multi-entity transactions within an entity controller.
-- **When NOT to use:** Do NOT pair controller-proxy `@EntitySecurity`/`@RateLimit`/`@Idempotent` expecting interception here (`@CustomEndpoint` dispatches directly via `ControllerProxySpecialRouteUtil` before `invokeProtectedOperation` — apply Spring AOP/security inside the delegated `@Component`/`@Service` bean or use `@ServiceOverride`), and do NOT duplicate `@BusinessAction` state transitions.
+- **When NOT to use:** In `0.1.1`, `@CustomEndpoint` executes inside `invokeProtectedOperation` (`@EntitySecurity` resolves by `httpMethod` first — `"GET"`/`"HEAD"` require `readRoles`, `"DELETE"` requires `deleteRoles`, other HTTP verbs require `writeRoles` — plus `@RateLimit`, `@Idempotent`, and field masking), while transaction boundaries belong on the delegated `@Lazy @Service` bean; do NOT duplicate `@BusinessAction` state transitions.
 - **Runtime behavior:** Invokes `delegateBean.delegateMethod` directly through cached `MethodHandle` lookup (does NOT automatically wrap in a DB transaction — place `@Transactional` on a non-final `@Lazy @Service` delegate when mutating data).
 
 | Attribute | Java Type | Default | Required | Allowed / Example | Caveat |
@@ -151,7 +151,7 @@
 - **Purpose:** Binds URL query parameters or Map<String, String> dynamic filter maps.
 - **How to use:** Place `@AutoParam("page")` or `@AutoParam(name = "status", required = false, defaultValue = "ACTIVE")` on method parameters in controller interfaces.
 - **When to use:** Use when keeping controller interfaces 100% Pure Java (zero `org.springframework.web.*` imports) while binding HTTP query parameters.
-- **When NOT to use:** Never use `@AutoParam` for URI path placeholders (`{id}` -> `@AutoVariable`) or JSON request bodies (`@AutoBody`). Note: `v0.1.0` also supports standard Spring `@RequestParam` on controller interfaces if preferred.
+- **When NOT to use:** Never use `@AutoParam` for URI path placeholders (`{id}` -> `@AutoVariable`) or JSON request bodies (`@AutoBody`). Note: `v0.1.1` also supports standard Spring `@RequestParam` on controller interfaces if preferred.
 - **Runtime behavior:** Extracted via DynamicQueryParameterParserHelper with QueryGuardrailEnforcerUtil validation.
 
 | Attribute | Java Type | Default | Required | Allowed / Example | Caveat |
@@ -167,7 +167,7 @@
 - **Purpose:** Binds URI path variables such as UUIDv7 entity IDs.
 - **How to use:** Annotate path identifier parameters like `findById(@AutoVariable("id") UUID id)` inside Pure Java controller interfaces.
 - **When to use:** Use whenever extracting `{id}`, `{slug}`, or `{code}` from URI templates in Pure Java interfaces.
-- **When NOT to use:** Do NOT use for `?query=` parameters (`@AutoParam`) or HTTP JSON bodies (`@AutoBody`). Note: `v0.1.0` also accepts standard `@PathVariable`.
+- **When NOT to use:** Do NOT use for `?query=` parameters (`@AutoParam`) or HTTP JSON bodies (`@AutoBody`). Note: `v0.1.1` also accepts standard `@PathVariable`.
 - **Runtime behavior:** Parsed into typed Java UUID/String values from MVC path templates.
 
 | Attribute | Java Type | Default | Required | Allowed / Example | Caveat |
@@ -352,7 +352,7 @@
 - **Purpose:** Compiles readable English policy clauses into active RBAC, transition, and masking rules.
 - **How to use:** Place `@HumanPolicy` on an entity with structured English phrases, or bind via `spring-nwvmc.human-policies` YAML in `application.yml`. Compiled once by `HumanPolicyRegistryHelper` into `HumanPolicyDefinitionDto`.
 - **When to use:** Use when product managers, compliance officers, or YAML config teams want human-readable domain policies externalized cleanly without code edits.
-- **When NOT to use:** Do NOT write arbitrary non-English prose or free-form essays — `HumanPolicyRegexCompilerHelper` matches deterministic English grammar templates. Use `@EntitySecurity` + `@StateMachine` directly for strict compile-time clarity.
+- **When NOT to use:** Do NOT write arbitrary non-English prose or free-form essays — `HumanLanguagePolicyParserHelper` matches deterministic English grammar templates. Use `@EntitySecurity` + `@StateMachine` directly for strict compile-time clarity.
 - **Runtime behavior:** Inspectable per entity at GET /human-policy and overridable in YAML under spring-nwvmc.human-policies.<Entity>.
 
 | Attribute | Java Type | Default | Required | Allowed / Example | Caveat |
@@ -683,7 +683,7 @@
 - **Purpose:** Prevents concurrent or replayed duplicate writes within configurable TTL windows.
 - **How to use:** Place `@Idempotent` on `@AutoRestController` methods/interfaces (`ProxyIdempotencyGuardHelper`) or non-final Spring `@Service` methods (`IdempotencyAspect` + atomic `IdempotencyStoreProvider`). Failures release the key so clients can safely retry.
 - **When to use:** Use for checkout/payment capture, wallet transfers, webhook ingestion, and POST mutations vulnerable to mobile/network double-taps.
-- **When NOT to use:** Do NOT place on GET reads or `@CustomEndpoint` methods without putting it inside the Spring bean service method where Spring AOP intercepts, and supply Redis `IdempotencyStoreProvider` for multi-pod deployments.
+- **When NOT to use:** Do NOT place on idempotent read-only `GET` endpoints; pair `@Idempotent` on `@AutoRestController` methods (including `@CustomEndpoint` and `@ServiceOverride`) with Redis/JDBC `IdempotencyStoreProvider` for multi-pod deployments, and place `@Transactional` on the delegated `@Lazy @Service` bean when database atomicity is required.
 - **Runtime behavior:** Enforced by IdempotencyAspect + ProxyIdempotencyGuardHelper with Caffeine TTL in-flight locking (throws ConflictBusinessException HTTP 409). Null/blank keys pass through; IdempotencyManagerHelper offers optional SHA-256 helpers.
 
 | Attribute | Java Type | Default | Required | Allowed / Example | Caveat |
@@ -729,7 +729,7 @@
 - **Purpose:** Automatically retries transient failures with configurable exponential backoff.
 - **How to use:** Place `@EntityRetry(maxAttempts = 3, waitDurationMs = 500L)` on `@AutoRestController` methods or classes to automatically recover from transient network/DB lock glitches via Resilience4j.
 - **When to use:** Use for idempotent GET reads, `@AutoPut` replacements, or downstream calls guarded by `@Idempotent` encountering transient hiccups.
-- **When NOT to use:** NEVER place on non-idempotent POST creations or payment charges lacking `@Idempotent` (retries would duplicate charges!), and never stack long backoff delays inside latency-critical endpoints. **Version Note:** `0.1.0` natively excludes 4xx `BaseBusinessException` from `@EntityRetry` retries (legacy `v0.0.3` wrapped caught 4xx into `500 RetryExhaustedException` — upgrade to `0.1.0`).
+- **When NOT to use:** NEVER place on non-idempotent POST creations or payment charges lacking `@Idempotent` (retries would duplicate charges!), and never stack long backoff delays inside latency-critical endpoints. **Version Note:** `0.1.1` natively excludes 4xx `BaseBusinessException` from `@EntityRetry` retries (legacy `v0.0.3` wrapped caught 4xx into `500 RetryExhaustedException` — upgrade to `0.1.1`).
 - **Runtime behavior:** Throws standardized exception if all configured retry attempts exhaust.
 
 | Attribute | Java Type | Default | Required | Allowed / Example | Caveat |
@@ -745,7 +745,7 @@
 - **Purpose:** Computes RFC 7232 weak ETags (W/"...") and emits Cache-Control + HTTP 304 Not Modified responses.
 - **How to use:** Place `@HttpCacheable(maxAgeSeconds = 120, isPrivate = false)` on read-only `@AutoRestController` interfaces or GET methods to emit standard RFC 7232/9111 HTTP caching.
 - **When to use:** Use for semi-static catalogs, reference dictionaries, OpenAPI metadata, or public storefront listings where HTTP `304` eliminates JSON re-transmission.
-- **When NOT to use:** NEVER leave `isPrivate = false` (default) on user-specific PII, tenant-isolated financials, or role-masked endpoints — set `isPrivate = true` or omit HTTP caching completely so CDNs cannot serve one user’s response to another! **Version Note:** `0.1.0` natively supports `ResponseEntity<ApiResponse<MyDto>>` on `@ServiceOverride` methods, unwrapping `ApiResponse.getData()` before SHA-256 ETag hashing (legacy `v0.0.3` required returning `ApiResponse<MyDto>` and manual `HttpCacheEvaluatorHelper` hashing).
+- **When NOT to use:** NEVER leave `isPrivate = false` (default) on user-specific PII, tenant-isolated financials, or role-masked endpoints — set `isPrivate = true` or omit HTTP caching completely so CDNs cannot serve one user’s response to another! **Version Note:** `0.1.1` natively supports `ResponseEntity<ApiResponse<MyDto>>` on `@ServiceOverride` methods, unwrapping `ApiResponse.getData()` before SHA-256 ETag hashing (legacy `v0.0.3` required returning `ApiResponse<MyDto>` and manual `HttpCacheEvaluatorHelper` hashing).
 - **Runtime behavior:** Records HIT/MISS counters in nwvmc.cache.http.requests.
 
 | Attribute | Java Type | Default | Required | Allowed / Example | Caveat |

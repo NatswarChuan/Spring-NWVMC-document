@@ -43,7 +43,7 @@ export const FileStoragePage: React.FC<PageProps> = ({ currentLang }) => {
   framework:
     storage:
       enabled: true
-      provider: LOCAL # LOCAL | S3 | GCS
+      provider: LOCAL # LOCAL | S3 (GCS requires custom FileStorageProvider bean)
       max-file-size: 52428800
       local:
         base-dir: target/uploads

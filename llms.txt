@@ -1,53 +1,51 @@
-# Spring-NWVMC (`0.1.0` — Official Maven Central)
+# Spring-NWVMC (`0.1.1`) — Documentation Index for LLMs & AI Agents
 
-> Official Documentation Portal & Universal AI-Agent Adoption Kit for **Spring-NWVMC `0.1.0`** (`io.github.natswarchuan:spring-nwvmc:0.1.0` on Maven Central).
-> Live Interactive Portal (20 languages): https://natswarchuan.github.io/Spring-NWVMC-document/
-> Framework Source Repository: https://github.com/NatswarChuan/Spring-NWVMC
+> Enterprise declarative REST, GraphQL, persistence, RBAC/ABAC security, resilience, and observability starter (*Next-Wave Virtual Multi-Controller*) for **Java 21 LTS** and **Spring Boot 3.x** (`io.github.natswarchuan:spring-nwvmc:0.1.1` on Maven Central; optional JitPack mirror: `com.github.NatswarChuan:Spring-NWVMC:v0.1.1`).
 
-## Quick Facts
+## Critical Anti-Hallucination & SDD/TDD Facts (Read First)
 
-- **Maven Central Coordinate:** `io.github.natswarchuan:spring-nwvmc:0.1.0` (Java 21 LTS + Spring Boot 3.2.5 / 3.3.5 / 3.4.0; `<parameters>true</parameters>` required)
-- **Optional JitPack Mirror:** `com.github.NatswarChuan:Spring-NWVMC:v0.1.0`
-- **2-Directory Contract & 9 Real Composable Interfaces (40 routes):** `entity/` (JPA `@Entity` extending `BaseAuditEntity`, NEVER `@Data`, NEVER `@SoftDelete`) + `controller/` (`@AutoRestController(basePath = "...")` interface extending `AutoApiController<E>` or `AutoReadApi` (5), `AutoKeysetApi` (1), `AutoAnalyticsApi` (4), `AutoSchemaApi` (5), `AutoWriteApi` (6), `AutoBatchApi` (4), `AutoExportImportApi` (4), `AutoWorkflowApi` (9), `AutoAiApi` (2)).
-- **6 Exact Annotation Packages (60 annotations, 133 attributes):** `io.github.natswarchuan.core.annotation.*` (54), `io.github.natswarchuan.module.cache.http.annotation.HttpCacheable`, `io.github.natswarchuan.module.datasource.annotation.{TargetDataSource, TargetDatabasePlatform}`, `io.github.natswarchuan.module.event.annotation.PublishCloudEvent`, `io.github.natswarchuan.module.lock.annotation.DistributedLock`, `io.github.natswarchuan.module.webhook.annotation.EntityWebhook`.
-- **13 Real Filter Operators (`FilterOperatorConstant`):** `.eq`, `.ne`, `.like`, `.startsWith`, `.endsWith`, `.gt`, `.gte`, `.lt`, `.lte`, `.in`, `.notIn`, `.between`, `.null`.
-- **Verified Runtime & Security Rules:** `@StateMachine` colon syntax `"FROM:TO1,TO2"` + `POST /{id}/transition?targetState=...` (illegal jumps return `422`); `ObjectProvider<T>` for framework `@AutoComponent` helpers; non-final `@Lazy @Service` + lazy caller injection (`ObjectProvider<MyService>`/`@Lazy`) for AOP (`0.1.0` supports method-level `@TargetDataSource` natively); NEVER `@Transactional` on `public final class` Helpers; use `HttpHeaderConstant.HEADER_X_IDEMPOTENCY_KEY` for `"X-Idempotency-Key"`; dev JWT endpoint `POST /api/v1/auth/token?username=admin&role=ROLE_ADMIN`; `JwtTokenService.generateToken(username, userId, roles)` (`username` FIRST); harden prod (`studio.enabled=false`, `default-deny-unannotated-entities=true`, `require-authenticated-api-paths=true`, `ddl-auto=validate`, Springdoc off, `JWT_SECRET >= 32` bytes).
+- **SDD + TDD Mandatory:** Draft `specs/<feature>/spec.md` (`REQ-ID` Given/When/Then), stop on `[NEEDS CLARIFICATION]`, build `plan.md` + `tasks.md`, execute **RED → GREEN → REFACTOR** across 4 test tiers with zero `@Disabled`.
+- **Artifact & Build:** Maven Central `io.github.natswarchuan:spring-nwvmc:0.1.1` (no `v` prefix, standalone `spring-boot-dependencies` BOM `3.3.5`, optional `spring-boot-starter-websocket`) + Java 21 + `<parameters>true</parameters>` in `maven-compiler-plugin`.
+- **9 Real Composable Interfaces (40 routes):** `AutoReadApi` (5), `AutoKeysetApi` (1), `AutoAnalyticsApi` (4), `AutoSchemaApi` (5), `AutoWriteApi` (6), `AutoBatchApi` (4), `AutoExportImportApi` (4), `AutoWorkflowApi` (9), `AutoAiApi` (2). NEVER invent `AutoAuditApi` or `AutoStateApi`.
+- **13 Real Filter Operators (`FilterOperatorConstant`):** `.eq`, `.ne`, `.like`, `.startsWith`, `.endsWith`, `.gt`, `.gte`, `.lt`, `.lte`, `.in`, `.notIn`, `.between`, `.null` (NEVER `__gte`, `.neq`, `.ilike`, `.isNull`, `.isNotNull`).
+- **Runtime & Security Guardrails:** Extend `BaseAuditEntity` (NEVER `@Data`, NEVER `@SoftDelete`); `@StateMachine` colon syntax `"FROM:TO1,TO2"` + `?targetState=` (illegal jumps return `422`); inject framework `@AutoComponent` helpers via `ObjectProvider<T>`; non-final `@Lazy @Service` + lazy injection (`0.1.1` executes framework aspects strictly after `ExposeInvocationInterceptor`, supports method/class `@TargetDataSource` natively, routes all dynamic routes including `@CustomEndpoint`, `/ai/query`, and `/events` through `invokeProtectedOperation`, dispatches real HTTP webhooks via `WebhookHttpTransportProvider` + SSRF guard, aligns `<Entity>EjectedDto` code ejection, fails fast on `BindException`, and defaults JWT TTL to `3600` seconds); use `HttpHeaderConstant.HEADER_X_IDEMPOTENCY_KEY` for `"X-Idempotency-Key"`; dev JWT is `POST /api/v1/auth/token?username=admin&role=ROLE_ADMIN` and `JwtTokenService.generateToken(username, userId, roles)`; harden prod (`studio.enabled=false`, `default-deny-unannotated-entities=true`, `require-authenticated-api-paths=true`, `JWT_SECRET >= 32` B, Springdoc off, `ddl-auto=validate`).
 
-## AI-Agent Adoption Kit
+## Quick Adoption Kit Links (Canonical HTTPS — GitHub Pages Safe)
 
-- [AI-Agent Kit README](ai-agent-kit/README.md)
-- [INTRO](ai-agent-kit/INTRO.md)
-- [RULES](ai-agent-kit/RULES.md)
-- [SKILL](ai-agent-kit/SKILL.md)
-- [CHECKLIST](ai-agent-kit/CHECKLIST.md)
-- [01 — Exact 60 Annotations & 133 Attributes](ai-agent-kit/references/01-annotations-exact-matrix.md)
-- [02 — 40 Auto-Endpoints & 13 Dot-Syntax Operators](ai-agent-kit/references/02-endpoints-and-query-dsl.md)
-- [03 — Exact YAML Properties, Multi-Datasource & Profiles](ai-agent-kit/references/03-yaml-properties-and-profiles.md)
-- [04 — Verified Copy-Paste Cookbook (incl. @MultiTenant & DB-RBAC)](ai-agent-kit/references/04-cookbook-verified-patterns.md)
-- [05 — Exact Non-Annotation Class, Constant & SPI Imports](ai-agent-kit/references/05-imports-and-spi-contracts.md)
-- [06 — SDD (Spec-Driven) & TDD (Test-Driven) Playbook](ai-agent-kit/references/06-sdd-and-tdd-playbook.md)
-- [SDD Starter Templates (`spec.template.md`, `plan.template.md`, `tasks.template.md`)](ai-agent-kit/templates/)
+- [AI-Agent Adoption Kit README](https://raw.githubusercontent.com/NatswarChuan/Spring-NWVMC-document/main/ai-agent-kit/README.md): English onboarding guide, compatibility matrix for every AI coding tool and LLM, hardened zero-clone 1-command installers (`install.ps1` / `install.sh`), and starter prompts.
+- [INTRO](https://raw.githubusercontent.com/NatswarChuan/Spring-NWVMC-document/main/ai-agent-kit/INTRO.md): Architecture, Maven Central `0.1.1` setup, 2-Directory Contract, 9 composable API interfaces, 6 built-in platform endpoint groups.
+- [RULES](https://raw.githubusercontent.com/NatswarChuan/Spring-NWVMC-document/main/ai-agent-kit/RULES.md): Mandatory SDD/TDD protocol, strict anti-hallucination & AppSec guardrails (`< 24 KB`).
+- [SKILL](https://raw.githubusercontent.com/NatswarChuan/Spring-NWVMC-document/main/ai-agent-kit/SKILL.md): Progressive-disclosure `spring-nwvmc-adoption` runbook (**7 workflows** `0`–`6` + **15-row** troubleshooting matrix).
+- [CHECKLIST](https://raw.githubusercontent.com/NatswarChuan/Spring-NWVMC-document/main/ai-agent-kit/CHECKLIST.md): **7-phase** (Phase 0–6) SDD, Pre-Flight, Design, Runtime Gotchas, Production Security Lockdown, Multi-Pod Performance & TDD Go-Live checklist.
+- [60 Annotations & 133 Attributes Reference](https://raw.githubusercontent.com/NatswarChuan/Spring-NWVMC-document/main/ai-agent-kit/references/01-annotations-exact-matrix.md)
+- [40 Auto-Endpoints & 13 Query Operators](https://raw.githubusercontent.com/NatswarChuan/Spring-NWVMC-document/main/ai-agent-kit/references/02-endpoints-and-query-dsl.md)
+- [YAML Properties & Profiles](https://raw.githubusercontent.com/NatswarChuan/Spring-NWVMC-document/main/ai-agent-kit/references/03-yaml-properties-and-profiles.md)
+- [Verified Cookbook Patterns](https://raw.githubusercontent.com/NatswarChuan/Spring-NWVMC-document/main/ai-agent-kit/references/04-cookbook-verified-patterns.md)
+- [Exact Non-Annotation Class & SPI Imports](https://raw.githubusercontent.com/NatswarChuan/Spring-NWVMC-document/main/ai-agent-kit/references/05-imports-and-spi-contracts.md)
+- [SDD & TDD Playbook](https://raw.githubusercontent.com/NatswarChuan/Spring-NWVMC-document/main/ai-agent-kit/references/06-sdd-and-tdd-playbook.md)
+- [SDD Starter Templates (`spec` / `plan` / `tasks`)](https://github.com/NatswarChuan/Spring-NWVMC-document/tree/main/ai-agent-kit/templates)
 
 ## Platform Drop-In Adapters
 
-- [AGENTS.md (Codex / Antigravity / Open Standard)](ai-agent-kit/adapters/AGENTS.md)
-- [CLAUDE.md (Claude Code)](ai-agent-kit/adapters/CLAUDE.md)
-- [GEMINI.md (Antigravity / Gemini CLI)](ai-agent-kit/adapters/GEMINI.md)
-- [Cursor Rule (.mdc)](ai-agent-kit/adapters/cursor/spring-nwvmc.mdc)
-- [GitHub Copilot Instructions](ai-agent-kit/adapters/copilot-instructions.md)
-- [Windsurf Rules](ai-agent-kit/adapters/windsurfrules)
-- [Cline / Roo Code Rules](ai-agent-kit/adapters/clinerules)
-- [Generic LLM System Prompt](ai-agent-kit/adapters/GENERIC_LLM_PROMPT.md)
+- [AGENTS.md](https://raw.githubusercontent.com/NatswarChuan/Spring-NWVMC-document/main/ai-agent-kit/adapters/AGENTS.md)
+- [CLAUDE.md](https://raw.githubusercontent.com/NatswarChuan/Spring-NWVMC-document/main/ai-agent-kit/adapters/CLAUDE.md)
+- [GEMINI.md](https://raw.githubusercontent.com/NatswarChuan/Spring-NWVMC-document/main/ai-agent-kit/adapters/GEMINI.md)
+- [Cursor Rule (.mdc)](https://raw.githubusercontent.com/NatswarChuan/Spring-NWVMC-document/main/ai-agent-kit/adapters/cursor/spring-nwvmc.mdc)
+- [GitHub Copilot Instructions](https://raw.githubusercontent.com/NatswarChuan/Spring-NWVMC-document/main/ai-agent-kit/adapters/copilot-instructions.md)
+- [Windsurf Rules](https://raw.githubusercontent.com/NatswarChuan/Spring-NWVMC-document/main/ai-agent-kit/adapters/windsurfrules)
+- [Cline / Roo Code Rules](https://raw.githubusercontent.com/NatswarChuan/Spring-NWVMC-document/main/ai-agent-kit/adapters/clinerules)
+- [Generic LLM System Prompt](https://raw.githubusercontent.com/NatswarChuan/Spring-NWVMC-document/main/ai-agent-kit/adapters/GENERIC_LLM_PROMPT.md)
 
-## Human Reference Manuals & 20-Language Topic Guides (140 Markdown Guides)
+## Multi-Language Documentation Guides (20 Languages × 7 Topics = 140 Guides)
 
-- [Interactive Portal (20 Languages)](index.html)
+- [Interactive Portal (20 Languages)](https://natswarchuan.github.io/Spring-NWVMC-document/): Searchable Hub-and-Spoke portal (`34` pages) with dedicated [`#ai-agent-kit`](https://natswarchuan.github.io/Spring-NWVMC-document/#ai-agent-kit) page.
 - [All 20-Language Topic Guides Index (`topics/README.md`)](topics/README.md)
-- [English Reference Manual](GUIDE_EN.md)
+- [AI-Agent Adoption Kit Topic Guide (EN)](topics/en/07_AI_AGENT_ADOPTION_KIT.md)
+- [AI-Agent Adoption Kit Topic Guide (VI)](topics/vi/07_AI_AGENT_ADOPTION_KIT.md)
+- [AI-Agent Adoption Kit Topic Guide (JA)](topics/ja/07_AI_AGENT_ADOPTION_KIT.md)
+- [AI-Agent Adoption Kit Topic Guide (ZH)](topics/zh/07_AI_AGENT_ADOPTION_KIT.md)
+- [English Manual](GUIDE_EN.md)
 - [Tiếng Việt Manual](GUIDE_VI.md)
 - [日本語マニュアル](GUIDE_JA.md)
 - [中文参考手册](GUIDE_ZH.md)
-- [Topic Guides — English (`en/01..07`)](topics/en/01_GETTING_STARTED.md)
-- [Topic Guides — Tiếng Việt (`vi/01..07`)](topics/vi/01_GETTING_STARTED.md)
-- [Topic Guides — 日本語 (`ja/01..07`)](topics/ja/01_GETTING_STARTED.md)
-- [Topic Guides — 中文 (`zh/01..07`)](topics/zh/01_GETTING_STARTED.md)
+- [Full Repository `llms.txt`](https://raw.githubusercontent.com/NatswarChuan/Spring-NWVMC-document/main/llms.txt)

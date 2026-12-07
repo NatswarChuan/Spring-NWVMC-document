@@ -1,4 +1,4 @@
-# 03. 13 動的フィルタ演算子、Query Guardrails、Keyset O(1) および GraphQL SDL（`0.1.0`）
+# 03. 13 動的フィルタ演算子、Query Guardrails、Keyset O(1) および GraphQL SDL（`0.1.1`）
 
 > **言語**: [English](../en/03_QUERY_AND_DATA_ACCESS.md) | [Tiếng Việt](../vi/03_QUERY_AND_DATA_ACCESS.md) | **日本語** | [中文](../zh/03_QUERY_AND_DATA_ACCESS.md) | [全 20 言語一覧](../README.md) | [完全リファレンスマニュアル](../../GUIDE_JA.md) | [20言語インタラクティブポータル](../../index.html#query-operators)
 

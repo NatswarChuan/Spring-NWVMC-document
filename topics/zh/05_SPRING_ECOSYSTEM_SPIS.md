@@ -1,4 +1,4 @@
-# 05. 8 个 SPI Customizer 扩展接口、`@CustomEndpoint` 与 `@ServiceOverride`（`0.1.0`）
+# 05. 8 个 SPI Customizer 扩展接口、`@CustomEndpoint` 与 `@ServiceOverride`（`0.1.1`）
 
 > **语言**: [English](../en/05_SPRING_ECOSYSTEM_SPIS.md) | [Tiếng Việt](../vi/05_SPRING_ECOSYSTEM_SPIS.md) | [日本語](../ja/05_SPRING_ECOSYSTEM_SPIS.md) | **中文** | [全部 20 种语言](../README.md) | [完整参考手册](../../GUIDE_ZH.md) | [20 语言互动文档门户](../../index.html#customizers)
 
@@ -22,7 +22,7 @@
 `7` 个核心遥测分组（`CustomizerGroupConstant`）已注册的 Bean 可通过 `GET /api/v1/system/customizers` 实时巡检（`StorageCustomizer` 由 `StorageCustomizerRegistryHelper` 独立管理）。
 
 
-> **运行期拦截器与元数据/遥测钩子说明（`0.1.0`）：** `SecurityIdentityCustomizer` 会由 `SecurityFilterChainBridge` 与 `SecurityAuthorityDecisionHelper` 在每次请求中实时执行（自定义权限增强与 ABAC 投票）；其余 `7` 个 `*Customizer` 用于注册上下文元数据与遥测描述符，可通过 `GET /api/v1/system/customizers` 与 `StorageCustomizerRegistryHelper` 查询。
+> **运行期拦截器与元数据/遥测钩子说明（`0.1.1`）：** `SecurityIdentityCustomizer` 会由 `SecurityFilterChainBridge` 与 `SecurityAuthorityDecisionHelper` 在每次请求中实时执行（自定义权限增强与 ABAC 投票）；其余 `7` 个 `*Customizer` 用于注册上下文元数据与遥测描述符，可通过 `GET /api/v1/system/customizers` 与 `StorageCustomizerRegistryHelper` 查询。
 
 ---
 

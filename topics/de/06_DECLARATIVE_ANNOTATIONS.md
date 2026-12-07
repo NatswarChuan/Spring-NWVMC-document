@@ -1,8 +1,8 @@
-# 06. Vollständige Spezifikation aller 60 deklarativen Annotationen (`0.1.0`)
+# 06. Vollständige Spezifikation aller 60 deklarativen Annotationen (`0.1.1`)
 
 > **Sprachen**: **Deutsch** | [English](../en/06_DECLARATIVE_ANNOTATIONS.md) | [Tiếng Việt](../vi/06_DECLARATIVE_ANNOTATIONS.md) | [日本語](../ja/06_DECLARATIVE_ANNOTATIONS.md) | [中文](../zh/06_DECLARATIVE_ANNOTATIONS.md) | [Alle 20 Sprachen](../README.md) | [Vollständiges Handbuch (EN)](../../GUIDE_EN.md) | [Interaktives Portal (20 Sprachen)](../../index.html#annotations)
 
-Umfassende technische Referenz aller **60 deklarativen Annotationen** in `io.github.natswarchuan:spring-nwvmc:0.1.0`, direkt aus den Java-`@interface`-Quellen extrahiert: exaktes Package, `@Target`, **jedes Attribut**, Java-Typ, Standardwert, Pflicht-/Optional-Status, **Verwendung**, **wann einsetzen**, **wann NICHT einsetzen & Stolperfallen**, sowie verifizierte Java-Codebeispiele.
+Umfassende technische Referenz aller **60 deklarativen Annotationen** in `io.github.natswarchuan:spring-nwvmc:0.1.1`, direkt aus den Java-`@interface`-Quellen extrahiert: exaktes Package, `@Target`, **jedes Attribut**, Java-Typ, Standardwert, Pflicht-/Optional-Status, **Verwendung**, **wann einsetzen**, **wann NICHT einsetzen & Stolperfallen**, sowie verifizierte Java-Codebeispiele.
 
 ## Schnellübersicht (60 Annotationen)
 
@@ -135,7 +135,7 @@ ApiResponse<Map<String, String>> getTaxonomyEscapeHatchStats();
 - **Laufzeitverhalten**: Ruft delegateBean.delegateMethod über einen gepufferten MethodHandle samt Validierung und Transaktion auf.
 - **Verwendung**: Definieren Sie eine Interface-Methode mit `path`, `httpMethod`, `delegateBean` und `delegateMethod` auf einen Spring-Helper.
 - **Wann verwenden**: Ideal für fachliche Workflow-Endpunkte wie Checkout, Erstattung, Freigaben oder entitätsübergreifende Transaktionen.
-- **Wann NICHT verwenden & Fallstricke**: NICHT auf Proxy-Aspekte verlassen (`ControllerProxySpecialRouteUtil` greift vor `invokeProtectedOperation`); Spring AOP auf den delegierten Bean setzen und für einfache Übergänge `@BusinessAction` nutzen.
+- **Wann NICHT verwenden & Fallstricke**: In `0.1.1` läuft `@CustomEndpoint` innerhalb von `invokeProtectedOperation` (`@EntitySecurity` prüft zuerst nach HTTP-Verb — `GET`/`HEAD`→`readRoles`, `DELETE`→`deleteRoles`, Schreibzugriffe→`writeRoles` — plus `@RateLimit` und `@Idempotent` aktiv); `@Transactional` auf dem `@Lazy @Service`-Bean platzieren und für einfache Übergänge `@BusinessAction` nutzen.
 
 | Attribut | Java-Typ | Standardwert | Pflicht | Zulässige Werte & Beispiel | Beschreibung & Laufzeithinweise |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -1204,7 +1204,7 @@ private String effect; // ALLOW or DENY
 | Attribut | Java-Typ | Standardwert | Pflicht | Zulässige Werte & Beispiel | Beschreibung & Laufzeithinweise |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | `value` | `String[]` | `{}` | Nein (Optional) | Array mit null oder mehr gültigen Werten: `{"productCatalog"}` (Caffeine/Redis cache region names).<br/>`@AutoCacheable(value = {"productCatalog"}, key = "#id")` | Logische Cache-Namen in Caffeine L1 oder Redis L2.<br/>*Hinweis:* Regionennamen müssen zur Caffeine/Redis-Konfiguration passen; jede Schreiboperation mit `@AutoCacheEvict` koppeln. |
-| `key` | `String` | `""` | Nein (Optional) | SpEL-Ausdruck mit Methodenparametern (z. B. `"'product:' + #id"`) oder `""` für automatische Schlüsselbildung.<br/>`@AutoCacheable(value = {"products"}, key = "'sku:' + #skuCode")` | SpEL-Schlüsselausdruck (v0.1.0 löst `EntityName:id` deterministisch auf).<br/>*Hinweis:* In Multi-Tenant-Apps stets die Mandanten-ID im Cache-Schlüssel aufnehmen. |
+| `key` | `String` | `""` | Nein (Optional) | SpEL-Ausdruck mit Methodenparametern (z. B. `"'product:' + #id"`) oder `""` für automatische Schlüsselbildung.<br/>`@AutoCacheable(value = {"products"}, key = "'sku:' + #skuCode")` | SpEL-Schlüsselausdruck (v0.1.1 löst `EntityName:id` deterministisch auf).<br/>*Hinweis:* In Multi-Tenant-Apps stets die Mandanten-ID im Cache-Schlüssel aufnehmen. |
 
 ```java
 @AutoCacheable(value = {"products"}, key = "#id")

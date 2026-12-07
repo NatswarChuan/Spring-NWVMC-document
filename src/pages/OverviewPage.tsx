@@ -204,17 +204,17 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
             </tr>
             <tr>
               <td>{pickText(STAGE1_CONTENT.ovCompatRowLicense, currentLang)}</td>
-              <td><code>io.github.natswarchuan:spring-nwvmc:0.1.0</code></td>
+              <td><code>io.github.natswarchuan:spring-nwvmc:0.1.1</code></td>
               <td><code>Apache-2.0 · &lt;parameters&gt;true&lt;/parameters&gt;</code></td>
             </tr>
             <tr>
               <td>{pickText(STAGE1_CONTENT.ovCompatRowCore, currentLang)}</td>
-              <td><code>web · websocket · data-jpa · validation · security · cache · actuator</code></td>
+              <td><code>web · data-jpa · validation · security · cache · actuator · resilience4j</code></td>
               <td><RichDocText text={STAGE1_CONTENT.ovCompatRowCoreDesc} currentLang={currentLang} /></td>
             </tr>
             <tr>
               <td>{pickText(STAGE1_CONTENT.ovCompatRowOpt, currentLang)}</td>
-              <td><code>redis (optional=true) · built-in HttpClient S3 · pure-Java AI parser</code></td>
+              <td><code>redis · websocket (optional=true) · built-in HttpClient S3 · pure-Java AI parser</code></td>
               <td><RichDocText text={STAGE1_CONTENT.ovCompatRowOptDesc} currentLang={currentLang} /></td>
             </tr>
           </tbody>
@@ -258,7 +258,7 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
             code: `<dependency>
   <groupId>io.github.natswarchuan</groupId>
   <artifactId>spring-nwvmc</artifactId>
-  <version>0.1.0</version>
+  <version>0.1.1</version>
 </dependency>
 
 <!-- Mandatory: retain parameter names for SpEL keys & Spring MVC bindings -->
@@ -277,7 +277,7 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
             fileName: 'build.gradle.kts',
             highlightLines: [2, 6],
             code: `dependencies {
-  implementation("io.github.natswarchuan:spring-nwvmc:0.1.0")
+  implementation("io.github.natswarchuan:spring-nwvmc:0.1.1")
 }
 
 tasks.withType<JavaCompile> {
@@ -301,7 +301,7 @@ tasks.withType<JavaCompile> {
 <dependency>
   <groupId>com.github.NatswarChuan</groupId>
   <artifactId>Spring-NWVMC</artifactId>
-  <version>v0.1.0</version>
+  <version>v0.1.1</version>
 </dependency>`,
           },
         ]}
@@ -336,6 +336,7 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import java.math.BigDecimal;
 import lombok.AllArgsConstructor;
+import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -344,6 +345,7 @@ import lombok.experimental.SuperBuilder;
 @Entity
 @Table(name = "tbl_product_catalogs")
 @Getter @Setter @NoArgsConstructor @AllArgsConstructor @SuperBuilder
+@EqualsAndHashCode(callSuper = true)
 @EntitySecurity(
     readRoles = {RoleConstant.ROLE_USER, RoleConstant.ROLE_ADMIN, RoleConstant.ROLE_SUPER_ADMIN},
     writeRoles = {RoleConstant.ROLE_ADMIN, RoleConstant.ROLE_SUPER_ADMIN},

@@ -1,4 +1,4 @@
-# 04. 보안, 멀티클라우드 스토리지, `@ServiceOverride`, 메트릭 및 20개 언어 i18n (`0.1.0`)
+# 04. 보안, 멀티클라우드 스토리지, `@ServiceOverride`, 메트릭 및 20개 언어 i18n (`0.1.1`)
 
 > **언어**: **한국어** | [English](../en/04_ADVANCED_ENTERPRISE_FEATURES.md) | [Tiếng Việt](../vi/04_ADVANCED_ENTERPRISE_FEATURES.md) | [日本語](../ja/04_ADVANCED_ENTERPRISE_FEATURES.md) | [中文](../zh/04_ADVANCED_ENTERPRISE_FEATURES.md) | [전체 20개 언어](../README.md) | [전체 매뉴얼 (EN)](../../GUIDE_EN.md) | [20개 언어 인터랙티브 포털](../../index.html#security-rbac)
 

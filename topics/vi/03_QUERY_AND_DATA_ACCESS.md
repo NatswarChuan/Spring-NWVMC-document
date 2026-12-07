@@ -1,4 +1,4 @@
-# 03. Truy Vấn Động 13 Toán Tử, Query Guardrails, Keyset `O(1)` & GraphQL SDL (`0.1.0`)
+# 03. Truy Vấn Động 13 Toán Tử, Query Guardrails, Keyset `O(1)` & GraphQL SDL (`0.1.1`)
 
 > **Ngôn ngữ**: [English](../en/03_QUERY_AND_DATA_ACCESS.md) | **Tiếng Việt** | [日本語](../ja/03_QUERY_AND_DATA_ACCESS.md) | [中文](../zh/03_QUERY_AND_DATA_ACCESS.md) | [Đủ 20 Ngôn Ngữ](../README.md) | [Cẩm Nang Đầy Đủ](../../GUIDE_VI.md) | [Cổng Tài Liệu 20 Ngôn Ngữ](../../index.html#query-operators)
 

@@ -1,4 +1,4 @@
-# Spring-NWVMC (`0.1.0`) — Exact YAML Configuration Properties & Profiles
+# Spring-NWVMC (`0.1.1`) — Exact YAML Configuration Properties & Profiles
 
 > **100% Verified 1:1** against `controller-to-api-framework/src/main/java/io/github/natswarchuan/config/properties/*.java`.
 > Use ONLY these exact keys under `app.framework.*` and `spring-nwvmc.human-policies.*`.
@@ -70,7 +70,7 @@ app:
       dynamic-database-rbac-enabled: true
       database-rbac-cache-ttl-seconds: 60
       jwt-secret: ${JWT_SECRET}           # Shared across pods! >= 32 UTF-8 bytes (HS256) / >= 64 bytes (HS512)
-      jwt-expiration-seconds: 86400
+      jwt-expiration-seconds: 3600
       fail-fast-weak-jwt-secret: true     # ALWAYS true in prod!
       default-deny-unannotated-entities: true   # Fail-closed: reject entities missing @EntitySecurity
       require-authenticated-api-paths: true     # Fail-closed: require auth on /api/v1/** (allowlist public GETs via SecurityIdentityCustomizer)
@@ -257,7 +257,7 @@ app:
         path-style-access: true
         presigned-url-ttl-seconds: 900
 
-# Google Cloud Storage
+# Google Cloud Storage (in 0.1.1+, GCS fails closed with StorageConfigurationException unless you supply a custom FileStorageProvider bean; prefer provider: LOCAL or S3)
 # app.framework.storage.provider: GCS
 # app.framework.storage.gcs.bucket-name: ${GCS_BUCKET}
 # app.framework.storage.gcs.project-id: ${GCP_PROJECT_ID}

@@ -1,6 +1,6 @@
-# Spring-NWVMC (`0.1.0`) — Universal AI-Agent Rules, SDD/TDD Protocol & Anti-Hallucination Guardrails
+# Spring-NWVMC (`0.1.1`) — Universal AI-Agent Rules, SDD/TDD Protocol & Anti-Hallucination Guardrails
 
-> **Scope:** Applies to EVERY AI coding agent and LLM (**Claude**, **Gemini / Antigravity**, **Codex / ChatGPT**, **Cursor**, **Copilot**, **Windsurf**, **Cline / Roo**, **DeepSeek**, **Qwen**, **Grok**, **Llama**, **Mistral**) when integrating, extending, or debugging an application built on **Spring-NWVMC `0.1.0`** (`io.github.natswarchuan:spring-nwvmc:0.1.0`).
+> **Scope:** Applies to EVERY AI coding agent and LLM (**Claude**, **Gemini / Antigravity**, **Codex / ChatGPT**, **Cursor**, **Copilot**, **Windsurf**, **Cline / Roo**, **DeepSeek**, **Qwen**, **Grok**, **Llama**, **Mistral**) when integrating, extending, or debugging an application built on **Spring-NWVMC `0.1.1`** (`io.github.natswarchuan:spring-nwvmc:0.1.1`).
 >
 > **Golden Rule:** NEVER guess an annotation name, attribute, YAML key, URL path, or query operator — and NEVER write production code before specifying the contract (**SDD**) and writing a failing test (**TDD**).
 
@@ -35,13 +35,13 @@ Load full templates and test recipes from `references/06-sdd-and-tdd-playbook.md
 1. **Use ONLY the 60 real framework annotations from their exact 6 Java packages** (listed in `references/01-annotations-exact-matrix.md`).
    - **FORBIDDEN fictional annotations (DO NOT INVENT):** `@SoftDelete` (soft-delete is built into `BaseAuditEntity.deleted`), `@AutoRest`, `@EnableNwvmc`, `@EnableAutoApi`, `@AutoCrudController`, `@DynamicController`, `@FieldMask`, `@RateLimiter`.
 2. **Exact Version Lock & Compiler Flag:**
-   - Use **`io.github.natswarchuan:spring-nwvmc:0.1.0`** (Maven Central — primary; optional JitPack mirror: `com.github.NatswarChuan:Spring-NWVMC:v0.1.0`).
+   - Use **`io.github.natswarchuan:spring-nwvmc:0.1.1`** (Maven Central — primary, standalone `spring-boot-dependencies:3.3.5` BOM; optional JitPack mirror: `com.github.NatswarChuan:Spring-NWVMC:v0.1.1`; add `spring-boot-starter-websocket` explicitly if using STOMP since it is `<optional>true</optional>` in `0.1.1`).
    - Always configure `<maven-compiler-plugin>` with `<parameters>true</parameters>` (Java **21**). Without `-parameters`, SpEL keys like `#stockSkuCode` in `@DistributedLock` / `@AutoCacheable` fail to resolve parameter names.
 3. **Never write boilerplate CRUD `Repository` / `Service` / `Controller` classes** for entities managed by `@AutoRestController`. Put the domain entity in `entity/` and a thin interface extending `AutoApiController<E>` (or composable `AutoReadApi<E>`..`AutoAiApi<E>`) in `controller/`.
 
 ---
 
-## 2. Critical Runtime Syntax Rules (Empirically Verified Against `v0.1.0`)
+## 2. Critical Runtime Syntax Rules (Empirically Verified Against `v0.1.1`)
 
 These 8 syntax rules prevent the most common LLM hallucinations and runtime failures:
 
@@ -93,19 +93,19 @@ These 8 syntax rules prevent the most common LLM hallucinations and runtime fail
   2. Annotate the `@Service` class with **`@Lazy`** (`org.springframework.context.annotation.Lazy`) so Spring creates its AOP proxy after framework aspects are registered.
   3. **CRITICAL:** Any consumer `@Component` (such as a Helper or Controller delegate) that injects a `@Lazy` AOP `@Service` MUST ALSO inject it via **`ObjectProvider<MyService>`** (or annotate the constructor parameter with **`@Lazy`**). Eager constructor injection forces early instantiation before `AutoCacheAspect` registers and silently defeats caching!
   4. **Never place `@Transactional` on a `public final class` Helper** — Spring CGLIB fails at startup with `AopConfigException: Cannot subclass final class`. Keep `@Transactional` strictly on non-final `@Lazy @Service` classes.
-  5. **`@TargetDataSource` in `0.1.0`:** Spring-NWVMC `0.1.0` natively splits method-level and class-level `@TargetDataSource` AspectJ pointcuts, so method-level `@TargetDataSource(DataSourceConstant.DATASOURCE_REPLICA)` works cleanly without forcing class-level `REPLICA` on mixed read/write services (class-level workaround was only needed on legacy `v0.0.3`).
+  5. **`@TargetDataSource` & Aspect Ordering in `0.1.1`:** Spring-NWVMC `0.1.1` splits method-level and class-level `@TargetDataSource` AspectJ pointcuts AND orders framework aspects (`AspectOrderConstant`: `Ordered.HIGHEST_PRECEDENCE + 100..130`) strictly after Spring's `ExposeInvocationInterceptor` (`Ordered.HIGHEST_PRECEDENCE + 1`) so `@TargetDataSource` + `@AutoCacheable` execute cleanly without unbound `JoinPointMatch` errors.
   6. **Multi-Pod Concurrency & `@Idempotent` Header Constant:** Default Caffeine `@DistributedLock` and `@Idempotent` stores are single-JVM only — plug Redis/JDBC `DistributedLockProvider` and `IdempotencyStoreProvider` (`io.github.natswarchuan.module.idempotent.provider.IdempotencyStoreProvider`) for multi-pod Kubernetes, acquire `@DistributedLock` in an outer non-transactional facade calling `@Transactional`, and use **`HttpHeaderConstant.HEADER_X_IDEMPOTENCY_KEY`** (or `AopConstant.HEADER_IDEMPOTENCY_KEY`) for `"X-Idempotency-Key"` (NEVER `HttpHeaderConstant.HEADER_IDEMPOTENCY_KEY`, which equals `"Idempotency-Key"` and silently skips deduplication!).
 
 ### Rule 2.7 — Keep `@AutoRestController(readDto = ...)` Controllers Dedicated to That Entity's Projection
 - `ControllerDtoContractUtil` projects responses returned from a controller declaring `readDto = ProductReadDto.class` through `ProductReadDto` (stripping fields absent from the DTO).
 - Never mount unrelated custom DTO routes (e.g., `CategorySalesAnalyticsDto`) on a `readDto`-projected controller; mount them on a controller without `readDto` or a dedicated interface.
 
-### Rule 2.8 — Verified Runtime Event Names, Auth Token Endpoint & `0.1.0` Native Fixes
+### Rule 2.8 — Verified Runtime Event Names, Auth Token Endpoint & `0.1.1` Native Fixes
 - **Dev Demo JWT Endpoint:** **`POST /api/v1/auth/token?username=admin&role=ROLE_ADMIN`** (`200 OK`, JSON `$.data.token`, `$.data.userId`, `$.data.username`, `$.data.role`). NEVER call `GET /system/studio/demo-token` (`404`) or `GET /api/v1/auth/token` (`405`).
-- **Programmatic JWT Minting in Tests:** `jwtTokenService.generateToken(String username, String userId, Set<String> roles)` — **`username` is FIRST, `userId` is SECOND!**
+- **Programmatic JWT Minting in Tests:** `jwtTokenService.generateToken(String username, String userId, Set<String> roles)` — **`username` is FIRST, `userId` is SECOND!** Default JWT TTL is `3600` seconds (`1h`).
 - **Outbox event types (`EventConstant`):** `"ENTITY_CREATED"`, `"ENTITY_UPDATED"`, `"ENTITY_DELETED"`, `"ENTITY_STATE_CHANGED"` (NOT `"CREATED"`).
 - **File upload status:** `POST /api/v1/storage/upload` returns HTTP **`201 Created`** (`data.fileId`).
-- **Maven Central `0.1.0` Native Fixes (vs legacy `0.0.3`):** `0.1.0` natively preserves `ResponseEntity` headers (`ETag`/`Cache-Control`), unwraps `ApiResponse.getData()` before SHA-256 ETag hashing (ignoring random `traceId`), skips double-wrapping `ResponseEntity` in `DynamicResponseUtil`, splits method/class `@TargetDataSource` AspectJ pointcuts, and passes 4xx `BaseBusinessException` through `@EntityRetry` without wrapping into `500 RetryExhaustedException`. If consuming legacy `v0.0.3`, return `ApiResponse<MyDto>` from `@HttpCacheable` `@ServiceOverride` helpers and keep `@EntityRetry` off 4xx endpoints.
+- **`0.1.1` Native Hardening:** Preserves `ResponseEntity` headers (`ETag`/`Cache-Control`), unwraps `ApiResponse.getData()` before SHA-256 ETag hashing, passes 4xx `BaseBusinessException` through `@EntityRetry`, routes ALL dynamic routes (`@CustomEndpoint`, `/ai/query`, `/events`) through `invokeProtectedOperation`, dispatches real HTTP webhooks via `WebhookHttpTransportProvider` SPI + `WebhookSsrfGuardUtil`, enforces `app.framework.storage.enabled` + CWE-22 Local / real SigV4 S3 / fail-closed GCS (`StorageConfigurationException`), applies `SecurityIdentityCustomizer` before `anyRequest()`, fails fast on `BindException` (`InvalidConfigurationException`), aligns `<Entity>EjectedDto` code ejection, and respects user SPI `@Bean`s (`DistributedLockProvider`, `IdempotencyStoreProvider`, `WebhookHttpTransportProvider`, `RateLimiterProvider`).
 - **Built-in route aliases (both work identically):** `/ai/context` ↔ `/ai-context`, `/ai/query` ↔ `/ai-query`, `/events` ↔ `/stream`, `/human-policy` ↔ `/policy-summary`.
 
 ---
@@ -116,20 +116,20 @@ These 8 syntax rules prevent the most common LLM hallucinations and runtime fail
 2. **NEVER put Lombok `@Data` on a JPA `@Entity`**: causes `StackOverflowError` and breaks Hibernate proxies. Use `@Getter @Setter @NoArgsConstructor @AllArgsConstructor @SuperBuilder @EqualsAndHashCode(callSuper = true)`.
 3. **Always annotate entities with `@EntitySecurity`** (`readRoles`, `writeRoles`, `deleteRoles`) and protect sensitive columns with `@FieldSecurity(viewRoles = ..., nullifyInsteadOfMask = true)` (or `maskPattern = "******"`).
    - Never use `@EntitySecurity(permitAll = true)` on PII, financial, or write-enabled entities.
-   - Custom `@AutoGet` + `@ServiceOverride` methods whose name is not in `SecurityConstant.READ_OPERATIONS` default to `writeRoles` (fail-closed) unless authorized via `@SecurityPolicyEntity` or `SecurityIdentityCustomizer`.
+   - In `0.1.1`, `ControllerOperationVerbUtil` inspects HTTP verb annotations (`@AutoGet`/`@GetMapping`/`@CustomEndpoint(httpMethod="GET"|"HEAD")` -> `readRoles`; `DELETE` -> `deleteRoles`; mutating HTTP verbs -> `writeRoles`) before falling back to `SecurityConstant.READ_OPERATIONS` for unannotated methods (which fail-close to `writeRoles` unless opened via `@SecurityPolicyEntity` or `SecurityIdentityCustomizer`).
 4. **Database-Driven RBAC (`@SecurityRoleEntity`, `@SecurityPermissionEntity`, `@SecurityUserRoleEntity`, `@SecurityPolicyEntity`):**
    - Never duplicate single-valued markers (e.g., two `@RoleCode` fields on the same entity) — startup fail-fast validation rejects it.
    - Explicit `DENY` policies strictly override `ALLOW`.
 5. **`@MultiTenant` Fail-Closed Isolation + JWT Claim Verification:**
    - Every request to a `@MultiTenant` entity requires the `X-Tenant-ID` header (unless caller holds a `bypassTenantRoles` role); missing header or cross-tenant IDOR returns HTTP `403 Forbidden`.
-   - **CRITICAL AppSec Note (`0.1.0`):** `JwtAuthenticationFilter` reads `X-Tenant-ID` from the HTTP header; in multi-tenant production apps, ALWAYS implement a `SecurityIdentityCustomizer` (or upstream auth filter) verifying the caller's signed JWT `tenantId` claim / DB membership matches `X-Tenant-ID` so Tenant B cannot spoof `X-Tenant-ID: TENANT_A`.
+   - **CRITICAL AppSec Note (`0.1.1`):** `JwtAuthenticationFilter` reads `X-Tenant-ID` from the HTTP header; in multi-tenant production apps, ALWAYS implement a `SecurityIdentityCustomizer` (or upstream auth filter) verifying the caller's signed JWT `tenantId` claim / DB membership matches `X-Tenant-ID` so Tenant B cannot spoof `X-Tenant-ID: TENANT_A`.
 6. **Production Surface Lockdown (NEVER relax in `application.yml` / `application-prod.yml`):**
    - `app.framework.studio.enabled: false`
    - `app.framework.studio.demo-token-endpoint-enabled: false`
    - `app.framework.studio.show-i18n-diagnostics: false`
    - `app.framework.security.fail-fast-weak-jwt-secret: true`
    - `app.framework.security.default-deny-unannotated-entities: true`
-   - `app.framework.security.require-authenticated-api-paths: true` (explicitly allowlist only intentional public read-only routes via `SecurityIdentityCustomizer`; special routes like `/ai/query`, `/events`, `@CustomEndpoint` bypass `invokeProtectedOperation` in `0.1.0` unless authenticated at the filter/bean layer!)
+   - `app.framework.security.require-authenticated-api-paths: true` (explicitly allowlist only intentional public read-only routes via `SecurityIdentityCustomizer`, which `0.1.1` applies strictly before `anyRequest()`; all dynamic proxy routes including `@CustomEndpoint`, `/ai/query`, and `/events` now pass through `invokeProtectedOperation`!)
    - `app.framework.security.jwt-secret: ${JWT_SECRET}` (`>= 32` UTF-8 bytes for HS256 / `>= 64` bytes for HS512; shared across pods; NEVER commit secrets in Git).
    - Disable Springdoc in prod (`springdoc.api-docs.enabled: false`, `springdoc.swagger-ui.enabled: false`), restrict CORS origins via `SecurityIdentityCustomizer`, keep `storage.enabled: false` & `ai.enabled: false` unless explicitly authorized, and use `ddl-auto: validate` + Flyway/Liquibase (enable Studio & H2 only in `application-dev.yml`).
 

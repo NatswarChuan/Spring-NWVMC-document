@@ -1,4 +1,4 @@
-# 03. 13 ڈائنامک فلٹر آپریٹرز، Query Guardrails، Keyset O(1) اور GraphQL SDL (`0.1.0`)
+# 03. 13 ڈائنامک فلٹر آپریٹرز، Query Guardrails، Keyset O(1) اور GraphQL SDL (`0.1.1`)
 
 > **زبانیں**: **اردو** | [English](../en/03_QUERY_AND_DATA_ACCESS.md) | [Tiếng Việt](../vi/03_QUERY_AND_DATA_ACCESS.md) | [日本語](../ja/03_QUERY_AND_DATA_ACCESS.md) | [中文](../zh/03_QUERY_AND_DATA_ACCESS.md) | [تمام 20 زبانیں](../README.md) | [مکمل دستی کتابچہ (EN)](../../GUIDE_EN.md) | [20-زبان انٹرایکٹو پورٹل](../../index.html#query-operators)
 

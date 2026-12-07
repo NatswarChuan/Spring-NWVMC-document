@@ -1,4 +1,4 @@
-# 04. الأمان، التخزين متعدد السحب، `@ServiceOverride`، المقاييس والتدويل بـ 20 لغة (`0.1.0`)
+# 04. الأمان، التخزين متعدد السحب، `@ServiceOverride`، المقاييس والتدويل بـ 20 لغة (`0.1.1`)
 
 > **اللغات**: **العربية** | [English](../en/04_ADVANCED_ENTERPRISE_FEATURES.md) | [Tiếng Việt](../vi/04_ADVANCED_ENTERPRISE_FEATURES.md) | [日本語](../ja/04_ADVANCED_ENTERPRISE_FEATURES.md) | [中文](../zh/04_ADVANCED_ENTERPRISE_FEATURES.md) | [جميع اللغات الـ 20](../README.md) | [الدليل الكامل (EN)](../../GUIDE_EN.md) | [البوابة التفاعلية (20 لغة)](../../index.html#security-rbac)
 

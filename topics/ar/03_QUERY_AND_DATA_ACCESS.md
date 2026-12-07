@@ -1,4 +1,4 @@
-# 03. 13 عامل تصفية ديناميكي، ضوابط الاستعلام، Keyset O(1) ومخطط GraphQL SDL (`0.1.0`)
+# 03. 13 عامل تصفية ديناميكي، ضوابط الاستعلام، Keyset O(1) ومخطط GraphQL SDL (`0.1.1`)
 
 > **اللغات**: **العربية** | [English](../en/03_QUERY_AND_DATA_ACCESS.md) | [Tiếng Việt](../vi/03_QUERY_AND_DATA_ACCESS.md) | [日本語](../ja/03_QUERY_AND_DATA_ACCESS.md) | [中文](../zh/03_QUERY_AND_DATA_ACCESS.md) | [جميع اللغات الـ 20](../README.md) | [الدليل الكامل (EN)](../../GUIDE_EN.md) | [البوابة التفاعلية (20 لغة)](../../index.html#query-operators)
 

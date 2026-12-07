@@ -1,6 +1,6 @@
-# Windsurf Rules — Spring-NWVMC (0.1.0 — SDD + TDD)
+# Windsurf Rules — Spring-NWVMC (0.1.1 — SDD + TDD)
 
-This project uses Spring-NWVMC (io.github.natswarchuan:spring-nwvmc:0.1.0 on Maven Central; optional JitPack v0.1.0) on Java 21 LTS and Spring Boot 3.x.
+This project uses Spring-NWVMC (io.github.natswarchuan:spring-nwvmc:0.1.1 on Maven Central; optional JitPack v0.1.1) on Java 21 LTS and Spring Boot 3.x.
 
 ## Reference Knowledge Base (Read On Demand)
 Before writing specs, tests, annotations, YAML keys, or custom routes, inspect `.agents/skills/spring-nwvmc-adoption/`:
@@ -36,10 +36,10 @@ Before writing specs, tests, annotations, YAML keys, or custom routes, inspect `
    - Query operators: dot syntax (`retailPrice.gte=1000&productName.like=MacBook`), NEVER `__gte`.
    - CamelCase base paths: `ECommerceOrder` -> `/api/v1/e-commerce-orders` (or set explicit `basePath`).
    - Inject framework `@AutoComponent` helpers (`DynamicEntityAiMetadataProviderHelper`, `AiNaturalLanguageQueryParserHelper`, `ThirdPartyRestClientHelper`, `WebhookDispatcherHelper`) via `ObjectProvider<T>` and call `.getObject()` at runtime.
-   - Consumer `@Service` beans using `@DistributedLock`, `@AutoCacheable`, `@AutoCacheEvict`, or `@TargetDataSource` MUST be non-final and `@Lazy`, AND callers injecting them MUST use `ObjectProvider<MyService>` or `@Lazy` (`0.1.0` supports method-level `@TargetDataSource` natively). NEVER put `@Transactional` on `public final class` Helpers. Use `HttpHeaderConstant.HEADER_X_IDEMPOTENCY_KEY` for `"X-Idempotency-Key"`.
+   - Consumer `@Service` beans using `@DistributedLock`, `@AutoCacheable`, `@AutoCacheEvict`, or `@TargetDataSource` MUST be non-final and `@Lazy`, AND callers injecting them MUST use `ObjectProvider<MyService>` or `@Lazy` (`0.1.1` supports method-level `@TargetDataSource` natively). NEVER put `@Transactional` on `public final class` Helpers. Use `HttpHeaderConstant.HEADER_X_IDEMPOTENCY_KEY` for `"X-Idempotency-Key"`.
    - Dev JWT endpoint is `POST /api/v1/auth/token?username=admin&role=ROLE_ADMIN`; `JwtTokenService.generateToken(username, userId, roles)` takes `username` FIRST.
    - Controllers with `readDto = X.class` project ALL responses through `X`; put custom DTO endpoints on a controller without `readDto`.
-   - `@ServiceOverride` custom methods default to `writeRoles` (fail-closed); `@CustomEndpoint` dispatches directly to the delegated Spring bean (place security/AOP on the delegated bean).
+   - Both `@ServiceOverride` and `@CustomEndpoint` pass through `invokeProtectedOperation` (`0.1.1` resolves HTTP verb annotations first: `GET`/`HEAD` -> `readRoles`, `DELETE` -> `deleteRoles`, other HTTP verbs -> `writeRoles`; unannotated methods fallback to `SecurityConstant.READ_OPERATIONS` / `writeRoles`); keep `@Transactional` on the delegated `@Lazy @Service` bean.
    - Outbox event types use `EventConstant` (`ENTITY_CREATED`); `POST /api/v1/storage/upload` returns `201 Created`.
 5. Production Lockdown:
    - Keep `app.framework.studio.enabled: false`, `demo-token-endpoint-enabled: false`, `fail-fast-weak-jwt-secret: true`, and `JWT_SECRET >= 32` bytes in `application.yml` / `application-prod.yml`. Enable Dev Studio only in `application-dev.yml`.

@@ -11,11 +11,11 @@ interface AiAgentKitPageProps {
   currentLang: SupportedLanguage;
 }
 
-const GENERIC_PROMPT_SNIPPET = `You are a Senior Java 21 & Spring Boot 3.x Architect specializing in Spring-NWVMC (0.1.0).
-Always follow strict SDD (Spec-Driven) + TDD (Test-Driven) delivery and verified Spring-NWVMC 0.1.0 rules.
+const GENERIC_PROMPT_SNIPPET = `You are a Senior Java 21 & Spring Boot 3.x Architect specializing in Spring-NWVMC (0.1.1).
+Always follow strict SDD (Spec-Driven) + TDD (Test-Driven) delivery and verified Spring-NWVMC 0.1.1 rules.
 
 === 1. DEPENDENCY & BUILD ===
-- Maven Central: io.github.natswarchuan:spring-nwvmc:0.1.0 (no 'v' prefix; optional JitPack mirror: com.github.NatswarChuan:Spring-NWVMC:v0.1.0)
+- Maven Central: io.github.natswarchuan:spring-nwvmc:0.1.1 (no 'v' prefix, spring-boot-dependencies 3.3.5 BOM; optional JitPack mirror: com.github.NatswarChuan:Spring-NWVMC:v0.1.1; add spring-boot-starter-websocket explicitly if using STOMP)
 - Java: 21 LTS | Spring Boot: 3.2.5 / 3.3.5 / 3.4.0
 - REQUIRED in maven-compiler-plugin: <parameters>true</parameters>
 
@@ -49,15 +49,15 @@ Always follow strict SDD (Spec-Driven) + TDD (Test-Driven) delivery and verified
 - CamelCase basePath: ECommerceOrder -> /api/v1/e-commerce-orders (always use basePath = "...", proxy registrar ignores path).
 - Inject framework @AutoComponent helpers via ObjectProvider<T> (.getObject() at runtime).
 - Consumer @Service using @DistributedLock / @AutoCacheable / @AutoCacheEvict / @TargetDataSource MUST be non-final + @Lazy
-  AND lazily injected (ObjectProvider<MyService>/@Lazy). 0.1.0 natively supports method-level @TargetDataSource.
+  AND lazily injected (ObjectProvider<MyService>/@Lazy). 0.1.1 executes aspects after ExposeInvocationInterceptor and supports method-level @TargetDataSource.
   NEVER put @Transactional on public final class Helpers. Use HttpHeaderConstant.HEADER_X_IDEMPOTENCY_KEY for "X-Idempotency-Key".
-- readDto = X.class projects ALL routes on that controller through X; @CustomEndpoint bypasses proxy @EntitySecurity (guard inside bean).
+- readDto = X.class projects ALL routes on that controller through X; @CustomEndpoint and @ServiceOverride route through invokeProtectedOperation (HTTP verb resolves first: GET/HEAD -> readRoles, DELETE -> deleteRoles, other HTTP verbs -> writeRoles; unannotated methods fallback to SecurityConstant.READ_OPERATIONS / writeRoles).
 - Dev JWT: POST /api/v1/auth/token?username=admin&role=ROLE_ADMIN; JwtTokenService.generateToken(username, userId, roles) (username FIRST!).
 - Prod lockdown: studio.enabled=false, demo-token-endpoint-enabled=false, default-deny-unannotated-entities=true,
   require-authenticated-api-paths=true, springdoc disabled, ddl-auto=validate, JWT_SECRET >= 32 bytes (HS256) / >= 64 bytes (HS512).`;
 
 const CURSOR_MDC_SNIPPET = `---
-description: Spring-NWVMC (0.1.0) SDD + TDD delivery rules, exact 6 annotation packages, verified runtime gotchas, and production security lockdown for Java 21 + Spring Boot 3.x projects.
+description: Spring-NWVMC (0.1.1) SDD + TDD delivery rules, exact 6 annotation packages, verified runtime gotchas, and production security lockdown for Java 21 + Spring Boot 3.x projects.
 globs:
   - "**/*.java"
   - "**/application*.yml"
@@ -68,41 +68,41 @@ globs:
 alwaysApply: true
 ---
 
-# Spring-NWVMC (0.1.0) Cursor Rules (SDD + TDD Enabled)
+# Spring-NWVMC (0.1.1) Cursor Rules (SDD + TDD Enabled)
 Read .agents/skills/spring-nwvmc-adoption/SKILL.md, references/01..06, and templates/{spec,plan,tasks}.template.md before coding.
 
 - SDD FIRST: Draft specs/<feature>/spec.md (REQ-ID Given/When/Then), pause on [NEEDS CLARIFICATION], then plan.md & tasks.md; zero drift vs /v3/api-docs & /schema/zod. (Small tweaks/prototypes: lightweight mini-spec + 1 MockMvc/regression test.)
 - TDD RED -> GREEN -> REFACTOR: Write failing JUnit 5 / MockMvc tests FIRST (and regression test first for bugs), NEVER weaken assertions or use @Disabled.
-- Require Java 21 LTS, Maven Central io.github.natswarchuan:spring-nwvmc:0.1.0, and <parameters>true</parameters>.
+- Require Java 21 LTS, Maven Central io.github.natswarchuan:spring-nwvmc:0.1.1, and <parameters>true</parameters>.
 - 2-Directory Contract: entity/ (extends BaseAuditEntity, NO @Data, NO @SoftDelete) + controller/ (@AutoRestController(basePath = "...") extending AutoApiController<E> or AutoReadApi/AutoKeysetApi/AutoAnalyticsApi/AutoSchemaApi/AutoWriteApi/AutoBatchApi/AutoExportImportApi/AutoWorkflowApi/AutoAiApi).
 - @StateMachine.transitions: colon syntax "CREATED:PENDING_PAYMENT,CANCELLED"; trigger via ?targetState=PENDING_PAYMENT (422 on illegal jump).
 - Query operators (FilterOperatorConstant): .eq .ne .like .startsWith .endsWith .gt .gte .lt .lte .in .notIn .between .null (NEVER __gte).
 - Inject framework @AutoComponent helpers via ObjectProvider<T>; mark AOP consumer @Service non-final + @Lazy
-  AND inject lazily via ObjectProvider<MyService>/@Lazy (0.1.0 natively supports method-level @TargetDataSource).
+  AND inject lazily via ObjectProvider<MyService>/@Lazy (0.1.1 executes aspects after ExposeInvocationInterceptor and supports method-level @TargetDataSource).
   NEVER put @Transactional on public final class Helpers. Use HttpHeaderConstant.HEADER_X_IDEMPOTENCY_KEY for "X-Idempotency-Key".
 - Dev JWT: POST /api/v1/auth/token?username=admin&role=ROLE_ADMIN; JwtTokenService.generateToken(username, userId, roles).
 - Prod lockdown: studio.enabled=false, default-deny-unannotated-entities=true, require-authenticated-api-paths=true, JWT_SECRET >= 32 bytes.`;
 
-const COPILOT_SNIPPET = `# GitHub Copilot Instructions — Spring-NWVMC (0.1.0, SDD + TDD)
+const COPILOT_SNIPPET = `# GitHub Copilot Instructions — Spring-NWVMC (0.1.1, SDD + TDD)
 Install at .github/copilot-instructions.md (read .agents/skills/spring-nwvmc-adoption/SKILL.md & references/01..06 on demand).
 
 ## SDD + TDD Gate
 - SDD First: Draft specs/<feature>/spec.md (REQ-ID Given/When/Then), resolve [NEEDS CLARIFICATION], then plan.md & tasks.md; keep synced with /v3/api-docs & /schema/zod. (Small tweaks/prototypes: lightweight mini-spec + 1 MockMvc/regression test.)
 - TDD Strictly: RED (failing JUnit 5 / MockMvc test tagged REQ-XXX) -> GREEN (minimal declarative code) -> REFACTOR across 4 test tiers; zero @Disabled.
 
-## Hard Spring-NWVMC 0.1.0 Rules
-- Java 21 LTS + Maven Central io.github.natswarchuan:spring-nwvmc:0.1.0 + <parameters>true</parameters>.
+## Hard Spring-NWVMC 0.1.1 Rules
+- Java 21 LTS + Maven Central io.github.natswarchuan:spring-nwvmc:0.1.1 + <parameters>true</parameters>.
 - 2-Directory Contract: entity/ extending BaseAuditEntity (NO @Data, NO @SoftDelete) + controller/ extending AutoApiController<E> or narrow real interfaces (AutoReadApi, AutoKeysetApi, AutoAnalyticsApi, AutoSchemaApi, AutoWriteApi, AutoBatchApi, AutoExportImportApi, AutoWorkflowApi, AutoAiApi).
 - @StateMachine uses colon syntax "FROM:TO1,TO2" + ?targetState=; filters use exact dot syntax (.eq/.ne/.like/.startsWith/.endsWith/.gt/.gte/.lt/.lte/.in/.notIn/.between/.null).
 - Framework @AutoComponent helpers -> ObjectProvider<T>; AOP @Service -> non-final + @Lazy + lazy caller injection; NEVER @Transactional on final Helpers; use HttpHeaderConstant.HEADER_X_IDEMPOTENCY_KEY for "X-Idempotency-Key".
 - Prod lockdown: studio.enabled=false, demo-token-endpoint-enabled=false, default-deny-unannotated-entities=true, require-authenticated-api-paths=true, JWT_SECRET >= 32 bytes; finish with CHECKLIST.md + mvn clean verify.`;
 
-const AGENTS_MD_SNIPPET = `# AGENTS.md — Spring-NWVMC (0.1.0) Consumer Agent Directives (SDD + TDD)
+const AGENTS_MD_SNIPPET = `# AGENTS.md — Spring-NWVMC (0.1.1) Consumer Agent Directives (SDD + TDD)
 Compatible with OpenAI Codex, Google Antigravity, Claude Code, OpenCode, Zed, Amp, Jules.
 
 ## Installed Skill, Playbook & Templates
 - .agents/skills/spring-nwvmc-adoption/SKILL.md       (7 Workflows: Workflow 0 SDD+TDD + 1..6 + 15-Row Matrix)
-- .agents/skills/spring-nwvmc-adoption/INTRO.md       (Maven Central 0.1.0 + 2-Directory Contract + 9 Real Interfaces)
+- .agents/skills/spring-nwvmc-adoption/INTRO.md       (Maven Central 0.1.1 + 2-Directory Contract + 9 Real Interfaces)
 - .agents/skills/spring-nwvmc-adoption/RULES.md       (SDD/TDD Protocol + Anti-Hallucination & AppSec Guardrails < 24 KB)
 - .agents/skills/spring-nwvmc-adoption/CHECKLIST.md   (7-Phase SDD, Security, Multi-Pod, TDD & Go-Live Sign-Off)
 - .agents/skills/spring-nwvmc-adoption/references/01..05 (60 Annotations, 40 Endpoints, YAML, Cookbook, SPI Imports)
@@ -111,7 +111,7 @@ Compatible with OpenAI Codex, Google Antigravity, Claude Code, OpenCode, Zed, Am
 ## Hard Rules
 1. SDD First: Create specs/<feature>/{spec.md, plan.md, tasks.md}; stop on [NEEDS CLARIFICATION]; verify zero drift vs /v3/api-docs & /schema/zod. (Small tweaks: mini-spec + 1 test.)
 2. TDD Strictly: Write failing JUnit 5 / MockMvc tests FIRST (RED) -> minimal Spring-NWVMC code (GREEN) -> REFACTOR across 4 test tiers; zero @Disabled.
-3. Java 21 LTS + <parameters>true</parameters> + io.github.natswarchuan:spring-nwvmc:0.1.0 (Maven Central).
+3. Java 21 LTS + <parameters>true</parameters> + io.github.natswarchuan:spring-nwvmc:0.1.1 (Maven Central).
 4. Never use @Data on JPA @Entity; never invent @SoftDelete (built into BaseAuditEntity); use ONLY the 9 real Auto*Api interfaces.
 5. @StateMachine uses colon syntax "FROM:TO1,TO2" + ?targetState= (422 on illegal jump); filters use exact 13 FilterOperatorConstant dot operators.
 6. Inject framework @AutoComponent helpers via ObjectProvider<T>; AOP consumer @Service must be non-final + @Lazy AND lazily injected; use HttpHeaderConstant.HEADER_X_IDEMPOTENCY_KEY for "X-Idempotency-Key".
@@ -234,8 +234,8 @@ rm -rf /tmp/nwvmc-docs
             label: pickText(STAGE8_CONTENT.kitTabPrompt1, currentLang),
             language: 'text',
             fileName: 'prompt-1-bootstrap.txt',
-            code: `Read the spring-nwvmc-adoption skill (INTRO.md, RULES.md, SKILL.md, references/03-yaml-properties-and-profiles.md, references/06-sdd-and-tdd-playbook.md) and integrate io.github.natswarchuan:spring-nwvmc:0.1.0 (Maven Central) into this Spring Boot 3.x project using SDD + TDD:
-1. Update pom.xml with Java 21, io.github.natswarchuan:spring-nwvmc:0.1.0, and <parameters>true</parameters>.
+            code: `Read the spring-nwvmc-adoption skill (INTRO.md, RULES.md, SKILL.md, references/03-yaml-properties-and-profiles.md, references/06-sdd-and-tdd-playbook.md) and integrate io.github.natswarchuan:spring-nwvmc:0.1.1 (Maven Central) into this Spring Boot 3.x project using SDD + TDD:
+1. Update pom.xml with Java 21, io.github.natswarchuan:spring-nwvmc:0.1.1, and <parameters>true</parameters>.
 2. Create a hardened application.yml (studio.enabled=false, default-deny-unannotated-entities=true, require-authenticated-api-paths=true, fail-fast-weak-jwt-secret=true), a bootable application-dev.yml (H2 + Dev Studio + fallback JWT_SECRET), and application-test.yml.
 3. Draft specs/product-catalog/spec.md (REQ-ID Given/When/Then criteria), plan.md, and tasks.md; pause if any [NEEDS CLARIFICATION] exists.
 4. Execute strict TDD: write failing MockMvc tests first (RED) covering create (201), dot-syntax filtering, RBAC masking, and /v3/api-docs drift -> implement ProductCatalog + ProductCatalogController (GREEN) -> refactor and run mvn clean verify until 100% pass.`,
@@ -477,7 +477,7 @@ rm -rf /tmp/nwvmc-docs
             <tr>
               <td><strong>{pickText(STAGE8_CONTENT.kitRowPitfall4, currentLang)}</strong></td>
               <td><code>public final class</code> / eager inject / <code>@Transactional</code> on Helper / <code>HEADER_IDEMPOTENCY_KEY</code></td>
-              <td>Non-final <code>@Lazy @Service</code> + lazy <code>ObjectProvider&lt;MyService&gt;</code> (<code>0.1.0</code> supports method-level <code>@TargetDataSource</code>); use <code>HEADER_X_IDEMPOTENCY_KEY</code></td>
+              <td>Non-final <code>@Lazy @Service</code> + lazy <code>ObjectProvider&lt;MyService&gt;</code> (<code>0.1.1</code> orders aspects after <code>ExposeInvocationInterceptor</code> &amp; supports method-level <code>@TargetDataSource</code>); use <code>HEADER_X_IDEMPOTENCY_KEY</code></td>
             </tr>
             <tr>
               <td><strong>{pickText(STAGE8_CONTENT.kitRowPitfall5, currentLang)}</strong></td>

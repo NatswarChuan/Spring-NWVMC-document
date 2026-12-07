@@ -1,4 +1,4 @@
-# 01. 快速上手、双目录领域契约与启动 Fail-Fast 诊断（`0.1.0`）
+# 01. 快速上手、双目录领域契约与启动 Fail-Fast 诊断（`0.1.1`）
 
 > **语言**: [English](../en/01_GETTING_STARTED.md) | [Tiếng Việt](../vi/01_GETTING_STARTED.md) | [日本語](../ja/01_GETTING_STARTED.md) | **中文** | [全部 20 种语言](../README.md) | [完整参考手册](../../GUIDE_ZH.md) | [20 语言互动文档门户](../../index.html#quickstart)
 
@@ -6,7 +6,7 @@
 
 ## 1. 严格双目录领域契约（`entity/` 与 `controller/`）
 
-基于 **`io.github.natswarchuan:spring-nwvmc:0.1.0`** 的 Spring Boot 应用仅需两个领域目录即可组织核心业务：
+基于 **`io.github.natswarchuan:spring-nwvmc:0.1.1`** 的 Spring Boot 应用仅需两个领域目录即可组织核心业务：
 
 1. `entity/`：继承 `BaseAuditEntity`（内置 UUIDv7 主键与 `@Version` 乐观锁）的 JPA 实体，声明 Bean Validation 校验约束（`jakarta.validation.constraints.*`）、B-Tree 索引以及声明式注解（`@EntitySecurity`、`@FieldSecurity`、`@StateMachine`、`@AutoCode`、`@AutoSlug`、`@UniqueField`、`@ComputedField`、`@AuditTrail`、`@MultiTenant`）。
 2. `controller/`：标注 `@AutoRestController` 并继承 `AutoApiController<E>` 或 `AutoReadApi<E>` 等能力子接口的标记接口（同时兼容标准 Spring MVC 的 `@RequestBody`/`@RequestParam`/`@PathVariable`）。
@@ -26,7 +26,7 @@
   <dependency>
     <groupId>io.github.natswarchuan</groupId>
     <artifactId>spring-nwvmc</artifactId>
-    <version>0.1.0</version>
+    <version>0.1.1</version>
   </dependency>
 </dependencies>
 
@@ -46,7 +46,7 @@
 ```kotlin
 // Gradle (Kotlin DSL — build.gradle.kts)
 dependencies {
-    implementation("io.github.natswarchuan:spring-nwvmc:0.1.0")
+    implementation("io.github.natswarchuan:spring-nwvmc:0.1.1")
 }
 tasks.withType<JavaCompile> {
     options.compilerArgs.add("-parameters")
@@ -67,7 +67,7 @@ tasks.withType<JavaCompile> {
   <dependency>
     <groupId>com.github.NatswarChuan</groupId>
     <artifactId>Spring-NWVMC</artifactId>
-    <version>v0.1.0</version>
+    <version>v0.1.1</version>
   </dependency>
 </dependencies>
 ```

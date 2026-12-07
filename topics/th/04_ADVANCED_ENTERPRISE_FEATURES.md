@@ -1,4 +1,4 @@
-# 04. ความปลอดภัย, ที่เก็บไฟล์ Multi-Cloud, `@ServiceOverride`, เมตริก และ i18n 20 ภาษา (`0.1.0`)
+# 04. ความปลอดภัย, ที่เก็บไฟล์ Multi-Cloud, `@ServiceOverride`, เมตริก และ i18n 20 ภาษา (`0.1.1`)
 
 > **ภาษา**: **ไทย** | [English](../en/04_ADVANCED_ENTERPRISE_FEATURES.md) | [Tiếng Việt](../vi/04_ADVANCED_ENTERPRISE_FEATURES.md) | [日本語](../ja/04_ADVANCED_ENTERPRISE_FEATURES.md) | [中文](../zh/04_ADVANCED_ENTERPRISE_FEATURES.md) | [ครบทั้ง 20 ภาษา](../README.md) | [คู่มือฉบับสมบูรณ์ (EN)](../../GUIDE_EN.md) | [พอร์ทัลเอกสารแบบโต้ตอบ 20 ภาษา](../../index.html#security-rbac)
 

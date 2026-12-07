@@ -1,4 +1,4 @@
-# 01. Быстрый старт, контракт двух каталогов и Fail-Fast диагностика запуска (`0.1.0`)
+# 01. Быстрый старт, контракт двух каталогов и Fail-Fast диагностика запуска (`0.1.1`)
 
 > **Языки**: **Русский** | [English](../en/01_GETTING_STARTED.md) | [Tiếng Việt](../vi/01_GETTING_STARTED.md) | [日本語](../ja/01_GETTING_STARTED.md) | [中文](../zh/01_GETTING_STARTED.md) | [Все 20 языков](../README.md) | [Полное руководство (EN)](../../GUIDE_EN.md) | [Интерактивный портал (20 языков)](../../index.html#quickstart)
 
@@ -6,7 +6,7 @@
 
 ## 1. Строгий контракт двух каталогов (`entity/` и `controller/`)
 
-Приложения на базе **`io.github.natswarchuan:spring-nwvmc:0.1.0`** организуют предметную область всего в двух каталогах:
+Приложения на базе **`io.github.natswarchuan:spring-nwvmc:0.1.1`** организуют предметную область всего в двух каталогах:
 
 1. `entity/`: JPA-сущности, наследующие `BaseAuditEntity` (встроенные UUIDv7-ключи и оптимистичная блокировка `@Version`), с правилами Bean Validation (`jakarta.validation.constraints.*`), B-Tree индексами и декларативными аннотациями (`@EntitySecurity`, `@FieldSecurity`, `@StateMachine`, `@AutoCode`, `@AutoSlug`, `@UniqueField`, `@ComputedField`, `@AuditTrail`, `@MultiTenant`).
 2. `controller/`: Маркерные интерфейсы с `@AutoRestController`, расширяющие `AutoApiController<E>` или составные подинтерфейсы вроде `AutoReadApi<E>` (также поддерживаются стандартные `@RequestBody`/`@RequestParam`/`@PathVariable` Spring MVC).
@@ -26,7 +26,7 @@
   <dependency>
     <groupId>io.github.natswarchuan</groupId>
     <artifactId>spring-nwvmc</artifactId>
-    <version>0.1.0</version>
+    <version>0.1.1</version>
   </dependency>
 </dependencies>
 
@@ -46,7 +46,7 @@
 ```kotlin
 // Gradle (Kotlin DSL — build.gradle.kts)
 dependencies {
-    implementation("io.github.natswarchuan:spring-nwvmc:0.1.0")
+    implementation("io.github.natswarchuan:spring-nwvmc:0.1.1")
 }
 tasks.withType<JavaCompile> {
     options.compilerArgs.add("-parameters")
@@ -67,7 +67,7 @@ tasks.withType<JavaCompile> {
   <dependency>
     <groupId>com.github.NatswarChuan</groupId>
     <artifactId>Spring-NWVMC</artifactId>
-    <version>v0.1.0</version>
+    <version>v0.1.1</version>
   </dependency>
 </dependencies>
 ```

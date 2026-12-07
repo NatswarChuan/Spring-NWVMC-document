@@ -1,4 +1,4 @@
-# 07. 汎用 AI エージェント導入キット（`SKILL`・`RULES`・`INTRO`・`CHECKLIST`・`llms.txt`、`0.1.0`）
+# 07. 汎用 AI エージェント導入キット（`SKILL`・`RULES`・`INTRO`・`CHECKLIST`・`llms.txt`、`0.1.1`）
 
 > **言語**: [English](../en/07_AI_AGENT_ADOPTION_KIT.md) | [Tiếng Việt](../vi/07_AI_AGENT_ADOPTION_KIT.md) | **日本語** | [中文](../zh/07_AI_AGENT_ADOPTION_KIT.md) | [全 20 言語一覧](../README.md) | [完全リファレンスマニュアル](../../GUIDE_JA.md) | [20言語インタラクティブポータル](../../index.html#ai-agent-kit)
 
@@ -6,16 +6,16 @@
 
 ## 1. 目的とキット構成（`ai-agent-kit/`）
 
-**Spring-NWVMC AI-Agent Adoption Kit**（`../../../ai-agent-kit/`）は、**市場のあらゆる AI コーディングエージェントおよび LLM** に対してコードから機械検証した正確な仕様（`6` パッケージ `60` アノテーション、`133` 属性、`40` 自動エンドポイント、`app.framework.*` 設定キー、実証済み `0.1.0` ランタイム指針）を提供し、ハルシネーションや実行時エラーなく初回から正確に統合できるようにします。
+**Spring-NWVMC AI-Agent Adoption Kit**（`../../../ai-agent-kit/`）は、**市場のあらゆる AI コーディングエージェントおよび LLM** に対してコードから機械検証した正確な仕様（`6` パッケージ `60` アノテーション、`133` 属性、`40` 自動エンドポイント、`app.framework.*` 設定キー、実証済み `0.1.1` ランタイム指針）を提供し、ハルシネーションや実行時エラーなく初回から正確に統合できるようにします。
 
 | ファイル / ディレクトリ | 役割 |
 | :--- | :--- |
-| [`ai-agent-kit/INTRO.md`](../../ai-agent-kit/INTRO.md) | アーキテクチャ概要：Maven Central `io.github.natswarchuan:spring-nwvmc:0.1.0` & JitPack `v0.1.0`、2 ディレクトリ契約（`entity/` + `controller/`）、9 合成インターフェース、6 アノテーションパッケージ、6 組み込みサブシステム |
-| [`ai-agent-kit/RULES.md`](../../ai-agent-kit/RULES.md) | ハルシネーション防止ガードレールと実証済みランタイム落とし穴 |
-| [`ai-agent-kit/SKILL.md`](../../ai-agent-kit/SKILL.md) | 段階的開示型 `spring-nwvmc-adoption` スキル（7 導入ワークフロー + 15 項目トラブルシューティング表） |
-| [`ai-agent-kit/CHECKLIST.md`](../../ai-agent-kit/CHECKLIST.md) | 7 段階引き渡し前チェックリスト（事前確認 -> 設計 -> ランタイム注意点 -> 本番ロックダウン -> 性能 -> `mvn clean verify`） |
-| [`ai-agent-kit/references/01..06`](../../ai-agent-kit/references/) | 機械検証済み 6 (+ `templates/`) 詳細リファレンス（60 アノテーション / 133 属性、40 API + 13 ドット演算子、YAML + マルチ DB、`@MultiTenant` + 4 エンティティ DB-RBAC + `JwtTokenService` 実装レシピ、非アノテーション import / SPI 契約一覧） |
-| [`llms.txt`](../../llms.txt) & [`docs/llms.txt`](../../llms.txt) | AI クローラー・エージェント向け `llmstxt.org` 準拠インデックス |
+| [`ai-agent-kit/INTRO.md`](../../../ai-agent-kit/INTRO.md) | アーキテクチャ概要：Maven Central `io.github.natswarchuan:spring-nwvmc:0.1.1` & JitPack `v0.1.1`、2 ディレクトリ契約（`entity/` + `controller/`）、9 合成インターフェース、6 アノテーションパッケージ、6 組み込みサブシステム |
+| [`ai-agent-kit/RULES.md`](../../../ai-agent-kit/RULES.md) | ハルシネーション防止ガードレールと実証済みランタイム落とし穴 |
+| [`ai-agent-kit/SKILL.md`](../../../ai-agent-kit/SKILL.md) | 段階的開示型 `spring-nwvmc-adoption` スキル（7 導入ワークフロー + 15 項目トラブルシューティング表） |
+| [`ai-agent-kit/CHECKLIST.md`](../../../ai-agent-kit/CHECKLIST.md) | 7 段階引き渡し前チェックリスト（事前確認 -> 設計 -> ランタイム注意点 -> 本番ロックダウン -> 性能 -> `mvn clean verify`） |
+| [`ai-agent-kit/references/01..06`](../../../ai-agent-kit/references/) | 機械検証済み 6 (+ `templates/`) 詳細リファレンス（60 アノテーション / 133 属性、40 API + 13 ドット演算子、YAML + マルチ DB、`@MultiTenant` + 4 エンティティ DB-RBAC + `JwtTokenService` 実装レシピ、非アノテーション import / SPI 契約一覧） |
+| [`llms.txt`](../../../llms.txt) & [`docs/llms.txt`](../../llms.txt) | AI クローラー・エージェント向け `llmstxt.org` 準拠インデックス |
 
 ---
 
@@ -86,4 +86,4 @@ rm -rf /tmp/nwvmc-docs
 
 - **SDD — 仕様駆動開発（`specs/<feature>/`）:** 6段階ゲート（`Specify → Clarify → Plan → Tasks → Implement → Contract-Sync`）：`REQ-ID`（`Given/When/Then`）付き `spec.md` を起票し `[NEEDS CLARIFICATION]` で必ず確認、1:1 トレーサビリティ表を `plan.md` に定義し、稼働中の `/v3/api-docs`・`/metadata`・`/schema/zod` と完全一致させます。
 - **TDD — Red → Green → Refactor（4 層テストピラミッド）:** まず `@DisplayName("REQ-XXX: ...")` 付きで失敗する JUnit 5 / `MockMvc` テスト（バグ修正時は回帰テスト）を書き、最小限の宣言的コードで GREEN にした上でリファクタリングします。単体・セキュリティ統合・契約ドリフト・`@DistributedLock` 並行/JMeter `0.0%` の 4 層を網羅し、`@Disabled` は禁止です。
-- **プレイブック＆テンプレート:** [`06-sdd-and-tdd-playbook.md`](../../ai-agent-kit/references/06-sdd-and-tdd-playbook.md) · [`spec.template.md`](../../ai-agent-kit/templates/spec.template.md) · [`plan.template.md`](../../ai-agent-kit/templates/plan.template.md) · [`tasks.template.md`](../../ai-agent-kit/templates/tasks.template.md)
+- **プレイブック＆テンプレート:** [`06-sdd-and-tdd-playbook.md`](../../../ai-agent-kit/references/06-sdd-and-tdd-playbook.md) · [`spec.template.md`](../../../ai-agent-kit/templates/spec.template.md) · [`plan.template.md`](../../../ai-agent-kit/templates/plan.template.md) · [`tasks.template.md`](../../../ai-agent-kit/templates/tasks.template.md)

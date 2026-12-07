@@ -1,4 +1,4 @@
-# 05. 8 Interfaces SPI Customizer, `@CustomEndpoint` et `@ServiceOverride` (`0.1.0`)
+# 05. 8 Interfaces SPI Customizer, `@CustomEndpoint` et `@ServiceOverride` (`0.1.1`)
 
 > **Langues**: **Français** | [English](../en/05_SPRING_ECOSYSTEM_SPIS.md) | [Tiếng Việt](../vi/05_SPRING_ECOSYSTEM_SPIS.md) | [日本語](../ja/05_SPRING_ECOSYSTEM_SPIS.md) | [中文](../zh/05_SPRING_ECOSYSTEM_SPIS.md) | [Les 20 Langues](../README.md) | [Manuel Complet (EN)](../../GUIDE_EN.md) | [Portail Interactif (20 Langues)](../../index.html#customizers)
 
@@ -22,7 +22,7 @@ Tous les points d’extension sous `io.github.natswarchuan.customization.customi
 Les beans actifs des `7` groupes principaux de télémétrie (`CustomizerGroupConstant`) sont consultables via `GET /api/v1/system/customizers` (`StorageCustomizer` est géré séparément par `StorageCustomizerRegistryHelper`).
 
 
-> **Intercepteur Actif vs Hooks Métadonnées/Télémétrie (`0.1.0`) :** `SecurityIdentityCustomizer` est invoqué activement à chaque requête (`SecurityFilterChainBridge` et `SecurityAuthorityDecisionHelper`) ; les `7` autres enregistrent des descripteurs de métadonnées/télémétrie dans `GET /api/v1/system/customizers`.
+> **Intercepteur Actif vs Hooks Métadonnées/Télémétrie (`0.1.1`) :** `SecurityIdentityCustomizer` est invoqué activement à chaque requête (`SecurityFilterChainBridge` et `SecurityAuthorityDecisionHelper`) ; les `7` autres enregistrent des descripteurs de métadonnées/télémétrie dans `GET /api/v1/system/customizers`.
 
 ---
 

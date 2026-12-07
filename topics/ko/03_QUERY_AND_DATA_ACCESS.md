@@ -1,4 +1,4 @@
-# 03. 13개 동적 필터 연산자, Query Guardrails, Keyset O(1) 및 GraphQL SDL (`0.1.0`)
+# 03. 13개 동적 필터 연산자, Query Guardrails, Keyset O(1) 및 GraphQL SDL (`0.1.1`)
 
 > **언어**: **한국어** | [English](../en/03_QUERY_AND_DATA_ACCESS.md) | [Tiếng Việt](../vi/03_QUERY_AND_DATA_ACCESS.md) | [日本語](../ja/03_QUERY_AND_DATA_ACCESS.md) | [中文](../zh/03_QUERY_AND_DATA_ACCESS.md) | [전체 20개 언어](../README.md) | [전체 매뉴얼 (EN)](../../GUIDE_EN.md) | [20개 언어 인터랙티브 포털](../../index.html#query-operators)
 

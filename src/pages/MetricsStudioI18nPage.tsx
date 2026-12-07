@@ -218,7 +218,7 @@ export const MetricsStudioI18nPage: React.FC<PageProps> = ({ currentLang, theme 
             code: `# Override any framework validation or error message without modifying the starter JAR
 # I18nConfig gives the application classpath resource priority before framework bundles
 error.parameter.invalid=Tham số truy vấn hoặc giới hạn guardrail không hợp lệ
-studio.tagline=Cổng Quản Trị API Động Doanh Nghiệp (Java 21 LTS · v0.1.0)`,
+studio.tagline=Cổng Quản Trị API Động Doanh Nghiệp (Java 21 LTS · v0.1.1)`,
           },
         ]}
       />

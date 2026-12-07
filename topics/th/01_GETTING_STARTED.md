@@ -1,4 +1,4 @@
-# 01. เริ่มต้นใช้งานอย่างรวดเร็ว, สัญญาโครงสร้าง 2 โฟลเดอร์ และการตรวจ Fail-Fast ตอนบูต (`0.1.0`)
+# 01. เริ่มต้นใช้งานอย่างรวดเร็ว, สัญญาโครงสร้าง 2 โฟลเดอร์ และการตรวจ Fail-Fast ตอนบูต (`0.1.1`)
 
 > **ภาษา**: **ไทย** | [English](../en/01_GETTING_STARTED.md) | [Tiếng Việt](../vi/01_GETTING_STARTED.md) | [日本語](../ja/01_GETTING_STARTED.md) | [中文](../zh/01_GETTING_STARTED.md) | [ครบทั้ง 20 ภาษา](../README.md) | [คู่มือฉบับสมบูรณ์ (EN)](../../GUIDE_EN.md) | [พอร์ทัลเอกสารแบบโต้ตอบ 20 ภาษา](../../index.html#quickstart)
 
@@ -6,7 +6,7 @@
 
 ## 1. สัญญาโครงสร้างโดเมน 2 โฟลเดอร์อย่างเคร่งครัด (`entity/` และ `controller/`)
 
-แอปพลิเคชันที่ใช้ **`io.github.natswarchuan:spring-nwvmc:0.1.0`** จัดโครงสร้างโดเมนธุรกิจไว้เพียง 2 โฟลเดอร์หลัก:
+แอปพลิเคชันที่ใช้ **`io.github.natswarchuan:spring-nwvmc:0.1.1`** จัดโครงสร้างโดเมนธุรกิจไว้เพียง 2 โฟลเดอร์หลัก:
 
 1. `entity/`: คลาส JPA Entity ที่สืบทอด `BaseAuditEntity` (มีคีย์หลัก UUIDv7 และ `@Version` optimistic locking ในตัว) พร้อม Bean Validation (`jakarta.validation.constraints.*`), ดัชนี B-Tree และแอนโนเทชันเชิงประกาศ (`@EntitySecurity`, `@FieldSecurity`, `@StateMachine`, `@AutoCode`, `@AutoSlug`, `@UniqueField`, `@ComputedField`, `@AuditTrail`, `@MultiTenant`)
 2. `controller/`: อินเทอร์เฟซที่ติด `@AutoRestController` และสืบทอด `AutoApiController<E>` หรืออินเทอร์เฟซย่อยที่ประกอบได้เช่น `AutoReadApi<E>` (รองรับ `@RequestBody`/`@RequestParam`/`@PathVariable` มาตรฐานของ Spring MVC ด้วย)
@@ -26,7 +26,7 @@
   <dependency>
     <groupId>io.github.natswarchuan</groupId>
     <artifactId>spring-nwvmc</artifactId>
-    <version>0.1.0</version>
+    <version>0.1.1</version>
   </dependency>
 </dependencies>
 
@@ -46,7 +46,7 @@
 ```kotlin
 // Gradle (Kotlin DSL — build.gradle.kts)
 dependencies {
-    implementation("io.github.natswarchuan:spring-nwvmc:0.1.0")
+    implementation("io.github.natswarchuan:spring-nwvmc:0.1.1")
 }
 tasks.withType<JavaCompile> {
     options.compilerArgs.add("-parameters")
@@ -67,7 +67,7 @@ tasks.withType<JavaCompile> {
   <dependency>
     <groupId>com.github.NatswarChuan</groupId>
     <artifactId>Spring-NWVMC</artifactId>
-    <version>v0.1.0</version>
+    <version>v0.1.1</version>
   </dependency>
 </dependencies>
 ```

@@ -1,6 +1,6 @@
-# Spring-NWVMC (`0.1.0`) — Exact Non-Annotation Class, Constant & SPI Imports
+# Spring-NWVMC (`0.1.1`) — Exact Non-Annotation Class, Constant & SPI Imports
 
-> **Zero `javap` Guarantee:** Every import path, method signature, and constant below is verified 1:1 against the published Maven Central `io.github.natswarchuan:spring-nwvmc:0.1.0` JAR (optional JitPack mirror `v0.1.0`) and `controller-to-api-framework/`.
+> **Zero `javap` Guarantee:** Every import path, method signature, and constant below is verified 1:1 against `io.github.natswarchuan:spring-nwvmc:0.1.1` (optional JitPack mirror `v0.1.1`) and `controller-to-api-framework/`.
 > Use this table whenever writing consumer entities, controllers, helpers, services, exceptions, customizers, or tests — never guess package names.
 
 ---
@@ -10,7 +10,7 @@
 | Class / Interface | Exact Import | Key Methods / Signature |
 | :--- | :--- | :--- |
 | `BaseAuditEntity` | `io.github.natswarchuan.common.entity.BaseAuditEntity` | UUIDv7 `id`, `createdAt`, `updatedAt`, `createdBy`, `updatedBy`, `deleted`, `@Version version` |
-| `ApiResponse<T>` | `io.github.natswarchuan.common.response.ApiResponse` | `ApiResponse.success(T data)`, `ApiResponse.<T>builder().statusCode(...).message(...).data(...).build()` |
+| `ApiResponse<T>` | `io.github.natswarchuan.common.response.ApiResponse` | `ApiResponse.success(T data)`, `ApiResponse.<T>builder().code(...).message(...).data(...).build()` |
 | `AutoApiController<E>` | `io.github.natswarchuan.core.controller.AutoApiController` | Master interface exposing all 40 contracts |
 | `AutoReadApi<E>` | `io.github.natswarchuan.core.controller.AutoReadApi` | 5 read routes (`/`, `/all`, `/count`, `/exists`, `/{id}`) |
 | `AutoKeysetApi<E>` | `io.github.natswarchuan.core.controller.AutoKeysetApi` | `GET /keyset` O(1) cursor pagination |
@@ -43,8 +43,9 @@
 | `RoleConstant` | `io.github.natswarchuan.common.constant.RoleConstant` | `ROLE_USER`, `ROLE_ADMIN`, `ROLE_SUPER_ADMIN` |
 | `HttpHeaderConstant` | `io.github.natswarchuan.common.constant.HttpHeaderConstant` | `HEADER_AUTHORIZATION`, `HEADER_IDEMPOTENCY_KEY` (`"Idempotency-Key"`), **`HEADER_X_IDEMPOTENCY_KEY`** (`"X-Idempotency-Key"`), `HEADER_TENANT_ID` (`"X-Tenant-ID"`), **`HEADER_TRACE_ID`** (`"X-Request-ID"`) |
 | `AopConstant` | `io.github.natswarchuan.common.constant.AopConstant` | `HEADER_IDEMPOTENCY_KEY` (`"X-Idempotency-Key"`), `SECONDS_PER_DAY` (`86400L`), `DEFAULT_IDEMPOTENCY_TTL_SECONDS` (`300L`) |
+| `AspectOrderConstant` | `io.github.natswarchuan.common.constant.AspectOrderConstant` | `ORDER_DATASOURCE_ROUTING` (`HIGHEST_PRECEDENCE + 100`), `ORDER_DISTRIBUTED_LOCK` (`+110`), `ORDER_IDEMPOTENCY` (`+120`), `ORDER_AUTO_CACHE` (`+130`), `ORDER_EXECUTION_PROFILING` (`+140`) |
 | `EventConstant` | `io.github.natswarchuan.common.constant.EventConstant` | `EVENT_TYPE_CREATED` (`"ENTITY_CREATED"`), `EVENT_TYPE_UPDATED` (`"ENTITY_UPDATED"`), `EVENT_TYPE_DELETED` (`"ENTITY_DELETED"`), `EVENT_TYPE_STATE_CHANGED` (`"ENTITY_STATE_CHANGED"`) |
-| `SecurityConstant` | `io.github.natswarchuan.common.constant.SecurityConstant` | `READ_OPERATIONS` (read operation allowlist for fail-closed `@ServiceOverride`) |
+| `SecurityConstant` | `io.github.natswarchuan.common.constant.SecurityConstant` | `READ_OPERATIONS` (fallback read method-name set when HTTP mapping annotations are absent; annotated `@AutoGet`/`@CustomEndpoint(httpMethod="GET")` resolve by verb first) |
 | `DataSourceConstant` | `io.github.natswarchuan.module.datasource.constant.DataSourceConstant` | `DATASOURCE_PRIMARY` (`"PRIMARY"`), `DATASOURCE_REPLICA` (`"REPLICA"`) |
 | `DatabasePlatformConstant` | `io.github.natswarchuan.module.datasource.constant.DatabasePlatformConstant` | `CLUSTER_PRIMARY`, `CLUSTER_REPLICA`, `PLATFORM_H2`, `PLATFORM_POSTGRESQL`, `PLATFORM_MYSQL` |
 
@@ -77,6 +78,11 @@
 | `OutboxEventDispatcherProvider` | `io.github.natswarchuan.module.event.provider.OutboxEventDispatcherProvider` | Active Runtime SPI (`@Component`): `boolean dispatch(OutboxEvent event, Map<String, String> headers) throws Exception` |
 | `DistributedLockProvider` | `io.github.natswarchuan.module.lock.provider.DistributedLockProvider` | Active Runtime SPI (`@Component`) to plug in Redis / Redisson / JDBC locks (multi-pod required!) |
 | `IdempotencyStoreProvider` | `io.github.natswarchuan.module.idempotent.provider.IdempotencyStoreProvider` | Active Runtime SPI (`@Component`) to plug in Redis / DB idempotency storage (multi-pod required!) |
+| `WebhookHttpTransportProvider` | `io.github.natswarchuan.module.webhook.provider.WebhookHttpTransportProvider` | Active Runtime SPI (`@Component`): `WebhookDeliveryReceiptDto dispatchPost(WebhookDispatchRequestDto request)` (default: `JavaHttpClientWebhookTransportProvider` + `WebhookSsrfGuardUtil`) |
+| `WebhookDispatchRequestDto` | `io.github.natswarchuan.module.webhook.dto.WebhookDispatchRequestDto` | Outbound payload container passed to `WebhookHttpTransportProvider.dispatchPost(...)` (`deliveryId`, `endpointUrl`, `eventAction`, `timestamp`, `serializedJson`, `signature`, `startTimeMs`) |
+| `WebhookDeliveryReceiptDto` | `io.github.natswarchuan.module.webhook.dto.WebhookDeliveryReceiptDto` | Delivery receipt returned by `WebhookHttpTransportProvider.dispatchPost(...)` (`deliveryId`, `endpointUrl`, `status`, `httpStatusCode`, `latencyMs`, `attemptCount`, `errorMessage`, `completedAt`) |
+| `WebhookSsrfGuardUtil` | `io.github.natswarchuan.module.webhook.util.WebhookSsrfGuardUtil` | `validateRegistrationEndpoint(url, allowLoopback)`, `assertDispatchSafe(url, allowLoopback)` |
+| `RateLimiterProvider` | `io.github.natswarchuan.core.provider.RateLimiterProvider` | Active Runtime SPI (`@Component`): `int checkAndConsume(String partitionKey, int maxRequests, int windowSeconds)`, `void resetKey(String partitionKey)` (supersedes default `DeclarativeRateLimiterHelper`) |
 | `AiQueryRequestDto` | `io.github.natswarchuan.common.dto.AiQueryRequestDto` | Builder: `.prompt(...)`, `.page(0)`, `.size(10)`, `.sort(...)`, `.dir("asc")` |
 | `AiQueryExecutionResultDto<E>` | `io.github.natswarchuan.common.dto.AiQueryExecutionResultDto` | Result wrapper returned by `AiNaturalLanguageQueryParserHelper` |
 | `ThirdPartyCallRequestDto` | `io.github.natswarchuan.module.integration.dto.ThirdPartyCallRequestDto` | Builder: `.serviceName(...)`, `.targetUrl(...)`, `.httpMethod("GET"/"POST")`, `.headers(...)`, `.payload(...)` |
@@ -89,11 +95,11 @@
 
 All 8 non-invasive customizer interfaces use Java `default` methods under `io.github.natswarchuan.customization.customizer.*`:
 
-### Active Runtime Security Interceptor (Invoked on Boot & Every Request in `0.1.0`)
-- **`io.github.natswarchuan.customization.customizer.SecurityIdentityCustomizer`** — Active runtime hook wired into `SecurityFilterChainBridge`, `PureJavaSecurityFilterBridge`, and `SecurityAuthorityDecisionHelper` (`customizeSecurityFilterChain`, `augmentSubjectAuthorities`, `evaluateCustomAuthorization` ABAC voting, and JWT `tenantId` vs `X-Tenant-ID` verification).
+### Active Runtime Security Interceptor (Invoked on Boot & Every Request in `0.1.1`)
+- **`io.github.natswarchuan.customization.customizer.SecurityIdentityCustomizer`** — Active runtime hook wired into `SecurityFilterChainBridge` (applied strictly before `anyRequest()` in `0.1.1`), `PureJavaSecurityFilterBridge`, and `SecurityAuthorityDecisionHelper` (`customizeSecurityFilterChain`, `augmentSubjectAuthorities`, `evaluateCustomAuthorization` ABAC voting, and JWT `tenantId` vs `X-Tenant-ID` verification).
 
 ### Metadata / Telemetry Registration Hooks (`GET /api/v1/system/customizers` & `StorageCustomizerRegistryHelper`)
-> **Honesty Note (`0.1.0`):** The 7 customizers below register context descriptors (`*CustomizerContextDto`) indexed for platform telemetry and extension metadata; they do **not** intercept live JPA, Resilience4j, or STOMP request pipelines in `0.1.0` (use `@ServiceOverride`, `@CustomEndpoint`, `OutboxEventDispatcherProvider`, `DistributedLockProvider`, or `IdempotencyStoreProvider` for live request/event interception):
+> **Honesty Note (`0.1.1`):** The 7 customizers below register context descriptors (`*CustomizerContextDto`) indexed for platform telemetry and extension metadata; they do **not** intercept live JPA, Resilience4j, or STOMP request pipelines in `0.1.1` (use `@ServiceOverride`, `@CustomEndpoint`, `OutboxEventDispatcherProvider`, `WebhookHttpTransportProvider`, `DistributedLockProvider`, or `IdempotencyStoreProvider` for live request/event interception):
 - `io.github.natswarchuan.customization.customizer.SpringCoreCustomizer`
 - `io.github.natswarchuan.customization.customizer.PlatformAiCustomizer`
 - `io.github.natswarchuan.customization.customizer.DataAccessCustomizer`

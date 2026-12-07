@@ -1,6 +1,6 @@
-# Spring-NWVMC `0.1.0` — Tài Liệu Tham Chiếu Kỹ Thuật (Tiếng Việt)
+# Spring-NWVMC `0.1.1` — Tài Liệu Tham Chiếu Kỹ Thuật (Tiếng Việt)
 
-> **Tọa Độ Artifact**: `io.github.natswarchuan:spring-nwvmc:0.1.0` | JitPack: `com.github.NatswarChuan:Spring-NWVMC:v0.1.0`  
+> **Tọa Độ Artifact**: `io.github.natswarchuan:spring-nwvmc:0.1.1` (BOM độc lập `spring-boot-dependencies:3.3.5`) | JitPack: `com.github.NatswarChuan:Spring-NWVMC:v0.1.1`  
 > **Nền Tảng Runtime**: Java 21 LTS (Virtual Threads) · Spring Boot `3.2.5` / `3.3.5` / `3.4.0` · GraalVM AOT `RuntimeHints`  
 > **Chuyên Đề Chi Tiết (20 Ngôn Ngữ)**: [Khởi Động](topics/vi/01_GETTING_STARTED.md) · [40 Endpoints](topics/vi/02_REST_API_CATALOG.md) · [Truy Vấn & GraphQL](topics/vi/03_QUERY_AND_DATA_ACCESS.md) · [Bảo Mật, Metrics & i18n](topics/vi/04_ADVANCED_ENTERPRISE_FEATURES.md) · [8 SPI Customizer](topics/vi/05_SPRING_ECOSYSTEM_SPIS.md) · [60 Annotations](topics/vi/06_DECLARATIVE_ANNOTATIONS.md) · [AI-Agent Kit](topics/vi/07_AI_AGENT_ADOPTION_KIT.md) · [Đủ 20 Ngôn Ngữ](topics/README.md)  
 > **Ngôn Ngữ**: [English](GUIDE_EN.md) | Tiếng Việt | [日本語](GUIDE_JA.md) | [中文](GUIDE_ZH.md) | [Cổng Tài Liệu 20 Ngôn Ngữ](index.html)
@@ -11,10 +11,10 @@
 
 `controller-to-api-framework` cung cấp `60` annotation `@interface` Pure Java (`54` trong `core/annotation/` + `6` trong `module/*/annotation/`, gồm đầy đủ RBAC từ Database), `9` capability interface có thể ghép nối (`AutoReadApi`, `AutoKeysetApi`, `AutoAnalyticsApi`, `AutoSchemaApi`, `AutoExportImportApi`, `AutoWriteApi`, `AutoBatchApi`, `AutoWorkflowApi`, `AutoAiApi`), metadata cấu hình `@ConfigurationProperties` (`META-INF/spring-configuration-metadata.json`), bộ ngôn ngữ i18n (`classpath:i18n/messages*.properties`) và chỉ dẫn GraalVM AOT (`META-INF/spring/aot.factories`).
 
-- **Tách Biệt Domain (`entity/` & `controller/`)**: Ứng dụng tiêu thụ khai báo JPA Entity kế thừa `BaseAuditEntity` (tích hợp `@Version` Optimistic Locking trả `409 Conflict` khi xung đột và `JpaAssociationReferenceUtil` phân giải khóa ngoại từ JSON stub) và interface Controller kế thừa `AutoApiController<E>` hoặc các giao diện thành phần như `AutoReadApi<E>` không cần `import org.springframework.web.*` (hỗ trợ song song `@RequestBody`/`@RequestParam`/`@PathVariable` chuẩn Spring MVC và `@AutoRestController(readDto, createDto, updateDto)`). Trong toàn bộ framework, chỉ tầng AOT (`autoconfigure/`, `common/constant/AotConstant`, `common/util/AotRuntimeHintsUtil`) và metadata cấu hình (`config/properties/`) dùng `import org.springframework.*` (`10` dòng import tĩnh).
+- **Tách Biệt Domain (`entity/` & `controller/`)**: Ứng dụng tiêu thụ khai báo JPA Entity kế thừa `BaseAuditEntity` (tích hợp `@Version` Optimistic Locking trả `409 Conflict` khi xung đột và `JpaAssociationReferenceUtil` phân giải khóa ngoại từ JSON stub) và interface Controller kế thừa `AutoApiController<E>` hoặc các giao diện thành phần như `AutoReadApi<E>` không cần `import org.springframework.web.*` (hỗ trợ song song `@RequestBody`/`@RequestParam`/`@PathVariable` chuẩn Spring MVC và `@AutoRestController(readDto, createDto, updateDto)`). Trong toàn bộ framework, chỉ các lớp AOT (`autoconfigure/`, `AotConstant`, `AotRuntimeHintsUtil`), metadata cấu hình (`config/properties/`), `AspectOrderConstant`/`@Order`, 3 service `@Transactional` và `CustomContainerErrorController` giữ `import org.springframework.*` (`20` import trên `18` class).
 - **Điều Phối Hot-Path Bằng `MethodHandle`**: `MethodHandleCacheUtil` và `LambdaAccessorUtil` thay thế lời gọi reflection `Method.invoke` tại hot-path proxy và truy xuất thuộc tính thực thể.
 - **Khóa Chính UUIDv7 (`UuidUtil.generateUuidV7`)**: Tuân thủ RFC 9562 tăng dần theo thời gian 48-bit, giữ cục bộ chỉ mục B-Tree khi ghi và phục vụ phân trang `/keyset` độ phức tạp `O(1)`.
-- **Chuẩn Hóa Lỗi Toàn Diện**: `GlobalExceptionHandlerHelper`, `CustomContainerErrorController` (`/error`) và `ExceptionCauseUnwrapperUtil` ghi trọn stack trace ở log server, trả về `ApiResponse<Void>` an toàn kèm `X-Request-ID` (UUIDv7) và W3C `traceparent`.
+- **Chuẩn Hóa Lỗi Toàn Diện**: `GlobalExceptionHandler`, `CustomContainerErrorController` (`/error`) và `ExceptionCauseUnwrapperUtil` ghi trọn stack trace ở log server, trả về `ApiResponse<Void>` an toàn kèm `X-Request-ID` (UUIDv7) và W3C `traceparent`.
 
 ---
 
@@ -31,8 +31,15 @@
   <dependency>
     <groupId>io.github.natswarchuan</groupId>
     <artifactId>spring-nwvmc</artifactId>
-    <version>0.1.0</version>
+    <version>0.1.1</version>
   </dependency>
+  <!-- Mở rộng tùy chọn: khai báo rõ nếu dùng STOMP /ws-connect (optional từ 0.1.1) -->
+  <!--
+  <dependency>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-websocket</artifactId>
+  </dependency>
+  -->
 </dependencies>
 
 <build>
@@ -50,7 +57,7 @@
 
 ```kotlin
 dependencies {
-  implementation("io.github.natswarchuan:spring-nwvmc:0.1.0")
+  implementation("io.github.natswarchuan:spring-nwvmc:0.1.1")
 }
 tasks.withType<JavaCompile> {
   options.compilerArgs.add("-parameters")
@@ -70,7 +77,7 @@ tasks.withType<JavaCompile> {
   <dependency>
     <groupId>com.github.NatswarChuan</groupId>
     <artifactId>Spring-NWVMC</artifactId>
-    <version>v0.1.0</version>
+    <version>v0.1.1</version>
   </dependency>
 </dependencies>
 ```
@@ -186,7 +193,7 @@ app:
 - **Kiểm Soát Truy Cập & RBAC Động Từ Database**: `@EntitySecurity` (RBAC + `ownerField`, hỗ trợ meta-annotation kết hợp như `@AuditedRecordSecurity`), `@FieldSecurity` (`maskPattern = "******"` hoặc trả `null`), `@MultiTenant` (fail-closed `403` khi thiếu tenant context không có bypass role, ghi đè chống giả mạo `tenantId` khi tạo, kiểm tra sở hữu trên mọi thao tác theo `id`), phân quyền động từ DB (`@SecurityRoleEntity`, `@SecurityPermissionEntity`, `@SecurityUserRoleEntity`, `@SecurityPolicyEntity` kèm `@PermissionFieldMask`, ưu tiên `DENY` > `ALLOW`, ngữ cảnh `X-Tenant-ID`, tự động xóa cache Caffeine qua `DatabaseRbacCacheInvalidationListener`, cấu hình qua `app.framework.security.dynamic-database-rbac-enabled`), `SecurityIdentityCustomizer` (`customizeSecurityFilterChain`, `augmentSubjectAuthorities`, `evaluateCustomAuthorization`), và chung sống `SecurityFilterChain` không phá hủy qua `PureJavaSecurityFilterBridge`.
 - **Đồng Thời, Cache & SPIs**: `@DistributedLock` (SPI `DistributedLockProvider` với mặc định Caffeine + `ReentrantLock` bảo vệ active mutex), `@Idempotent` (SPI `IdempotencyStoreProvider` + Caffeine atomic `compute`/`replace`, header `X-Idempotency-Key`, trả `409 ConflictBusinessException`), xóa cache chi tiết theo khóa entity (`@AutoCacheEvict(allEntries = false)`), `TransactionalOutboxHelper` (`PENDING -> PROCESSING` atomic claim), `@RateLimit`, `@EntityCircuitBreaker`, `@EntityRetry`.
 - **Chỉ Số Micrometer (`DynamicEntityMetricsHelper` / `MetricConstant`, 11 metric)**: `dynamic.entity.requests.total`, `dynamic.entity.duration.seconds`, `nwvmc.proxy.request.duration`, `nwvmc.cache.http.requests`, `nwvmc.outbox.pending.events`, `nwvmc.outbox.dispatch.duration`, `nwvmc.resilience.circuitbreaker.state`, `nwvmc.ratelimit.rejected.total`, `framework.outbox.dispatched.total`, `framework.realtime.active.connections` (kết nối SSE qua `SseEmitterRegistryHelper`), và `framework.datasource.routing.total` (counter tùy chọn gọi qua `recordDataSourceRouting`).
-- **Lưu Trữ, Webhook & Time-Travel**: `FileStorageController` (`LOCAL` / `AWS S3` / `GCS`), `@EntityWebhook` ký HMAC-SHA256, `@PublishCloudEvent`, WebSocket `/ws-connect`, và `TimeTravelDynamicApiController` (`/api/v1/system/time-travel/{entityName}/{id}`).
+- **Lưu Trữ, Webhook & Time-Travel**: `FileStorageController` (`LOCAL` chuẩn hóa chống CWE-22, `AWS S3` gọi HTTP + SigV4 thật và `GCS` fail-closed `StorageConfigurationException`), `@EntityWebhook` ký HMAC-SHA256 và gửi HTTP thật qua SPI `WebhookHttpTransportProvider` (`JavaHttpClientWebhookTransportProvider`) kèm bộ lọc SSRF `WebhookSsrfGuardUtil`, `@PublishCloudEvent`, WebSocket `/ws-connect` (tùy chọn), và `TimeTravelDynamicApiController` (`/api/v1/system/time-travel/{entityName}/{id}`).
 
 ---
 
@@ -230,7 +237,7 @@ mvn -Ppublish org.cyclonedx:cyclonedx-maven-plugin:2.9.1:makeAggregateBom "-Dcyc
 | :--- | :--- | :--- | :--- | :--- |
 | `@AutoRestController` | `core.annotation` | `basePath=""`, `path=""`, `entityName=""`, `enabledEndpoints={}`, `disabledEndpoints={}`, `enableNestedSubResources=false`, `readDto/createDto/updateDto=Void.class` | Gắn lên Java `interface` kế thừa `AutoApiController<E>` hoặc `AutoReadApi<E>` để mở bộ API CRUD/phân tích không cần boilerplate. | KHÔNG gắn lên class `@RestController` thường hoặc endpoint không có JPA Entity; với danh mục công khai chỉ đọc hãy kế thừa `AutoReadApi<E>`. |
 | `@ServiceOverride` | `core.annotation` | `targetBean=Void.class`, `beanName=""`, `methodName=""`, `bypassAutoDispatch=true` | Chuyển hướng riêng từng phương thức trong interface Controller sang Bean Spring xử lý nghiệp vụ tùy biến. | Không dùng để tạo URL mới hoàn toàn — hãy dùng `@CustomEndpoint`. Không truyền String vào `targetBean` (`targetBean` nhận `Class<?>`, String dùng `beanName`). |
-| `@CustomEndpoint` | `core.annotation` | `path=""`, `httpMethod="GET"`, `delegateBean=""`, `delegateMethod=""`, `summary=""`, `description=""` | Endpoint hành động nghiệp vụ (`POST /checkout`, `POST /approve`) song hành cùng CRUD. | `delegateBean` phải khớp tên Spring `@Component`/`@Service` (không dùng `@AutoService` nội bộ); chạy trước `invokeProtectedOperation` nên bảo mật đặt trong bean đích. |
+| `@CustomEndpoint` | `core.annotation` | `path=""`, `httpMethod="GET"`, `delegateBean=""`, `delegateMethod=""`, `summary=""`, `description=""` | Endpoint hành động nghiệp vụ (`POST /checkout`, `POST /approve`) song hành cùng CRUD. | `delegateBean` phải khớp tên Spring `@Component`/`@Service` (không dùng `@AutoService` nội bộ); từ `0.1.1` đi qua `invokeProtectedOperation` (`ControllerOperationVerbUtil` xét HTTP verb trước: `GET`/`HEAD` -> `readRoles`, `DELETE` -> `deleteRoles`, tác vụ ghi -> `writeRoles`; hàm không gắn mapping mới fallback về `READ_OPERATIONS`/`writeRoles` hoặc mở qua `@SecurityPolicyEntity`/`SecurityIdentityCustomizer`). |
 | `@EntitySecurity` | `core.annotation` | `readRoles={}`, `writeRoles={}`, `deleteRoles={}`, `permitAll=false`, `ownerField=""`, `bypassOwnerRoles={"ROLE_ADMIN","ROLE_SUPER_ADMIN"}`, `permissions={}` | Bảo vệ truy cập ở mức bản ghi (RBAC + cô lập dữ liệu theo chủ sở hữu `ownerField`). | `permitAll = true` bỏ qua kiểm tra vai trò trên **mọi** hàm CRUD (trừ khi có `@SecurityPolicyEntity`), nên danh mục công khai bắt buộc ghép với `AutoReadApi<E>` hoặc `disabledEndpoints`. |
 | `@FieldSecurity` | `core.annotation` | `viewRoles={}`, `maskPattern="******"`, `nullifyInsteadOfMask=false` | Che mờ hoặc trả `null` các cột nhạy cảm (`phone`, `salary`, `taxId`) theo quyền người gọi. | Các kiểu khác `String` (`BigDecimal`, `LocalDate`) đã tự động được gán `null` bởi `FieldMaskingExecutionHelper`; bật `nullifyInsteadOfMask = true` khi muốn ép trường `String` về `null` thay vì `maskPattern`. |
 | `@MultiTenant` | `core.annotation` | `tenantField="tenantId"`, `bypassTenantRoles={"ROLE_SUPER_ADMIN"}` | Hệ thống SaaS đa tenant (fail-closed `403` khi thiếu tenant context; chặn IDOR chéo tenant). | KHÔNG gắn lên bảng danh mục dùng chung toàn hệ thống (tiền tệ, quốc gia). |
@@ -245,9 +252,9 @@ mvn -Ppublish org.cyclonedx:cyclonedx-maven-plugin:2.9.1:makeAggregateBom "-Dcyc
 
 ## 11. Bộ Kit Hướng Dẫn AI-Agent Toàn Diện (`ai-agent-kit/` & `llms.txt`)
 
-> Hướng dẫn chi tiết: [07. Bộ Kit Hướng Dẫn AI-Agent](topics/vi/07_AI_AGENT_ADOPTION_KIT.md) · Cổng tương tác: [`docs/index.html#ai-agent-kit`](index.html#ai-agent-kit) · Chỉ mục LLM: [`llms.txt`](llms.txt)
+> Hướng dẫn chi tiết: [07. Bộ Kit Hướng Dẫn AI-Agent](topics/vi/07_AI_AGENT_ADOPTION_KIT.md) · Cổng tương tác: [`docs/index.html#ai-agent-kit`](index.html#ai-agent-kit) · Chỉ mục LLM: [`llms.txt`](../llms.txt)
 
-Bộ **AI-Agent Adoption Kit chuẩn SDD + TDD** (`INTRO.md`, `RULES.md`, `SKILL.md`, `CHECKLIST.md`, 6 tài liệu tham chiếu sâu `references/01..06` gồm **Playbook SDD & TDD**, bộ mẫu `templates/{spec,plan,tasks}.template.md` và 8 tệp `adapters/`) giúp **mọi AI-Agent và mô hình LLM** (Antigravity/Gemini, Claude Code, OpenAI Codex, Cursor, GitHub Copilot, Windsurf, Cline/Roo Code, ChatGPT, DeepSeek, Qwen, Grok, Mistral, Llama/Ollama, Aider) triển khai Spring-NWVMC `0.1.0` theo đúng kỷ luật Đặc tả trước + Kiểm thử trước ngay lần đầu:
+Bộ **AI-Agent Adoption Kit chuẩn SDD + TDD** (`INTRO.md`, `RULES.md`, `SKILL.md`, `CHECKLIST.md`, 6 tài liệu tham chiếu sâu `references/01..06` gồm **Playbook SDD & TDD**, bộ mẫu `templates/{spec,plan,tasks}.template.md` và 8 tệp `adapters/`) giúp **mọi AI-Agent và mô hình LLM** (Antigravity/Gemini, Claude Code, OpenAI Codex, Cursor, GitHub Copilot, Windsurf, Cline/Roo Code, ChatGPT, DeepSeek, Qwen, Grok, Mistral, Llama/Ollama, Aider) triển khai Spring-NWVMC `0.1.1` theo đúng kỷ luật Đặc tả trước + Kiểm thử trước ngay lần đầu:
 
 ```powershell
 # Windows (PowerShell — KHÔNG chạy trên cmd.exe; dán thẳng trong thư mục gốc dự án Spring Boot, không cần clone)

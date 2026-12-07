@@ -1,4 +1,4 @@
-# 02. 40 آٹو جنریٹڈ REST معاہدے اور پلیٹ فارم کنٹرولرز کی فہرست (`0.1.0`)
+# 02. 40 آٹو جنریٹڈ REST معاہدے اور پلیٹ فارم کنٹرولرز کی فہرست (`0.1.1`)
 
 > **زبانیں**: **اردو** | [English](../en/02_REST_API_CATALOG.md) | [Tiếng Việt](../vi/02_REST_API_CATALOG.md) | [日本語](../ja/02_REST_API_CATALOG.md) | [中文](../zh/02_REST_API_CATALOG.md) | [تمام 20 زبانیں](../README.md) | [مکمل دستی کتابچہ (EN)](../../GUIDE_EN.md) | [20-زبان انٹرایکٹو پورٹل](../../index.html#endpoints)
 

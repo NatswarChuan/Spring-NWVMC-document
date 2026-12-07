@@ -1,4 +1,4 @@
-# 02. Otomatik Üretilen 40 REST Sözleşmesi ve Platform Denetleyicileri Kataloğu (`0.1.0`)
+# 02. Otomatik Üretilen 40 REST Sözleşmesi ve Platform Denetleyicileri Kataloğu (`0.1.1`)
 
 > **Diller**: **Türkçe** | [English](../en/02_REST_API_CATALOG.md) | [Tiếng Việt](../vi/02_REST_API_CATALOG.md) | [日本語](../ja/02_REST_API_CATALOG.md) | [中文](../zh/02_REST_API_CATALOG.md) | [Tüm 20 Dil](../README.md) | [Tam Kılavuz (EN)](../../GUIDE_EN.md) | [20 Dilli Etkileşimli Portal](../../index.html#endpoints)
 

@@ -1,6 +1,6 @@
-# Spring-NWVMC (`v0.1.0`) — 40 Auto-Generated Endpoints, Query DSL & Built-In Subsystems
+# Spring-NWVMC (`v0.1.1`) — 40 Auto-Generated Endpoints, Query DSL & Built-In Subsystems
 
-> Every URL path, HTTP method, query parameter, operator, and status code below is verified against `controller-to-api-framework` and live tests in `controller-to-api-implementation` (`v0.1.0`).
+> Every URL path, HTTP method, query parameter, operator, and status code below is verified against `controller-to-api-framework` and live tests in `controller-to-api-implementation` (`v0.1.1`).
 
 ---
 

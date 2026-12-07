@@ -51,7 +51,7 @@ export function formatStepHeading(
 
 export const UI_LABELS = {
   brandName: 'Spring-NWVMC',
-  versionText: '0.1.0',
+  versionText: '0.1.1',
   searchButton: {
     en: 'Search docs...',
     zh: '搜索文档...',

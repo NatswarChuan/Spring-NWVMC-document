@@ -1,8 +1,8 @@
-# 06. Spesifikasi Lengkap 60 Anotasi Deklaratif (`0.1.0`)
+# 06. Spesifikasi Lengkap 60 Anotasi Deklaratif (`0.1.1`)
 
 > **Bahasa**: **Bahasa Indonesia** | [English](../en/06_DECLARATIVE_ANNOTATIONS.md) | [Tiếng Việt](../vi/06_DECLARATIVE_ANNOTATIONS.md) | [日本語](../ja/06_DECLARATIVE_ANNOTATIONS.md) | [中文](../zh/06_DECLARATIVE_ANNOTATIONS.md) | [Semua 20 Bahasa](../README.md) | [Panduan Lengkap (EN)](../../GUIDE_EN.md) | [Portal Interaktif 20 Bahasa](../../index.html#annotations)
 
-Referensi teknis menyeluruh untuk seluruh **60 Anotasi Deklaratif** pada `io.github.natswarchuan:spring-nwvmc:0.1.0`, diekstrak langsung dari deklarasi Java `@interface`: paket persis, `@Target`, **setiap atribut**, tipe Java, nilai default, status wajib/opsional, **cara penggunaan**, **kapan digunakan**, **kapan TIDAK digunakan & jebakan umum**, beserta cuplikan kode Java terverifikasi.
+Referensi teknis menyeluruh untuk seluruh **60 Anotasi Deklaratif** pada `io.github.natswarchuan:spring-nwvmc:0.1.1`, diekstrak langsung dari deklarasi Java `@interface`: paket persis, `@Target`, **setiap atribut**, tipe Java, nilai default, status wajib/opsional, **cara penggunaan**, **kapan digunakan**, **kapan TIDAK digunakan & jebakan umum**, beserta cuplikan kode Java terverifikasi.
 
 ## Indeks Matriks Cepat (60 Anotasi)
 
@@ -135,7 +135,7 @@ ApiResponse<Map<String, String>> getTaxonomyEscapeHatchStats();
 - **Perilaku Runtime**: Memanggil delegateBean.delegateMethod lewat MethodHandle ter-cache dengan validasi dan transaksi penuh.
 - **Cara Menggunakan**: Deklarasikan metode di interface dengan `path`, `httpMethod`, `delegateBean`, dan `delegateMethod` menuju bean Spring helper.
 - **Kapan Digunakan**: Gunakan untuk aksi domain khusus seperti checkout, pengembalian dana, persetujuan, atau transaksi lintas-entitas.
-- **Kapan TIDAK Digunakan & Jebakan**: JANGAN andalkan interceptor proxy di sini (`ControllerProxySpecialRouteUtil` berjalan sebelum `invokeProtectedOperation`); taruh AOP di bean `@Service` delegasi dan gunakan `@BusinessAction` untuk transisi sederhana.
+- **Kapan TIDAK Digunakan & Jebakan**: Di `0.1.1`, `@CustomEndpoint` dieksekusi di dalam `invokeProtectedOperation` (`@EntitySecurity` mengevaluasi metode HTTP lebih dulu — `GET`/`HEAD`→`readRoles`, `DELETE`→`deleteRoles`, mutasi→`writeRoles` — plus `@RateLimit` dan `@Idempotent` aktif); taruh `@Transactional` di bean `@Lazy @Service` dan gunakan `@BusinessAction` untuk transisi sederhana.
 
 | Atribut | Tipe Java | Nilai Default | Wajib | Nilai Valid & Contoh | Deskripsi & Catatan Runtime |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -1204,7 +1204,7 @@ private String effect; // ALLOW or DENY
 | Atribut | Tipe Java | Nilai Default | Wajib | Nilai Valid & Contoh | Deskripsi & Catatan Runtime |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | `value` | `String[]` | `{}` | Tidak (Opsional) | Array berisi nol atau lebih nilai valid: `{"productCatalog"}` (Caffeine/Redis cache region names).<br/>`@AutoCacheable(value = {"productCatalog"}, key = "#id")` | Nama cache logis pada Caffeine L1 atau Redis L2.<br/>*Catatan:* Nama wilayah harus cocok dengan konfigurasi Caffeine/Redis; pasangkan setiap operasi tulis dengan `@AutoCacheEvict`. |
-| `key` | `String` | `""` | Tidak (Opsional) | Ekspresi SpEL yang merujuk argumen metode (mis. `"'product:' + #id"`) atau `""` untuk kunci otomatis.<br/>`@AutoCacheable(value = {"products"}, key = "'sku:' + #skuCode")` | Ekspresi kunci SpEL (`v0.1.0` menyelesaikan `EntityName:id` secara deterministik).<br/>*Catatan:* Pada aplikasi multi-tenant, selalu sertakan tenantId dalam kunci cache untuk mencegah kebocoran lintas tenant. |
+| `key` | `String` | `""` | Tidak (Opsional) | Ekspresi SpEL yang merujuk argumen metode (mis. `"'product:' + #id"`) atau `""` untuk kunci otomatis.<br/>`@AutoCacheable(value = {"products"}, key = "'sku:' + #skuCode")` | Ekspresi kunci SpEL (`v0.1.1` menyelesaikan `EntityName:id` secara deterministik).<br/>*Catatan:* Pada aplikasi multi-tenant, selalu sertakan tenantId dalam kunci cache untuk mencegah kebocoran lintas tenant. |
 
 ```java
 @AutoCacheable(value = {"products"}, key = "#id")

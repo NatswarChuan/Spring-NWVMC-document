@@ -1,4 +1,4 @@
-# 05. 8 SPI-интерфейсов Customizer, `@CustomEndpoint` и `@ServiceOverride` (`0.1.0`)
+# 05. 8 SPI-интерфейсов Customizer, `@CustomEndpoint` и `@ServiceOverride` (`0.1.1`)
 
 > **Языки**: **Русский** | [English](../en/05_SPRING_ECOSYSTEM_SPIS.md) | [Tiếng Việt](../vi/05_SPRING_ECOSYSTEM_SPIS.md) | [日本語](../ja/05_SPRING_ECOSYSTEM_SPIS.md) | [中文](../zh/05_SPRING_ECOSYSTEM_SPIS.md) | [Все 20 языков](../README.md) | [Полное руководство (EN)](../../GUIDE_EN.md) | [Интерактивный портал (20 языков)](../../index.html#customizers)
 
@@ -22,7 +22,7 @@
 Активные бины по `7` основным группам телеметрии (`CustomizerGroupConstant`) просматриваются через `GET /api/v1/system/customizers` (`StorageCustomizer` управляется отдельно через `StorageCustomizerRegistryHelper`).
 
 
-> **Активный runtime-перехватчик и хуки метаданных/телеметрии (`0.1.0`):** `SecurityIdentityCustomizer` активно вызывается на каждом запросе (`SecurityFilterChainBridge` и `SecurityAuthorityDecisionHelper`); остальные `7` регистрируют дескрипторы метаданных и телеметрии для `GET /api/v1/system/customizers`.
+> **Активный runtime-перехватчик и хуки метаданных/телеметрии (`0.1.1`):** `SecurityIdentityCustomizer` активно вызывается на каждом запросе (`SecurityFilterChainBridge` и `SecurityAuthorityDecisionHelper`); остальные `7` регистрируют дескрипторы метаданных и телеметрии для `GET /api/v1/system/customizers`.
 
 ---
 

@@ -1,8 +1,8 @@
-# 06. Especificação Completa das 60 Anotações Declarativas (`0.1.0`)
+# 06. Especificação Completa das 60 Anotações Declarativas (`0.1.1`)
 
 > **Idiomas**: **Português** | [English](../en/06_DECLARATIVE_ANNOTATIONS.md) | [Tiếng Việt](../vi/06_DECLARATIVE_ANNOTATIONS.md) | [日本語](../ja/06_DECLARATIVE_ANNOTATIONS.md) | [中文](../zh/06_DECLARATIVE_ANNOTATIONS.md) | [Todos os 20 Idiomas](../README.md) | [Manual Completo (EN)](../../GUIDE_EN.md) | [Portal Interativo (20 Idiomas)](../../index.html#annotations)
 
-Referência técnica exaustiva de todas as **60 Anotações Declarativas** de `io.github.natswarchuan:spring-nwvmc:0.1.0`, extraídas diretamente das declarações Java `@interface`: pacote exato, `@Target`, **cada atributo**, tipo Java, valor padrão, obrigatoriedade, **como usar**, **quando usar**, **quando NÃO usar e armadilhas**, além de exemplos Java verificados.
+Referência técnica exaustiva de todas as **60 Anotações Declarativas** de `io.github.natswarchuan:spring-nwvmc:0.1.1`, extraídas diretamente das declarações Java `@interface`: pacote exato, `@Target`, **cada atributo**, tipo Java, valor padrão, obrigatoriedade, **como usar**, **quando usar**, **quando NÃO usar e armadilhas**, além de exemplos Java verificados.
 
 ## Índice Rápido (60 Anotações)
 
@@ -135,7 +135,7 @@ ApiResponse<Map<String, String>> getTaxonomyEscapeHatchStats();
 - **Comportamento em Execução**: Invoca delegateBean.delegateMethod via MethodHandle em cache com validação completa e transação.
 - **Como Usar**: Declare um método na interface com `path`, `httpMethod`, `delegateBean` e `delegateMethod` direcionando para um helper Spring.
 - **Quando Usar**: Use para ações ricas de domínio como checkout, reembolso, aprovação ou orquestração multi-entidade.
-- **Quando NÃO Usar e Cuidados**: NÃO dependa de interceptadores de proxy aqui (o despacho ocorre antes via `ControllerProxySpecialRouteUtil`); aplique Spring AOP/segurança no bean `@Component`/`@Service` delegado e prefira `@BusinessAction` para transições simples.
+- **Quando NÃO Usar e Cuidados**: Na `0.1.1`, `@CustomEndpoint` executa dentro de `invokeProtectedOperation` (`@EntitySecurity` resolve primeiro por verbo HTTP — `GET`/`HEAD`→`readRoles`, `DELETE`→`deleteRoles`, gravações→`writeRoles` — mais `@RateLimit` e `@Idempotent` ativos); coloque `@Transactional` no bean `@Lazy @Service` e prefira `@BusinessAction` para transições simples.
 
 | Atributo | Tipo Java | Valor Padrão | Obrigatório | Valores Aceitos e Exemplo | Descrição e Notas de Runtime |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -1204,7 +1204,7 @@ private String effect; // ALLOW or DENY
 | Atributo | Tipo Java | Valor Padrão | Obrigatório | Valores Aceitos e Exemplo | Descrição e Notas de Runtime |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | `value` | `String[]` | `{}` | Não (Opcional) | Array com zero ou mais valores válidos: `{"productCatalog"}` (Caffeine/Redis cache region names).<br/>`@AutoCacheable(value = {"productCatalog"}, key = "#id")` | Nomes lógicos dos caches gerenciados em Caffeine ou Redis.<br/>*Atenção:* Os nomes devem coincidir com regiões Caffeine/Redis; combine toda escrita com `@AutoCacheEvict`. |
-| `key` | `String` | `""` | Não (Opcional) | Expressão SpEL referenciando parâmetros do método (ex.: `"'product:' + #id"`) ou `""` para chave automática.<br/>`@AutoCacheable(value = {"products"}, key = "'sku:' + #skuCode")` | Expressão SpEL de chave (v0.1.0 resolve `EntityName:id` deterministicamente).<br/>*Atenção:* Em apps multi-tenant, sempre inclua o tenantId na chave para impedir vazamento entre inquilinos. |
+| `key` | `String` | `""` | Não (Opcional) | Expressão SpEL referenciando parâmetros do método (ex.: `"'product:' + #id"`) ou `""` para chave automática.<br/>`@AutoCacheable(value = {"products"}, key = "'sku:' + #skuCode")` | Expressão SpEL de chave (v0.1.1 resolve `EntityName:id` deterministicamente).<br/>*Atenção:* Em apps multi-tenant, sempre inclua o tenantId na chave para impedir vazamento entre inquilinos. |
 
 ```java
 @AutoCacheable(value = {"products"}, key = "#id")

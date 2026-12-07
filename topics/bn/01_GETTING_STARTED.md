@@ -1,4 +1,4 @@
-# 01. দ্রুত শুরু, দুই-ডিরেক্টরি চুক্তি এবং Fail-Fast স্টার্টআপ ডায়াগনস্টিকস (`0.1.0`)
+# 01. দ্রুত শুরু, দুই-ডিরেক্টরি চুক্তি এবং Fail-Fast স্টার্টআপ ডায়াগনস্টিকস (`0.1.1`)
 
 > **ভাষাসমূহ**: **বাংলা** | [English](../en/01_GETTING_STARTED.md) | [Tiếng Việt](../vi/01_GETTING_STARTED.md) | [日本語](../ja/01_GETTING_STARTED.md) | [中文](../zh/01_GETTING_STARTED.md) | [সকল ২০টি ভাষা](../README.md) | [সম্পূর্ণ ম্যানুয়াল (EN)](../../GUIDE_EN.md) | [২০-ভাষার ইন্টারঅ্যাক্টিভ পোর্টাল](../../index.html#quickstart)
 
@@ -6,7 +6,7 @@
 
 ## 1. কঠোর দুই-ডিরেক্টরি ডোমেইন চুক্তি (`entity/` এবং `controller/`)
 
-**`io.github.natswarchuan:spring-nwvmc:0.1.0`** দিয়ে তৈরি Spring Boot অ্যাপ্লিকেশন ব্যবসা ডোমেইনকে মাত্র দুটি ডিরেক্টরিতে সাজায়:
+**`io.github.natswarchuan:spring-nwvmc:0.1.1`** দিয়ে তৈরি Spring Boot অ্যাপ্লিকেশন ব্যবসা ডোমেইনকে মাত্র দুটি ডিরেক্টরিতে সাজায়:
 
 1. `entity/`: `BaseAuditEntity` (বিল্ট-ইন UUIDv7 প্রাইমারি কী এবং `@Version` অপটিমিস্টিক লকিং) এক্সটেন্ড করা JPA এনটিটি, যেখানে Bean Validation (`jakarta.validation.constraints.*`), B-Tree ইনডেক্স এবং ডিক্লারেটিভ অ্যানোটেশন (`@EntitySecurity`, `@FieldSecurity`, `@StateMachine`, `@AutoCode`, `@AutoSlug`, `@UniqueField`, `@ComputedField`, `@AuditTrail`, `@MultiTenant`) থাকে।
 2. `controller/`: `@AutoRestController` যুক্ত মার্কার ইন্টারফেস যা `AutoApiController<E>` বা `AutoReadApi<E>`-এর মতো কম্পোজেবল সাব-ইন্টারফেস এক্সটেন্ড করে (স্ট্যান্ডার্ড Spring MVC `@RequestBody`/`@RequestParam`/`@PathVariable`-ও সমর্থিত)।
@@ -26,7 +26,7 @@
   <dependency>
     <groupId>io.github.natswarchuan</groupId>
     <artifactId>spring-nwvmc</artifactId>
-    <version>0.1.0</version>
+    <version>0.1.1</version>
   </dependency>
 </dependencies>
 
@@ -46,7 +46,7 @@
 ```kotlin
 // Gradle (Kotlin DSL — build.gradle.kts)
 dependencies {
-    implementation("io.github.natswarchuan:spring-nwvmc:0.1.0")
+    implementation("io.github.natswarchuan:spring-nwvmc:0.1.1")
 }
 tasks.withType<JavaCompile> {
     options.compilerArgs.add("-parameters")
@@ -67,7 +67,7 @@ tasks.withType<JavaCompile> {
   <dependency>
     <groupId>com.github.NatswarChuan</groupId>
     <artifactId>Spring-NWVMC</artifactId>
-    <version>v0.1.0</version>
+    <version>v0.1.1</version>
   </dependency>
 </dependencies>
 ```

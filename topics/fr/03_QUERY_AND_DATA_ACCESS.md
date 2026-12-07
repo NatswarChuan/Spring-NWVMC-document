@@ -1,4 +1,4 @@
-# 03. 13 Opérateurs de Filtre Dynamiques, Query Guardrails, Keyset O(1) et GraphQL SDL (`0.1.0`)
+# 03. 13 Opérateurs de Filtre Dynamiques, Query Guardrails, Keyset O(1) et GraphQL SDL (`0.1.1`)
 
 > **Langues**: **Français** | [English](../en/03_QUERY_AND_DATA_ACCESS.md) | [Tiếng Việt](../vi/03_QUERY_AND_DATA_ACCESS.md) | [日本語](../ja/03_QUERY_AND_DATA_ACCESS.md) | [中文](../zh/03_QUERY_AND_DATA_ACCESS.md) | [Les 20 Langues](../README.md) | [Manuel Complet (EN)](../../GUIDE_EN.md) | [Portail Interactif (20 Langues)](../../index.html#query-operators)
 

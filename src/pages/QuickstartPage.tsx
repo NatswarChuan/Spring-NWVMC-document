@@ -41,7 +41,7 @@ export const QuickstartPage: React.FC<QuickstartPageProps> = ({ currentLang }) =
             code: `<dependency>
   <groupId>io.github.natswarchuan</groupId>
   <artifactId>spring-nwvmc</artifactId>
-  <version>0.1.0</version>
+  <version>0.1.1</version>
 </dependency>
 
 <!-- Required for the 5-minute in-memory H2 quickstart below (or substitute postgresql) -->
@@ -67,7 +67,7 @@ export const QuickstartPage: React.FC<QuickstartPageProps> = ({ currentLang }) =
             fileName: 'build.gradle.kts',
             highlightLines: [2, 3, 7],
             code: `dependencies {
-  implementation("io.github.natswarchuan:spring-nwvmc:0.1.0")
+  implementation("io.github.natswarchuan:spring-nwvmc:0.1.1")
   runtimeOnly("com.h2database:h2")
 }
 
@@ -91,7 +91,7 @@ tasks.withType<JavaCompile> {
 <dependency>
   <groupId>com.github.NatswarChuan</groupId>
   <artifactId>Spring-NWVMC</artifactId>
-  <version>v0.1.0</version>
+  <version>v0.1.1</version>
 </dependency>`,
           },
         ]}
@@ -448,7 +448,7 @@ class PostgresContainerSmokeTest {
             label: 'Try Live (curl)',
             language: 'bash',
             fileName: '01-quickstart-novamart.sh',
-            code: `# 1. Start the live NovaMart reference app in dev profile (Maven Central 0.1.0 + Dev Studio + demo JWT)
+            code: `# 1. Start the live NovaMart reference app in dev profile (Spring-NWVMC 0.1.1 + Dev Studio + demo JWT)
 mvn -f controller-to-api-implementation/pom.xml spring-boot:run "-Dspring-boot.run.profiles=dev"
 
 # 2. Mint a development ADMIN JWT token (POST /api/v1/auth/token — returns 200 OK with data.token)
@@ -484,7 +484,7 @@ curl -s "http://localhost:8080/api/v1/public/products?sku=NVM-DOC-MAC-M3" \\
 mvn clean verify
 
 # 2. (Optional) Run Apache JMeter load test against the running dev server
-mvn -Pjmeter jmeter:configure jmeter:jmeter jmeter:results`,
+mvn -Pjmeter "jmeter:configure@configuration" "jmeter:jmeter@jmeter-tests" "jmeter:results@jmeter-check-results"`,
           },
         ]}
       />

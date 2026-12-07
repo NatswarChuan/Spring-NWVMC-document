@@ -1,4 +1,4 @@
-# 05. 8개 SPI Customizer 인터페이스, `@CustomEndpoint` 및 `@ServiceOverride` (`0.1.0`)
+# 05. 8개 SPI Customizer 인터페이스, `@CustomEndpoint` 및 `@ServiceOverride` (`0.1.1`)
 
 > **언어**: **한국어** | [English](../en/05_SPRING_ECOSYSTEM_SPIS.md) | [Tiếng Việt](../vi/05_SPRING_ECOSYSTEM_SPIS.md) | [日本語](../ja/05_SPRING_ECOSYSTEM_SPIS.md) | [中文](../zh/05_SPRING_ECOSYSTEM_SPIS.md) | [전체 20개 언어](../README.md) | [전체 매뉴얼 (EN)](../../GUIDE_EN.md) | [20개 언어 인터랙티브 포털](../../index.html#customizers)
 
@@ -22,7 +22,7 @@
 `7`개 핵심 텔레메트리 그룹(`CustomizerGroupConstant`)에 등록된 활성 빈은 `GET /api/v1/system/customizers`에서 조회할 수 있습니다(`StorageCustomizer`는 `StorageCustomizerRegistryHelper`가 별도 관리).
 
 
-> **런타임 인터셉터 vs. 메타데이터/텔레메트리 훅(`0.1.0`):** `SecurityIdentityCustomizer`는 모든 요청에서 `SecurityFilterChainBridge`와 `SecurityAuthorityDecisionHelper`가 직접 실행합니다. 나머지 `7`개는 `GET /api/v1/system/customizers` 및 `StorageCustomizerRegistryHelper`용 메타데이터·텔레메트리 등록 훅입니다.
+> **런타임 인터셉터 vs. 메타데이터/텔레메트리 훅(`0.1.1`):** `SecurityIdentityCustomizer`는 모든 요청에서 `SecurityFilterChainBridge`와 `SecurityAuthorityDecisionHelper`가 직접 실행합니다. 나머지 `7`개는 `GET /api/v1/system/customizers` 및 `StorageCustomizerRegistryHelper`용 메타데이터·텔레메트리 등록 훅입니다.
 
 ---
 

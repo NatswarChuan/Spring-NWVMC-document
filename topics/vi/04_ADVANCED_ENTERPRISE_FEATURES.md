@@ -1,4 +1,4 @@
-# 04. Bảo Mật, Lưu Trữ Đa Đám Mây, `@ServiceOverride`, Metrics & Đa Ngôn Ngữ (`0.1.0`)
+# 04. Bảo Mật, Lưu Trữ Đa Đám Mây, `@ServiceOverride`, Metrics & Đa Ngôn Ngữ (`0.1.1`)
 
 > **Ngôn ngữ**: [English](../en/04_ADVANCED_ENTERPRISE_FEATURES.md) | **Tiếng Việt** | [日本語](../ja/04_ADVANCED_ENTERPRISE_FEATURES.md) | [中文](../zh/04_ADVANCED_ENTERPRISE_FEATURES.md) | [Đủ 20 Ngôn Ngữ](../README.md) | [Cẩm Nang Đầy Đủ](../../GUIDE_VI.md) | [Cổng Tài Liệu 20 Ngôn Ngữ](../../index.html#security-rbac)
 

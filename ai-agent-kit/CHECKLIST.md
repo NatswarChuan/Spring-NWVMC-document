@@ -1,4 +1,4 @@
-# Spring-NWVMC (`0.1.0`) — SDD, TDD & Zero-Defect Verification Checklist
+# Spring-NWVMC (`0.1.1`) — SDD, TDD & Zero-Defect Verification Checklist
 
 > **For AI Agents:** Execute every applicable section below as a hard gate before reporting a task complete.
 > **For Developers:** Use this checklist during spec sign-off, PR review, and production go-live.
@@ -19,7 +19,7 @@
 
 - [ ] **JDK 21 LTS Active:** `java -version` reports Java 21+; `pom.xml` sets `<java.version>21</java.version>` and `<maven.compiler.release>21</maven.compiler.release>`.
 - [ ] **Compiler `-parameters` Enabled:** `maven-compiler-plugin` configures `<parameters>true</parameters>` (required for SpEL `#paramName` in `@DistributedLock` / `@AutoCacheable` and Spring MVC param binding).
-- [ ] **Exact `0.1.0` Dependency:** `io.github.natswarchuan:spring-nwvmc:0.1.0` (Maven Central primary) or optional JitPack mirror `com.github.NatswarChuan:Spring-NWVMC:v0.1.0` added cleanly.
+- [ ] **Exact `0.1.1` Dependency:** `io.github.natswarchuan:spring-nwvmc:0.1.1` (Maven Central primary, standalone BOM `3.3.5`; add `spring-boot-starter-websocket` explicitly if using STOMP) or optional JitPack mirror `com.github.NatswarChuan:Spring-NWVMC:v0.1.1` added cleanly.
 - [ ] **Virtual Threads & JPA Safe Defaults:** `spring.threads.virtual.enabled: true` and `spring.jpa.open-in-view: false` configured in `application.yml`.
 - [ ] **Query Guardrails Configured:** `app.framework.query-guardrails` sets `max-join-depth` (`<= 3`), `max-filter-criteria` (`<= 25`), `max-page-size` (`<= 200`), `max-unpaged-fetch-limit` (`<= 5000`).
 
@@ -46,7 +46,7 @@
 - [ ] **Transition Calls Use Query Param:** HTTP requests call `POST /api/v1/{entity}/{id}/transition?targetState=NEXT_STATE`, NOT JSON body.
 - [ ] **Filter Operators Use Dot Syntax:** Queries use `field.gte=`, `field.like=`, `field.in=`, NEVER `field__gte=`.
 - [ ] **`ObjectProvider<T>` Used for Framework `@AutoComponent` Helpers:** Any consumer `@Component` injecting `DynamicEntityAiMetadataProviderHelper`, `AiNaturalLanguageQueryParserHelper`, `ThirdPartyRestClientHelper`, or `WebhookDispatcherHelper` uses `ObjectProvider<T>`.
-- [ ] **AOP `@Service` Beans Are Non-Final, `@Lazy`, AND Lazily Injected:** Every `@Service` using `@DistributedLock`, `@AutoCacheable`, `@AutoCacheEvict`, or `@TargetDataSource` is non-final and annotated with `@Lazy`, AND every `@Component` injecting it uses `ObjectProvider<MyService>` or `@Lazy` on the injected parameter (`0.1.0` supports method-level and class-level `@TargetDataSource` natively).
+- [ ] **AOP `@Service` Beans Are Non-Final, `@Lazy`, AND Lazily Injected:** Every `@Service` using `@DistributedLock`, `@AutoCacheable`, `@AutoCacheEvict`, or `@TargetDataSource` is non-final and annotated with `@Lazy`, AND every `@Component` injecting it uses `ObjectProvider<MyService>` or `@Lazy` on the injected parameter (`0.1.1` orders aspects strictly after `ExposeInvocationInterceptor` and supports method-level and class-level `@TargetDataSource` natively).
 - [ ] **No `@Transactional` on `public final class` Helpers:** Keep `@Transactional` strictly on non-final `@Lazy @Service` classes to prevent CGLIB `AopConfigException` on boot.
 - [ ] **`@Idempotent` Header Constant Verified:** Uses `HttpHeaderConstant.HEADER_X_IDEMPOTENCY_KEY` (or `AopConstant.HEADER_IDEMPOTENCY_KEY`) for `"X-Idempotency-Key"` — NEVER `HttpHeaderConstant.HEADER_IDEMPOTENCY_KEY` (`"Idempotency-Key"`), which silently skips deduplication!
 - [ ] **Auth Token & `JwtTokenService` Verified:** Dev curl scripts use `POST /api/v1/auth/token?username=admin&role=ROLE_ADMIN` (NOT `GET /system/studio/demo-token`); tests call `jwtTokenService.generateToken(username, userId, roles)` (`username` first!).
@@ -85,7 +85,7 @@
 - [ ] **Resilience Declared Where Needed:** Public high-traffic controllers carry `@RateLimit`, `@EntityCircuitBreaker`, and `@EntityRetry` (with rate limits sized safely for expected bursts/load tests).
 - [ ] **Transactional Integrity:** Service classes use `@Transactional(readOnly = true)` at class level and `@Transactional(rollbackFor = Exception.class)` on every write method.
 - [ ] **No Built-In Exceptions in Business Flows:** Custom domain failures throw subclasses of `BaseBusinessException` carrying `StandardHttpStatus` and `errorCode`.
-- [ ] **W3C Tracing & Outbox Wired:** Outbound partner calls go through `ThirdPartyRestClientHelper`; real async broker/HTTP delivery uses `OutboxEventDispatcherProvider` (note: `WebhookDispatcherHelper` simulates HTTP in `0.1.0`).
+- [ ] **W3C Tracing, Webhooks & Outbox Wired:** Outbound partner calls go through `ThirdPartyRestClientHelper`; `@EntityWebhook` executes real HTTP POST via `WebhookHttpTransportProvider` SPI (`JavaHttpClientWebhookTransportProvider` default) guarded by `WebhookSsrfGuardUtil`; async broker delivery (Kafka/RabbitMQ/SQS) uses `OutboxEventDispatcherProvider`.
 
 ---
 

@@ -1,4 +1,4 @@
-# 01. البدء السريع، عقد المجلدين وتشخيصات الإقلاع الفوري Fail-Fast (`0.1.0`)
+# 01. البدء السريع، عقد المجلدين وتشخيصات الإقلاع الفوري Fail-Fast (`0.1.1`)
 
 > **اللغات**: **العربية** | [English](../en/01_GETTING_STARTED.md) | [Tiếng Việt](../vi/01_GETTING_STARTED.md) | [日本語](../ja/01_GETTING_STARTED.md) | [中文](../zh/01_GETTING_STARTED.md) | [جميع اللغات الـ 20](../README.md) | [الدليل الكامل (EN)](../../GUIDE_EN.md) | [البوابة التفاعلية (20 لغة)](../../index.html#quickstart)
 
@@ -6,7 +6,7 @@
 
 ## 1. عقد النطاق الصارم لمجلدين (`entity/` و `controller/`)
 
-تنظم تطبيقات Spring Boot المبنية باستخدام **`io.github.natswarchuan:spring-nwvmc:0.1.0`** نطاقات الأعمال في مجلدين فقط:
+تنظم تطبيقات Spring Boot المبنية باستخدام **`io.github.natswarchuan:spring-nwvmc:0.1.1`** نطاقات الأعمال في مجلدين فقط:
 
 1. `entity/`: كيانات JPA ترث من `BaseAuditEntity` (مع مفتاح أساسي UUIDv7 وقفل تفاؤلي `@Version` مدمجين)، وتحمل قيود Bean Validation (`jakarta.validation.constraints.*`) وفهارس B-Tree والتعليقات التوضيحية التصريحية (`@EntitySecurity`، `@FieldSecurity`، `@StateMachine`، `@AutoCode`، `@AutoSlug`، `@UniqueField`، `@ComputedField`، `@AuditTrail`، `@MultiTenant`).
 2. `controller/`: واجهات مؤشرة موسومة بـ `@AutoRestController` ترث من `AutoApiController<E>` أو واجهات فرعية قابلة للتركيب مثل `AutoReadApi<E>` (مع دعم `@RequestBody`/`@RequestParam`/`@PathVariable` القياسية في Spring MVC).
@@ -26,7 +26,7 @@
   <dependency>
     <groupId>io.github.natswarchuan</groupId>
     <artifactId>spring-nwvmc</artifactId>
-    <version>0.1.0</version>
+    <version>0.1.1</version>
   </dependency>
 </dependencies>
 
@@ -46,7 +46,7 @@
 ```kotlin
 // Gradle (Kotlin DSL — build.gradle.kts)
 dependencies {
-    implementation("io.github.natswarchuan:spring-nwvmc:0.1.0")
+    implementation("io.github.natswarchuan:spring-nwvmc:0.1.1")
 }
 tasks.withType<JavaCompile> {
     options.compilerArgs.add("-parameters")
@@ -67,7 +67,7 @@ tasks.withType<JavaCompile> {
   <dependency>
     <groupId>com.github.NatswarChuan</groupId>
     <artifactId>Spring-NWVMC</artifactId>
-    <version>v0.1.0</version>
+    <version>v0.1.1</version>
   </dependency>
 </dependencies>
 ```

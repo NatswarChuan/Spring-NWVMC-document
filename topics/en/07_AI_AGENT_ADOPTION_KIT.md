@@ -1,4 +1,4 @@
-# 07. Universal AI-Agent Adoption Kit (`SKILL` · `RULES` · `INTRO` · `CHECKLIST` & `llms.txt`, `0.1.0`)
+# 07. Universal AI-Agent Adoption Kit (`SKILL` · `RULES` · `INTRO` · `CHECKLIST` & `llms.txt`, `0.1.1`)
 
 > **Languages**: **English** | [Tiếng Việt](../vi/07_AI_AGENT_ADOPTION_KIT.md) | [日本語](../ja/07_AI_AGENT_ADOPTION_KIT.md) | [中文](../zh/07_AI_AGENT_ADOPTION_KIT.md) | [All 20 Languages](../README.md) | [Complete Manual](../../GUIDE_EN.md) | [20-Language Interactive Portal](../../index.html#ai-agent-kit)
 
@@ -6,16 +6,16 @@
 
 ## 1. Purpose & Kit Architecture (`ai-agent-kit/`)
 
-The **Spring-NWVMC AI-Agent Adoption Kit** ([`ai-agent-kit/`](../../ai-agent-kit/)) equips **every AI coding agent and LLM on the market** with machine-verified framework facts (`60` annotations across `6` exact Java packages, `133` attributes, `40` auto-generated endpoints, exact `app.framework.*` YAML keys, and empirically proven `0.1.0` runtime guardrails) so teams integrate Spring-NWVMC accurately on the first attempt without hallucinated annotations or runtime surprises.
+The **Spring-NWVMC AI-Agent Adoption Kit** ([`ai-agent-kit/`](../../../ai-agent-kit/)) equips **every AI coding agent and LLM on the market** with machine-verified framework facts (`60` annotations across `6` exact Java packages, `133` attributes, `40` auto-generated endpoints, exact `app.framework.*` YAML keys, and empirically proven `0.1.1` runtime guardrails) so teams integrate Spring-NWVMC accurately on the first attempt without hallucinated annotations or runtime surprises.
 
 | File / Directory | Role |
 | :--- | :--- |
-| [`ai-agent-kit/INTRO.md`](../../ai-agent-kit/INTRO.md) | Architecture orientation: Maven Central `io.github.natswarchuan:spring-nwvmc:0.1.0` & JitPack `v0.1.0`, 2-Directory Contract (`entity/` + `controller/`), 9 composable capability interfaces (`AutoReadApi`..`AutoAiApi`), 6 annotation packages, 6 built-in subsystems |
-| [`ai-agent-kit/RULES.md`](../../ai-agent-kit/RULES.md) | Strict anti-hallucination guardrails encoding every verified runtime pitfall |
-| [`ai-agent-kit/SKILL.md`](../../ai-agent-kit/SKILL.md) | Progressive-disclosure `spring-nwvmc-adoption` skill with 7 step-by-step adoption workflows + 15-row root-cause troubleshooting matrix |
-| [`ai-agent-kit/CHECKLIST.md`](../../ai-agent-kit/CHECKLIST.md) | 7-phase pre-handover sign-off gate (Pre-Flight -> Design -> Runtime Gotchas -> Production Security Lockdown -> Performance -> `mvn clean verify`) |
-| [`ai-agent-kit/references/01..06`](../../ai-agent-kit/references/) | 6 (+ `templates/`) machine-verified deep references (60 annotations / 133 attributes, 40 endpoints + 13 dot operators, YAML + Multi-Datasource, verified cookbook including `@MultiTenant` + 4-entity DB-RBAC + `JwtTokenService`, and exact non-annotation class/constant/SPI imports) |
-| [`llms.txt`](../../llms.txt) & [`docs/llms.txt`](../../llms.txt) | `llmstxt.org`-compliant entry points for automated AI crawlers and agent fetchers |
+| [`ai-agent-kit/INTRO.md`](../../../ai-agent-kit/INTRO.md) | Architecture orientation: Maven Central `io.github.natswarchuan:spring-nwvmc:0.1.1` & JitPack `v0.1.1`, 2-Directory Contract (`entity/` + `controller/`), 9 composable capability interfaces (`AutoReadApi`..`AutoAiApi`), 6 annotation packages, 6 built-in subsystems |
+| [`ai-agent-kit/RULES.md`](../../../ai-agent-kit/RULES.md) | Strict anti-hallucination guardrails encoding every verified runtime pitfall |
+| [`ai-agent-kit/SKILL.md`](../../../ai-agent-kit/SKILL.md) | Progressive-disclosure `spring-nwvmc-adoption` skill with 7 step-by-step adoption workflows + 15-row root-cause troubleshooting matrix |
+| [`ai-agent-kit/CHECKLIST.md`](../../../ai-agent-kit/CHECKLIST.md) | 7-phase pre-handover sign-off gate (Pre-Flight -> Design -> Runtime Gotchas -> Production Security Lockdown -> Performance -> `mvn clean verify`) |
+| [`ai-agent-kit/references/01..06`](../../../ai-agent-kit/references/) | 6 (+ `templates/`) machine-verified deep references (60 annotations / 133 attributes, 40 endpoints + 13 dot operators, YAML + Multi-Datasource, verified cookbook including `@MultiTenant` + 4-entity DB-RBAC + `JwtTokenService`, and exact non-annotation class/constant/SPI imports) |
+| [`llms.txt`](../../../llms.txt) & [`docs/llms.txt`](../../llms.txt) | `llmstxt.org`-compliant entry points for automated AI crawlers and agent fetchers |
 
 ---
 
@@ -86,4 +86,4 @@ Every adapter and skill workflow enforces Spec-First + Test-First delivery using
 
 - **SDD — Spec-Driven Development (`specs/<feature>/`):** 6-gate pipeline (`Specify → Clarify → Plan → Tasks → Implement → Contract-Sync`): author `spec.md` with testable `REQ-ID` (`Given/When/Then`) criteria, halt on `[NEEDS CLARIFICATION]` until confirmed, build a 1:1 `REQ-ID` Traceability Matrix in `plan.md`, and verify zero drift against live `/v3/api-docs`, `/metadata`, and `/schema/zod`.
 - **TDD — Red → Green → Refactor (4-Tier Test Pyramid):** Write a failing JUnit 5 / `MockMvc` test tagged `@DisplayName("REQ-XXX: ...")` FIRST (and regression test first for every bug fix), implement minimal declarative Spring-NWVMC code until GREEN, then REFACTOR. Covers Tier 1 Unit, Tier 2 Security/Workflow Integration, Tier 3 Contract Drift, and Tier 4 `@DistributedLock` Concurrency + JMeter `0.0%` err — zero `@Disabled` allowed.
-- **Playbook & Templates:** [`06-sdd-and-tdd-playbook.md`](../../ai-agent-kit/references/06-sdd-and-tdd-playbook.md) · [`spec.template.md`](../../ai-agent-kit/templates/spec.template.md) · [`plan.template.md`](../../ai-agent-kit/templates/plan.template.md) · [`tasks.template.md`](../../ai-agent-kit/templates/tasks.template.md)
+- **Playbook & Templates:** [`06-sdd-and-tdd-playbook.md`](../../../ai-agent-kit/references/06-sdd-and-tdd-playbook.md) · [`spec.template.md`](../../../ai-agent-kit/templates/spec.template.md) · [`plan.template.md`](../../../ai-agent-kit/templates/plan.template.md) · [`tasks.template.md`](../../../ai-agent-kit/templates/tasks.template.md)

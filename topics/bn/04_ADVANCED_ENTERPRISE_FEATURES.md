@@ -1,4 +1,4 @@
-# 04. নিরাপত্তা, মাল্টি-ক্লাউড স্টোরেজ, `@ServiceOverride`, মেট্রিক্স ও ২০-ভাষা i18n (`0.1.0`)
+# 04. নিরাপত্তা, মাল্টি-ক্লাউড স্টোরেজ, `@ServiceOverride`, মেট্রিক্স ও ২০-ভাষা i18n (`0.1.1`)
 
 > **ভাষাসমূহ**: **বাংলা** | [English](../en/04_ADVANCED_ENTERPRISE_FEATURES.md) | [Tiếng Việt](../vi/04_ADVANCED_ENTERPRISE_FEATURES.md) | [日本語](../ja/04_ADVANCED_ENTERPRISE_FEATURES.md) | [中文](../zh/04_ADVANCED_ENTERPRISE_FEATURES.md) | [সকল ২০টি ভাষা](../README.md) | [সম্পূর্ণ ম্যানুয়াল (EN)](../../GUIDE_EN.md) | [২০-ভাষার ইন্টারঅ্যাক্টিভ পোর্টাল](../../index.html#security-rbac)
 

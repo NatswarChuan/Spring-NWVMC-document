@@ -1,4 +1,4 @@
-# 01. Khởi Động Nhanh, Kiến Trúc Hai Thư Mục & Chẩn Đoán Fail-Fast (`0.1.0`)
+# 01. Khởi Động Nhanh, Kiến Trúc Hai Thư Mục & Chẩn Đoán Fail-Fast (`0.1.1`)
 
 > **Ngôn ngữ**: [English](../en/01_GETTING_STARTED.md) | **Tiếng Việt** | [日本語](../ja/01_GETTING_STARTED.md) | [中文](../zh/01_GETTING_STARTED.md) | [Đủ 20 Ngôn Ngữ](../README.md) | [Cẩm Nang Đầy Đủ](../../GUIDE_VI.md) | [Cổng Tài Liệu 20 Ngôn Ngữ](../../index.html#quickstart)
 
@@ -6,7 +6,7 @@
 
 ## 1. Cấu Trúc Hai Thư Mục Domain (`entity/` & `controller/`)
 
-Ứng dụng Spring Boot dùng **`io.github.natswarchuan:spring-nwvmc:0.1.0`** chỉ cần hai thư mục domain chính:
+Ứng dụng Spring Boot dùng **`io.github.natswarchuan:spring-nwvmc:0.1.1`** chỉ cần hai thư mục domain chính:
 
 1. `entity/`: JPA Entity kế thừa `BaseAuditEntity` (tích hợp UUIDv7 và `@Version` Optimistic Locking), khai báo Bean Validation (`jakarta.validation.constraints.*`), chỉ mục database và các annotation khai báo (`@EntitySecurity`, `@FieldSecurity`, `@StateMachine`, `@AutoCode`, `@AutoSlug`, `@UniqueField`, `@ComputedField`, `@AuditTrail`, `@MultiTenant`).
 2. `controller/`: Marker interface gắn `@AutoRestController` kế thừa `AutoApiController<E>` hoặc các capability interface thành phần như `AutoReadApi<E>` (hỗ trợ cả `@RequestBody`/`@RequestParam`/`@PathVariable` chuẩn Spring).
@@ -26,7 +26,7 @@ Mọi nghiệp vụ vượt ra ngoài CRUD chuẩn đều được tách vào `S
   <dependency>
     <groupId>io.github.natswarchuan</groupId>
     <artifactId>spring-nwvmc</artifactId>
-    <version>0.1.0</version>
+    <version>0.1.1</version>
   </dependency>
 </dependencies>
 
@@ -46,7 +46,7 @@ Mọi nghiệp vụ vượt ra ngoài CRUD chuẩn đều được tách vào `S
 ```kotlin
 // Gradle (Kotlin DSL — build.gradle.kts)
 dependencies {
-    implementation("io.github.natswarchuan:spring-nwvmc:0.1.0")
+    implementation("io.github.natswarchuan:spring-nwvmc:0.1.1")
 }
 tasks.withType<JavaCompile> {
     options.compilerArgs.add("-parameters")
@@ -67,7 +67,7 @@ Nếu tích hợp trực tiếp từ GitHub qua [JitPack](https://jitpack.io):
   <dependency>
     <groupId>com.github.NatswarChuan</groupId>
     <artifactId>Spring-NWVMC</artifactId>
-    <version>v0.1.0</version>
+    <version>v0.1.1</version>
   </dependency>
 </dependencies>
 ```

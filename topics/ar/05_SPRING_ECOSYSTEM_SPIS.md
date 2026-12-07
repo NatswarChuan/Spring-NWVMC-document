@@ -1,4 +1,4 @@
-# 05. 8 واجهات SPI Customizer و`@CustomEndpoint` و`@ServiceOverride` (`0.1.0`)
+# 05. 8 واجهات SPI Customizer و`@CustomEndpoint` و`@ServiceOverride` (`0.1.1`)
 
 > **اللغات**: **العربية** | [English](../en/05_SPRING_ECOSYSTEM_SPIS.md) | [Tiếng Việt](../vi/05_SPRING_ECOSYSTEM_SPIS.md) | [日本語](../ja/05_SPRING_ECOSYSTEM_SPIS.md) | [中文](../zh/05_SPRING_ECOSYSTEM_SPIS.md) | [جميع اللغات الـ 20](../README.md) | [الدليل الكامل (EN)](../../GUIDE_EN.md) | [البوابة التفاعلية (20 لغة)](../../index.html#customizers)
 
@@ -22,7 +22,7 @@
 يمكن فحص المكونات النشطة في مجموعات القياس الأساسية الـ `7` (`CustomizerGroupConstant`) عبر `GET /api/v1/system/customizers` (تُدار `StorageCustomizer` عبر `StorageCustomizerRegistryHelper`).
 
 
-> **المعترض النشط مقابل خطافات البيانات الوصفية والقياس (`0.1.0`):** يعمل `SecurityIdentityCustomizer` فعليًا على كل طلب عبر `SecurityFilterChainBridge` و`SecurityAuthorityDecisionHelper`؛ بينما تسجل الواجهات الـ `7` الأخرى بيانات التعريف والقياس عبر `GET /api/v1/system/customizers`.
+> **المعترض النشط مقابل خطافات البيانات الوصفية والقياس (`0.1.1`):** يعمل `SecurityIdentityCustomizer` فعليًا على كل طلب عبر `SecurityFilterChainBridge` و`SecurityAuthorityDecisionHelper`؛ بينما تسجل الواجهات الـ `7` الأخرى بيانات التعريف والقياس عبر `GET /api/v1/system/customizers`.
 
 ---
 

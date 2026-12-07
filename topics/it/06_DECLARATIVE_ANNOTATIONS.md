@@ -1,8 +1,8 @@
-# 06. Specifica Completa di Tutte le 60 Annotazioni Dichiarative (`0.1.0`)
+# 06. Specifica Completa di Tutte le 60 Annotazioni Dichiarative (`0.1.1`)
 
 > **Lingue**: **Italiano** | [English](../en/06_DECLARATIVE_ANNOTATIONS.md) | [Tiếng Việt](../vi/06_DECLARATIVE_ANNOTATIONS.md) | [日本語](../ja/06_DECLARATIVE_ANNOTATIONS.md) | [中文](../zh/06_DECLARATIVE_ANNOTATIONS.md) | [Tutte le 20 Lingue](../README.md) | [Manuale Completo (EN)](../../GUIDE_EN.md) | [Portale Interattivo (20 Lingue)](../../index.html#annotations)
 
-Riferimento tecnico esaustivo per tutte le **60 Annotazioni Dichiarative** di `io.github.natswarchuan:spring-nwvmc:0.1.0`, estratte fedelmente dal codice Java `@interface`: package esatto, `@Target`, **ogni attributo**, tipo Java, valore predefinito, obbligatorietà, **come usarla**, **quando usarla**, **quando NON usarla e insidie comuni**, ed esempi Java verificati.
+Riferimento tecnico esaustivo per tutte le **60 Annotazioni Dichiarative** di `io.github.natswarchuan:spring-nwvmc:0.1.1`, estratte fedelmente dal codice Java `@interface`: package esatto, `@Target`, **ogni attributo**, tipo Java, valore predefinito, obbligatorietà, **come usarla**, **quando usarla**, **quando NON usarla e insidie comuni**, ed esempi Java verificati.
 
 ## Indice Rapido (60 Annotazioni)
 
@@ -135,7 +135,7 @@ ApiResponse<Map<String, String>> getTaxonomyEscapeHatchStats();
 - **Comportamento a Runtime**: Invoca delegateBean.delegateMethod tramite MethodHandle in cache con validazione e transazione complete.
 - **Come Usare**: Dichiara il metodo sull’interfaccia indicando `path`, `httpMethod`, `delegateBean` e `delegateMethod` verso un helper Spring.
 - **Quando Usare**: Usalo per azioni di dominio ricche come checkout, rimborsi, approvazioni o transazioni multi-entità.
-- **Quando NON Usare e Insidie**: NON aspettarti intercettori proxy qui (`ControllerProxySpecialRouteUtil` agisce prima di `invokeProtectedOperation`); applica AOP sul bean `@Service` delegato e usa `@BusinessAction` per transizioni semplici.
+- **Quando NON Usare e Insidie**: In `0.1.1` `@CustomEndpoint` viene eseguito dentro `invokeProtectedOperation` (`@EntitySecurity` valuta prima il verbo HTTP — `GET`/`HEAD`→`readRoles`, `DELETE`→`deleteRoles`, mutazioni→`writeRoles` — oltre a `@RateLimit` e `@Idempotent` attivi); applica `@Transactional` sul bean `@Lazy @Service` delegato e usa `@BusinessAction` per transizioni semplici.
 
 | Attributo | Tipo Java | Valore Predefinito | Obbligatorio | Valori Ammessi ed Esempio | Descrizione e Avvertenze Runtime |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -1204,7 +1204,7 @@ private String effect; // ALLOW or DENY
 | Attributo | Tipo Java | Valore Predefinito | Obbligatorio | Valori Ammessi ed Esempio | Descrizione e Avvertenze Runtime |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | `value` | `String[]` | `{}` | No (Opzionale) | Array di zero o più valori validi: `{"productCatalog"}` (Caffeine/Redis cache region names).<br/>`@AutoCacheable(value = {"productCatalog"}, key = "#id")` | Nomi logici delle cache in Caffeine L1 o Redis L2.<br/>*Avvertenza:* I nomi devono corrispondere alle regioni Caffeine/Redis; abbina `@AutoCacheEvict` su ogni scrittura. |
-| `key` | `String` | `""` | No (Opzionale) | Espressione SpEL riferita agli argomenti del metodo (es. `"'product:' + #id"`) o `""` per chiave automatica.<br/>`@AutoCacheable(value = {"products"}, key = "'sku:' + #skuCode")` | Espressione SpEL chiave (v0.1.0 risolve `EntityName:id` in sicurezza).<br/>*Avvertenza:* In app multi-tenant includi sempre il tenantId nella chiave per evitare contaminazione tra tenant. |
+| `key` | `String` | `""` | No (Opzionale) | Espressione SpEL riferita agli argomenti del metodo (es. `"'product:' + #id"`) o `""` per chiave automatica.<br/>`@AutoCacheable(value = {"products"}, key = "'sku:' + #skuCode")` | Espressione SpEL chiave (v0.1.1 risolve `EntityName:id` in sicurezza).<br/>*Avvertenza:* In app multi-tenant includi sempre il tenantId nella chiave per evitare contaminazione tra tenant. |
 
 ```java
 @AutoCacheable(value = {"products"}, key = "#id")

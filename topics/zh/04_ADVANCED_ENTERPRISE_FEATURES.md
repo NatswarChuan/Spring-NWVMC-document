@@ -1,4 +1,4 @@
-# 04. 安全体系、多云存储、`@ServiceOverride`、可观测指标与 20 语言 i18n（`0.1.0`）
+# 04. 安全体系、多云存储、`@ServiceOverride`、可观测指标与 20 语言 i18n（`0.1.1`）
 
 > **语言**: [English](../en/04_ADVANCED_ENTERPRISE_FEATURES.md) | [Tiếng Việt](../vi/04_ADVANCED_ENTERPRISE_FEATURES.md) | [日本語](../ja/04_ADVANCED_ENTERPRISE_FEATURES.md) | **中文** | [全部 20 种语言](../README.md) | [完整参考手册](../../GUIDE_ZH.md) | [20 语言互动文档门户](../../index.html#security-rbac)
 

@@ -1,8 +1,8 @@
-# 06. 全 60 宣言的アノテーション完全仕様書（`0.1.0`）
+# 06. 全 60 宣言的アノテーション完全仕様書（`0.1.1`）
 
 > **言語**: [English](../en/06_DECLARATIVE_ANNOTATIONS.md) | [Tiếng Việt](../vi/06_DECLARATIVE_ANNOTATIONS.md) | **日本語** | [中文](../zh/06_DECLARATIVE_ANNOTATIONS.md) | [全 20 言語一覧](../README.md) | [完全リファレンスマニュアル](../../GUIDE_JA.md) | [20言語インタラクティブポータル](../../index.html#annotations)
 
-`io.github.natswarchuan:spring-nwvmc:0.1.0` の全 **60 宣言的アノテーション** を Java `@interface` ソースコードから直接抽出した完全仕様書です。正確なパッケージ名、`@Target`、**全属性**、Java 型、既定値、必須/任意区分、**使い方**、**推奨ユースケース**、**非推奨ケースと落とし穴**、検証済み Java コード例を網羅しています。
+`io.github.natswarchuan:spring-nwvmc:0.1.1` の全 **60 宣言的アノテーション** を Java `@interface` ソースコードから直接抽出した完全仕様書です。正確なパッケージ名、`@Target`、**全属性**、Java 型、既定値、必須/任意区分、**使い方**、**推奨ユースケース**、**非推奨ケースと落とし穴**、検証済み Java コード例を網羅しています。
 
 ## クイック索引（60 アノテーション）
 
@@ -135,7 +135,7 @@ ApiResponse<Map<String, String>> getTaxonomyEscapeHatchStats();
 - **実行時動作**: キャッシュ済み MethodHandle を経由し検証とトランザクション管理付きで delegateBean.delegateMethod を実行します。
 - **使い方**: インターフェースのメソッドに `path`・`httpMethod`・`delegateBean`・`delegateMethod` を設定し、処理専用の Spring Helper Bean へ委譲します。
 - **使用すべき場面**: 決済・返金・承認・複数エンティティを跨ぐトランザクションなどの業務アクションエンドポイントに利用します。
-- **使用を避けるべき場面と注意点**: `@CustomEndpoint` は `invokeProtectedOperation` より前に直接委譲されるため、Spring AOP や認可は委譲先 `@Component`/`@Service` に付与し、単純な状態遷移には `@BusinessAction` を使ってください。
+- **使用を避けるべき場面と注意点**: `0.1.1` では `@CustomEndpoint` も `invokeProtectedOperation` 内を通り、`@EntitySecurity`（`ControllerOperationVerbUtil` が HTTP メソッド優先で `GET`/`HEAD`→`readRoles`、`DELETE`→`deleteRoles`、変更系→`writeRoles` を判定し、無注釈メソッドのみ `READ_OPERATIONS` にフォールバック）・`@RateLimit`・`@Idempotent` が適用されます。`@Transactional` は委譲先 `@Lazy @Service` に付与し、単純な状態遷移には `@BusinessAction` を使ってください。
 
 | 属性 | Java 型 | 既定値 | 必須 | 有効値と使用例 | 説明と実行時の注意点 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -266,7 +266,7 @@ ApiResponse<Void> deleteById(@AutoVariable("id") UUID id);
 - **実行時動作**: QueryGuardrailEnforcerUtil 検証付きで DynamicQueryParameterParserHelper により抽出されます。
 - **使い方**: コントローラーのメソッド引数に `@AutoParam(name = "status", defaultValue = "ACTIVE")` のように指定します。
 - **使用すべき場面**: コントローラーを Spring Web 非依存（Pure Java）に保ったままクエリパラメータを受け取る場合に使います。
-- **使用を避けるべき場面と注意点**: パス変数（`@AutoVariable`）や JSON ボディ（`@AutoBody`）には使いません（`v0.1.0` では Spring `@RequestParam` も併用可）。
+- **使用を避けるべき場面と注意点**: パス変数（`@AutoVariable`）や JSON ボディ（`@AutoBody`）には使いません（`v0.1.1` では Spring `@RequestParam` も併用可）。
 
 | 属性 | Java 型 | 既定値 | 必須 | 有効値と使用例 | 説明と実行時の注意点 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -1204,7 +1204,7 @@ private String effect; // ALLOW or DENY
 | 属性 | Java 型 | 既定値 | 必須 | 有効値と使用例 | 説明と実行時の注意点 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | `value` | `String[]` | `{}` | いいえ（任意） | 0 個以上の有効な値を含む配列: `{"productCatalog"}` (Caffeine/Redis cache region names)。<br/>`@AutoCacheable(value = {"productCatalog"}, key = "#id")` | Caffeine L1 / Redis L2 のターゲットキャッシュ名配列。<br/>*注意点:* Caffeine/Redis の設定領域名と一致させ、更新・削除側には必ず対応する `@AutoCacheEvict` を設定してください。 |
-| `key` | `String` | `""` | いいえ（任意） | メソッド引数を参照する SpEL 式（例: `"'product:' + #id"`）、または自動生成の空文字 `""`。<br/>`@AutoCacheable(value = {"products"}, key = "'sku:' + #skuCode")` | SpEL キャッシュキー式（`v0.1.0` は決定論的に `EntityName:id` を解決）。<br/>*注意点:* マルチテナント環境では他テナントへの誤配信を防ぐため必ずテナント識別子をキーに含めてください。 |
+| `key` | `String` | `""` | いいえ（任意） | メソッド引数を参照する SpEL 式（例: `"'product:' + #id"`）、または自動生成の空文字 `""`。<br/>`@AutoCacheable(value = {"products"}, key = "'sku:' + #skuCode")` | SpEL キャッシュキー式（`v0.1.1` は決定論的に `EntityName:id` を解決）。<br/>*注意点:* マルチテナント環境では他テナントへの誤配信を防ぐため必ずテナント識別子をキーに含めてください。 |
 
 ```java
 @AutoCacheable(value = {"products"}, key = "#id")

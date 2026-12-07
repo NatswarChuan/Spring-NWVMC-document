@@ -1,6 +1,6 @@
-# Spring-NWVMC `0.1.0` — Technical Reference Manual (English)
+# Spring-NWVMC `0.1.1` — Technical Reference Manual (English)
 
-> **Artifact Coordinates**: `io.github.natswarchuan:spring-nwvmc:0.1.0` | JitPack: `com.github.NatswarChuan:Spring-NWVMC:v0.1.0`  
+> **Artifact Coordinates**: `io.github.natswarchuan:spring-nwvmc:0.1.1` (standalone `spring-boot-dependencies` `3.3.5` BOM) | JitPack: `com.github.NatswarChuan:Spring-NWVMC:v0.1.1`  
 > **Runtime Baseline**: Java 21 LTS (Virtual Threads) · Spring Boot `3.2.5` / `3.3.5` / `3.4.0` · GraalVM AOT `RuntimeHints`  
 > **Topic Guides (20 Languages)**: [Getting Started](topics/en/01_GETTING_STARTED.md) · [40 Endpoints](topics/en/02_REST_API_CATALOG.md) · [Query & GraphQL](topics/en/03_QUERY_AND_DATA_ACCESS.md) · [Security, Metrics & i18n](topics/en/04_ADVANCED_ENTERPRISE_FEATURES.md) · [8 SPI Customizers](topics/en/05_SPRING_ECOSYSTEM_SPIS.md) · [60 Annotations](topics/en/06_DECLARATIVE_ANNOTATIONS.md) · [AI-Agent Kit](topics/en/07_AI_AGENT_ADOPTION_KIT.md) · [All 20 Languages](topics/README.md)  
 > **Languages**: English | [Tiếng Việt](GUIDE_VI.md) | [日本語](GUIDE_JA.md) | [中文](GUIDE_ZH.md) | [20-Language Portal](index.html)
@@ -11,10 +11,10 @@
 
 `controller-to-api-framework` provides `60` Pure Java declarative annotations (`54` in `core/annotation/` and `6` in `module/*/annotation/`, including database-driven RBAC), `9` composable controller capability interfaces (`AutoReadApi`, `AutoKeysetApi`, `AutoAnalyticsApi`, `AutoSchemaApi`, `AutoExportImportApi`, `AutoWriteApi`, `AutoBatchApi`, `AutoWorkflowApi`, `AutoAiApi`), typed `@ConfigurationProperties` metadata (`META-INF/spring-configuration-metadata.json`), 20-language UI/i18n bundles (`classpath:i18n/messages*.properties`), and GraalVM Native Image `RuntimeHints` (`META-INF/spring/aot.factories`).
 
-- **Decoupled Domain Contract**: Application code declares JPA `entity/` classes extending `BaseAuditEntity` (`@Version` optimistic locking returning `409 Conflict` on stale updates, `JpaAssociationReferenceUtil` FK reference resolution on detached stubs) and `controller/` interfaces extending `AutoApiController<E>` or composable subsets such as `AutoReadApi<E>` without static Spring MVC imports or generated boilerplate (standard Spring `@RequestBody`, `@RequestParam`, and `@PathVariable` bindings are also supported alongside `@AutoBody`/`@AutoParam`/`@AutoVariable`, plus `@AutoRestController(readDto, createDto, updateDto)`). Only Spring AOT (`autoconfigure/`, `common/constant/AotConstant`, `common/util/AotRuntimeHintsUtil`) and property metadata (`config/properties/`) retain compile-time Spring annotations (`10` imports across the entire framework).
+- **Decoupled Domain Contract**: Application code declares JPA `entity/` classes extending `BaseAuditEntity` (`@Version` optimistic locking returning `409 Conflict` on stale updates, `JpaAssociationReferenceUtil` FK reference resolution on detached stubs) and `controller/` interfaces extending `AutoApiController<E>` or composable subsets such as `AutoReadApi<E>` without static Spring MVC imports or generated boilerplate (standard Spring `@RequestBody`, `@RequestParam`, and `@PathVariable` bindings are also supported alongside `@AutoBody`/`@AutoParam`/`@AutoVariable`, plus `@AutoRestController(readDto, createDto, updateDto)`). Within the framework core, only AOT (`autoconfigure/`, `AotConstant`, `AotRuntimeHintsUtil`), `@ConfigurationProperties` metadata (`config/properties/`), aspect ordering (`AspectOrderConstant`, `@Order`), 3 transactional services (`@Transactional`), and `CustomContainerErrorController` (`ErrorController`) retain compile-time Spring imports (`20` imports across `18` classes).
 - **`MethodHandle` Hot-Path Dispatch**: `MethodHandleCacheUtil` and `LambdaAccessorUtil` replace reflective `Method.invoke` overhead on controller routing and entity field mutations.
 - **UUIDv7 Primary Keys (`UuidUtil.generateUuidV7`)**: Time-ordered RFC 9562 identifiers preserve sequential B-Tree locality during inserts and back `O(1)` `/keyset` pagination.
-- **Zero-Allocation Error Handling**: `GlobalExceptionHandlerHelper`, `CustomContainerErrorController` (`/error`), and `ExceptionCauseUnwrapperUtil` log full server causes internally while emitting sanitized `ApiResponse<Void>` responses with RFC 9562 UUIDv7 `X-Request-ID` and W3C `traceparent` headers.
+- **Zero-Allocation Error Handling**: `GlobalExceptionHandler`, `CustomContainerErrorController` (`/error`), and `ExceptionCauseUnwrapperUtil` log full server causes internally while emitting sanitized `ApiResponse<Void>` responses with RFC 9562 UUIDv7 `X-Request-ID` and W3C `traceparent` headers.
 
 ---
 
@@ -31,8 +31,15 @@
   <dependency>
     <groupId>io.github.natswarchuan</groupId>
     <artifactId>spring-nwvmc</artifactId>
-    <version>0.1.0</version>
+    <version>0.1.1</version>
   </dependency>
+  <!-- Optional extension: add explicitly if using STOMP /ws-connect (optional in 0.1.1) -->
+  <!--
+  <dependency>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-websocket</artifactId>
+  </dependency>
+  -->
 </dependencies>
 
 <build>
@@ -50,7 +57,7 @@
 
 ```kotlin
 dependencies {
-  implementation("io.github.natswarchuan:spring-nwvmc:0.1.0")
+  implementation("io.github.natswarchuan:spring-nwvmc:0.1.1")
 }
 tasks.withType<JavaCompile> {
   options.compilerArgs.add("-parameters")
@@ -70,7 +77,7 @@ tasks.withType<JavaCompile> {
   <dependency>
     <groupId>com.github.NatswarChuan</groupId>
     <artifactId>Spring-NWVMC</artifactId>
-    <version>v0.1.0</version>
+    <version>v0.1.1</version>
   </dependency>
 </dependencies>
 ```
@@ -92,6 +99,7 @@ tasks.withType<JavaCompile> {
 @SuperBuilder
 @NoArgsConstructor
 @AllArgsConstructor
+@EqualsAndHashCode(callSuper = true)
 public class ProductCatalog extends BaseAuditEntity {
 
   @AutoCode(prefix = "PRD-")
@@ -188,7 +196,7 @@ Use `enabledEndpoints` / `disabledEndpoints` or `readDto`/`createDto`/`updateDto
 - **Access Control, Database-Driven RBAC & Masking**: `@EntitySecurity` (RBAC + `ownerField` row-level security, also composable via custom meta-annotations like `@AuditedRecordSecurity`), `@FieldSecurity` (`maskPattern = "******"` or nullification), `@MultiTenant` (fail-closed HTTP `403` when tenant context is missing without bypass role, force-overwrites incoming spoofed `tenantId` on create, and validates tenant ownership across all single-ID read/write/delete/clone/diff/sub-resource calls), database-driven dynamic RBAC (`@SecurityRoleEntity`, `@SecurityPermissionEntity`, `@SecurityUserRoleEntity`, `@SecurityPolicyEntity` + `@PermissionFieldMask` with explicit `DENY` > `ALLOW` priority, tenant `X-Tenant-ID`, automatic L1 Caffeine cache invalidation via `DatabaseRbacCacheInvalidationListener`, controlled by `app.framework.security.dynamic-database-rbac-enabled`), `SecurityIdentityCustomizer` (`customizeSecurityFilterChain`, `augmentSubjectAuthorities`, `evaluateCustomAuthorization`), and non-destructive `SecurityFilterChain` coexistence via `PureJavaSecurityFilterBridge`.
 - **Concurrency, Caching & SPIs**: `@DistributedLock` (`DistributedLockProvider` SPI with Caffeine + `ReentrantLock` default protecting active locked mutexes), `@Idempotent` (`IdempotencyStoreProvider` SPI + atomic Caffeine `compute`/`replace`, `X-Idempotency-Key`, returns `409 ConflictBusinessException`; blank keys bypass), granular per-entity `@AutoCacheEvict(allEntries = false)` key invalidation, `TransactionalOutboxHelper` (`PENDING -> PROCESSING` atomic claim), `@RateLimit`, `@EntityCircuitBreaker` (`/api/v1/system/resilience/circuit-breakers`), `@EntityRetry`.
 - **Micrometer Metrics (`DynamicEntityMetricsHelper` / `MetricConstant`, 11 metrics)**: Emits `dynamic.entity.requests.total`, `dynamic.entity.duration.seconds`, `nwvmc.proxy.request.duration`, `nwvmc.cache.http.requests`, `nwvmc.outbox.pending.events`, `nwvmc.outbox.dispatch.duration`, `nwvmc.resilience.circuitbreaker.state`, `nwvmc.ratelimit.rejected.total`, `framework.outbox.dispatched.total`, `framework.realtime.active.connections` (SSE streams via `SseEmitterRegistryHelper`), and `framework.datasource.routing.total` (opt-in helper counter via `DynamicEntityMetricsHelper.recordDataSourceRouting`).
-- **Storage, Events & Time-Travel**: Multi-cloud `FileStorageController` (`LOCAL`, `AWS S3`, `GCS`), `@EntityWebhook` HMAC-SHA256 dispatch, `@PublishCloudEvent`, WebSocket `/ws-connect`, and `TimeTravelDynamicApiController` (`/api/v1/system/time-travel/{entityName}/{id}`).
+- **Storage, Events & Time-Travel**: Multi-cloud `FileStorageController` (`LOCAL` with CWE-22 path canonicalization, real `HttpClient` + AWS SigV4 `S3` with fail-fast credentials check, and fail-closed `GCS` `StorageConfigurationException`), `@EntityWebhook` HMAC-SHA256 dispatch via pluggable `WebhookHttpTransportProvider` SPI (`JavaHttpClientWebhookTransportProvider` default) guarded by `WebhookSsrfGuardUtil`, `@PublishCloudEvent`, optional WebSocket `/ws-connect`, and `TimeTravelDynamicApiController` (`/api/v1/system/time-travel/{entityName}/{id}`).
 
 ---
 
@@ -232,7 +240,7 @@ For the exhaustive specification of every attribute, Java type, default value, *
 | :--- | :--- | :--- | :--- | :--- |
 | `@AutoRestController` | `core.annotation` | `basePath=""`, `path=""`, `entityName=""`, `enabledEndpoints={}`, `disabledEndpoints={}`, `enableNestedSubResources=false`, `readDto/createDto/updateDto=Void.class` | On a Java `interface` extending `AutoApiController<E>` or `AutoReadApi<E>` to publish zero-boilerplate CRUD/analytics routes. | Never place on concrete `@RestController` classes or headless workflows without a JPA entity; prefer `AutoReadApi<E>` for public catalogs. |
 | `@ServiceOverride` | `core.annotation` | `targetBean=Void.class`, `beanName=""`, `methodName=""`, `bypassAutoDispatch=true` | Redirect individual proxy methods to a custom Spring bean when validation/pricing diverges from default CRUD. | Do not use for non-standard URLs — use `@CustomEndpoint`. Do not pass a string name to `targetBean` (`targetBean` requires `Class<?>`; string names use `beanName`). |
-| `@CustomEndpoint` | `core.annotation` | `path=""`, `httpMethod="GET"`, `delegateBean=""`, `delegateMethod=""`, `summary=""`, `description=""` | Domain workflows (`POST /checkout`, `POST /approve`) alongside auto-CRUD routes. | `delegateBean` must match a Spring `@Component` / `@Service` bean name (not internal `@AutoService`); dispatches before `invokeProtectedOperation` (`ControllerProxySpecialRouteUtil`). |
+| `@CustomEndpoint` | `core.annotation` | `path=""`, `httpMethod="GET"`, `delegateBean=""`, `delegateMethod=""`, `summary=""`, `description=""` | Domain workflows (`POST /checkout`, `POST /approve`) alongside auto-CRUD routes. | `delegateBean` must match a Spring `@Component` / `@Service` bean name (not internal `@AutoService`); `0.1.1` routes it through `invokeProtectedOperation` (`ControllerOperationVerbUtil` inspects HTTP verb first: `GET`/`HEAD` -> `readRoles`, `DELETE` -> `deleteRoles`, mutations -> `writeRoles`; unannotated methods fallback to `SecurityConstant.READ_OPERATIONS` / `writeRoles` unless opened via `@SecurityPolicyEntity`/`SecurityIdentityCustomizer`). |
 | `@EntitySecurity` | `core.annotation` | `readRoles={}`, `writeRoles={}`, `deleteRoles={}`, `permitAll=false`, `ownerField=""`, `bypassOwnerRoles={"ROLE_ADMIN","ROLE_SUPER_ADMIN"}`, `permissions={}` | Mandatory RBAC + owner-scoped row isolation on persistent entities. | `permitAll = true` bypasses checks across **all** CRUD methods (unless overridden by `@SecurityPolicyEntity`), so always pair with `AutoReadApi<E>` or `disabledEndpoints` on public catalogs. |
 | `@FieldSecurity` | `core.annotation` | `viewRoles={}`, `maskPattern="******"`, `nullifyInsteadOfMask=false` | Hide or mask PII/secrets (`phone`, `taxId`, `salary`) dynamically per caller role. | Non-`String` fields (`BigDecimal`, `LocalDate`, `UUID`) are already set to `null` automatically by `FieldMaskingExecutionHelper`; use `nullifyInsteadOfMask = true` when **`String`** fields should serialize as `null` instead of `maskPattern`. |
 | `@MultiTenant` | `core.annotation` | `tenantField="tenantId"`, `bypassTenantRoles={"ROLE_SUPER_ADMIN"}` | SaaS tenant isolation (`403` fail-closed if tenant missing; blocks cross-tenant IDOR). | Do not apply to shared global lookup tables (currencies, countries) consumed across tenants. |
@@ -247,9 +255,9 @@ For the exhaustive specification of every attribute, Java type, default value, *
 
 ## 11. Universal AI-Agent Adoption Kit (`ai-agent-kit/` & `llms.txt`)
 
-> Full guide: [07. AI-Agent Adoption Kit](topics/en/07_AI_AGENT_ADOPTION_KIT.md) · Interactive portal: [`docs/index.html#ai-agent-kit`](index.html#ai-agent-kit) · LLM index: [`llms.txt`](llms.txt)
+> Full guide: [07. AI-Agent Adoption Kit](topics/en/07_AI_AGENT_ADOPTION_KIT.md) · Interactive portal: [`docs/index.html#ai-agent-kit`](index.html#ai-agent-kit) · LLM index: [`llms.txt`](../llms.txt)
 
-Use the model-agnostic **SDD + TDD AI-Agent Adoption Kit** (`INTRO.md`, `RULES.md`, `SKILL.md`, `CHECKLIST.md`, 6 machine-verified `references/01..06` including the **SDD & TDD Playbook**, starter templates in `templates/{spec,plan,tasks}.template.md`, and 8 drop-in `adapters/`) so **any AI coding agent or LLM** (Antigravity/Gemini, Claude Code, OpenAI Codex, Cursor, GitHub Copilot, Windsurf, Cline/Roo Code, ChatGPT, DeepSeek, Qwen, Grok, Mistral, Llama/Ollama, Aider) delivers Spring-NWVMC `0.1.0` features spec-first and test-first with zero hallucinated annotations or runtime pitfalls:
+Use the model-agnostic **SDD + TDD AI-Agent Adoption Kit** (`INTRO.md`, `RULES.md`, `SKILL.md`, `CHECKLIST.md`, 6 machine-verified `references/01..06` including the **SDD & TDD Playbook**, starter templates in `templates/{spec,plan,tasks}.template.md`, and 8 drop-in `adapters/`) so **any AI coding agent or LLM** (Antigravity/Gemini, Claude Code, OpenAI Codex, Cursor, GitHub Copilot, Windsurf, Cline/Roo Code, ChatGPT, DeepSeek, Qwen, Grok, Mistral, Llama/Ollama, Aider) delivers Spring-NWVMC `0.1.1` features spec-first and test-first with zero hallucinated annotations or runtime pitfalls:
 
 ```powershell
 # Windows (PowerShell — NOT cmd.exe; run directly inside your Spring Boot project root, zero clone needed)

@@ -1,6 +1,6 @@
-# Spring-NWVMC (`0.1.0`) — Verified Copy-Paste Cookbook
+# Spring-NWVMC (`0.1.1`) — Verified Copy-Paste Cookbook
 
-> Every pattern below is grounded in `controller-to-api-framework/` (`586/586` unit tests) and verified against Maven Central `io.github.natswarchuan:spring-nwvmc:0.1.0` via the clean-room **NovaMart Multi-Merchant E-Commerce** reference (`controller-to-api-implementation/`, `23/23` tests + `1,003`-request JMeter `0.0%` err).
+> Every pattern below is grounded in `controller-to-api-framework/` (`625/625` unit tests) and verified against `io.github.natswarchuan:spring-nwvmc:0.1.1` via the clean-room **NovaMart Multi-Merchant E-Commerce** reference (`controller-to-api-implementation/`, `25/25` tests + `1,003`-request JMeter `0.0%` err, `p95 = 106.6 ms`, `108.0 req/s`).
 
 ---
 
@@ -72,10 +72,10 @@ public class ProductCatalog extends BaseAuditEntity {
 }
 ```
 
-### `controller/PublicCatalogController.java` + Automatic ETag Cache (`0.1.0` Verified!)
-> **Spring-NWVMC `0.1.0` Native Support:** Declare `ResponseEntity<ApiResponse<PublicProductCardDto>>` on `@HttpCacheable` methods! `0.1.0` automatically hashes `ApiResponse.getData()` deterministically (ignoring per-request `traceId`), emits `ETag` + `Cache-Control`, returns `304 Not Modified` on `If-None-Match`, and keeps `@EntityRetry` immune to 4xx `BaseBusinessException`.
+### `controller/PublicCatalogController.java` + Automatic ETag Cache (`0.1.1` Verified!)
+> **Spring-NWVMC `0.1.1` Native Support:** Declare `ResponseEntity<ApiResponse<PublicProductCardDto>>` on `@HttpCacheable` methods! `0.1.1` automatically hashes `ApiResponse.getData()` deterministically (ignoring per-request `traceId`), emits `ETag` + `Cache-Control`, returns `304 Not Modified` on `If-None-Match`, and keeps `@EntityRetry` immune to 4xx `BaseBusinessException`.
 >
-> **Important Fail-Closed Security Note:** Custom `@ServiceOverride` method names not in `SecurityConstant.READ_OPERATIONS` (like `getCachedProductById`) default to `writeRoles` on `@EntitySecurity`-protected entities! Either override `getById` directly, allowlist `getCachedProductById` via `@SecurityPolicyEntity` / `SecurityIdentityCustomizer`, or use `@EntitySecurity(permitAll = true)` strictly when the entity is exposed ONLY via `AutoReadApi`.
+> **Verb-Aware Security Note (`0.1.1`):** `ControllerOperationVerbUtil` inspects HTTP verb annotations first (`@AutoGet`, `@GetMapping`, `@CustomEndpoint(httpMethod = "GET"|"HEAD")` -> `readRoles`; `DELETE` -> `deleteRoles`; `POST`/`PUT`/`PATCH` -> `writeRoles`) before falling back to `SecurityConstant.READ_OPERATIONS` for unannotated methods! Therefore `getCachedProductById` below (annotated `@AutoGet`) evaluates against `readRoles`, while keeping `readDto`-scoped controllers dedicated strictly to that DTO shape.
 
 ```java
 package com.example.app.controller;
@@ -285,9 +285,11 @@ import io.github.natswarchuan.module.datasource.constant.DataSourceConstant;
 import io.github.natswarchuan.module.datasource.constant.DatabasePlatformConstant;
 import io.github.natswarchuan.module.datasource.helper.MultiPlatformDataSourceRegistryHelper;
 import io.github.natswarchuan.module.datasource.routing.DynamicRoutingDataSource;
+import java.util.Objects;
 import javax.sql.DataSource;
 import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.context.event.ApplicationReadyEvent;
 import org.springframework.context.ApplicationListener;
 import org.springframework.context.annotation.Bean;
@@ -297,7 +299,33 @@ import org.springframework.stereotype.Component;
 
 @Configuration
 public class AppDataSourceConfig {
-  @Bean @Primary
+
+  @Bean(DataSourceConstant.DATASOURCE_PRIMARY)
+  public DataSource primaryDataSource(
+      @Value("${app.datasource.primary.url}") final String jdbcUrl,
+      @Value("${app.datasource.primary.username}") final String username,
+      @Value("${app.datasource.primary.password:}") final String password) {
+    final HikariConfig cfg = new HikariConfig();
+    cfg.setJdbcUrl(jdbcUrl);
+    cfg.setUsername(username);
+    cfg.setPassword(password);
+    return new HikariDataSource(cfg);
+  }
+
+  @Bean(DataSourceConstant.DATASOURCE_REPLICA)
+  public DataSource replicaDataSource(
+      @Value("${app.datasource.replica.url}") final String jdbcUrl,
+      @Value("${app.datasource.replica.username}") final String username,
+      @Value("${app.datasource.replica.password:}") final String password) {
+    final HikariConfig cfg = new HikariConfig();
+    cfg.setJdbcUrl(jdbcUrl);
+    cfg.setUsername(username);
+    cfg.setPassword(password);
+    return new HikariDataSource(cfg);
+  }
+
+  @Bean
+  @Primary
   public DataSource dataSource(
       @Qualifier(DataSourceConstant.DATASOURCE_PRIMARY) final DataSource primaryDs,
       @Qualifier(DataSourceConstant.DATASOURCE_REPLICA) final DataSource replicaDs) {
@@ -310,18 +338,29 @@ public class AppDataSourceConfig {
 }
 
 @Component
-public final class AppDataSourceClusterListener implements ApplicationListener<ApplicationReadyEvent> {
+public final class AppDataSourceClusterListener
+    implements ApplicationListener<ApplicationReadyEvent> {
   private final ObjectProvider<MultiPlatformDataSourceRegistryHelper> registryProvider;
   private final DataSource primaryDs;
   private final DataSource replicaDs;
-  // Constructor injects @Qualifier(DATASOURCE_PRIMARY) and @Qualifier(DATASOURCE_REPLICA)
+
+  public AppDataSourceClusterListener(
+      final ObjectProvider<MultiPlatformDataSourceRegistryHelper> registryProvider,
+      @Qualifier(DataSourceConstant.DATASOURCE_PRIMARY) final DataSource primaryDs,
+      @Qualifier(DataSourceConstant.DATASOURCE_REPLICA) final DataSource replicaDs) {
+    this.registryProvider = registryProvider;
+    this.primaryDs = primaryDs;
+    this.replicaDs = replicaDs;
+  }
 
   @Override
   public void onApplicationEvent(final ApplicationReadyEvent event) {
     final MultiPlatformDataSourceRegistryHelper reg = registryProvider.getIfAvailable();
-    if (java.util.Objects.nonNull(reg)) {
-      reg.registerCluster(DatabasePlatformConstant.CLUSTER_PRIMARY, primaryDs, DatabasePlatformConstant.PLATFORM_H2, false);
-      reg.registerCluster(DatabasePlatformConstant.CLUSTER_REPLICA, replicaDs, DatabasePlatformConstant.PLATFORM_H2, true);
+    if (Objects.nonNull(reg)) {
+      reg.registerCluster(
+          DatabasePlatformConstant.CLUSTER_PRIMARY, primaryDs, DatabasePlatformConstant.PLATFORM_H2, false);
+      reg.registerCluster(
+          DatabasePlatformConstant.CLUSTER_REPLICA, replicaDs, DatabasePlatformConstant.PLATFORM_H2, true);
     }
   }
 }
@@ -345,7 +384,7 @@ public interface PaymentTransactionController extends AutoApiController<PaymentT
 
 ## Recipe 6 — `@EntityWebhook` + `@PublishCloudEvent` + `OutboxEventDispatcherProvider`
 
-> **Production Delivery Note (`0.1.0`):** `WebhookDispatcherHelper` signs HMAC-SHA256 payloads and records delivery receipts (simulated HTTP in `0.1.0`). Implement `OutboxEventDispatcherProvider` below for real post-commit delivery to Kafka, RabbitMQ, SQS, or outbound HTTP receivers.
+> **Production Delivery Note (`0.1.1`):** `WebhookDispatcherHelper` signs HMAC-SHA256 payloads, enforces `WebhookSsrfGuardUtil` anti-SSRF checks, and executes real HTTP POST delivery via the pluggable `WebhookHttpTransportProvider` SPI (`JavaHttpClientWebhookTransportProvider` default). Implement `OutboxEventDispatcherProvider` below for real post-commit delivery to Kafka, RabbitMQ, or SQS brokers.
 
 ```java
 @Entity

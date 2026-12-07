@@ -1,8 +1,8 @@
-# 06. 60개 선언적 애노테이션 전체 기술 명세서 (`0.1.0`)
+# 06. 60개 선언적 애노테이션 전체 기술 명세서 (`0.1.1`)
 
 > **언어**: **한국어** | [English](../en/06_DECLARATIVE_ANNOTATIONS.md) | [Tiếng Việt](../vi/06_DECLARATIVE_ANNOTATIONS.md) | [日本語](../ja/06_DECLARATIVE_ANNOTATIONS.md) | [中文](../zh/06_DECLARATIVE_ANNOTATIONS.md) | [전체 20개 언어](../README.md) | [전체 매뉴얼 (EN)](../../GUIDE_EN.md) | [20개 언어 인터랙티브 포털](../../index.html#annotations)
 
-`io.github.natswarchuan:spring-nwvmc:0.1.0`의 **60개 선언적 애노테이션** 전체를 Java `@interface` 소스에서 직접 추출한 상세 기술 명세서입니다. 정확한 패키지, `@Target`, **모든 속성**, Java 타입, 기본값, 필수/선택 여부, **사용 방법**, **사용해야 할 때**, **사용하지 말아야 할 때와 주의사항**, 검증된 Java 코드 예제를 제공합니다.
+`io.github.natswarchuan:spring-nwvmc:0.1.1`의 **60개 선언적 애노테이션** 전체를 Java `@interface` 소스에서 직접 추출한 상세 기술 명세서입니다. 정확한 패키지, `@Target`, **모든 속성**, Java 타입, 기본값, 필수/선택 여부, **사용 방법**, **사용해야 할 때**, **사용하지 말아야 할 때와 주의사항**, 검증된 Java 코드 예제를 제공합니다.
 
 ## 빠른 색인 (60개 애노테이션)
 
@@ -135,7 +135,7 @@ ApiResponse<Map<String, String>> getTaxonomyEscapeHatchStats();
 - **런타임 동작**: 전체 검증 및 트랜잭션 래핑과 함께 캐시된 MethodHandle로 delegateBean.delegateMethod를 호출합니다.
 - **사용 방법**: 인터페이스 메서드에 `path`, `httpMethod`, `delegateBean`, `delegateMethod`를 지정해 독립된 Spring `@Component` 헬퍼 빈으로 위임하세요.
 - **사용해야 할 때**: 체크아웃, 환불, 승인 또는 다중 엔티티 트랜잭션 같은 도메인 워크플로 엔드포인트를 노출할 때 사용합니다.
-- **사용하지 말아야 할 때 및 주의사항**: `@CustomEndpoint`는 `invokeProtectedOperation` 이전에 직접 위임되므로 Spring AOP/보안은 위임 `@Component`/`@Service` 빈에 두고 단순 상태 전이는 `@BusinessAction`을 쓰세요.
+- **사용하지 말아야 할 때 및 주의사항**: `0.1.1`에서는 `@CustomEndpoint`도 `invokeProtectedOperation` 내부를 거쳐 `@EntitySecurity`(HTTP 메서드 우선: `GET`/`HEAD`→`readRoles`, `DELETE`→`deleteRoles`, 변경→`writeRoles`, 미표기 메서드만 `READ_OPERATIONS` 폴백), `@RateLimit`, `@Idempotent`가 적용됩니다. `@Transactional`은 대상 `@Lazy @Service` 빈에 두고 단순 상태 전이는 `@BusinessAction`을 쓰세요.
 
 | 속성 | Java 타입 | 기본값 | 필수 여부 | 허용 값 및 예제 | 설명 및 런타임 주의사항 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -266,7 +266,7 @@ ApiResponse<Void> deleteById(@AutoVariable("id") UUID id);
 - **런타임 동작**: QueryGuardrailEnforcerUtil 검증과 함께 DynamicQueryParameterParserHelper로 추출됩니다.
 - **사용 방법**: 컨트롤러 인터페이스 메서드 파라미터에 `@AutoParam("status")` 형태로 지정합니다.
 - **사용해야 할 때**: 컨트롤러 인터페이스를 Spring Web 임포트 없이 순수 Java로 유지하면서 쿼리 파라미터를 바인딩할 때 사용합니다.
-- **사용하지 말아야 할 때 및 주의사항**: 경로 변수(`@AutoVariable`)나 JSON 본문(`@AutoBody`)에는 사용하지 마세요(`v0.1.0`부터 `@RequestParam`도 호환됩니다).
+- **사용하지 말아야 할 때 및 주의사항**: 경로 변수(`@AutoVariable`)나 JSON 본문(`@AutoBody`)에는 사용하지 마세요(`v0.1.1`부터 `@RequestParam`도 호환됩니다).
 
 | 속성 | Java 타입 | 기본값 | 필수 여부 | 허용 값 및 예제 | 설명 및 런타임 주의사항 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -1204,7 +1204,7 @@ private String effect; // ALLOW or DENY
 | 속성 | Java 타입 | 기본값 | 필수 여부 | 허용 값 및 예제 | 설명 및 런타임 주의사항 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | `value` | `String[]` | `{}` | 아니오 (선택) | 0개 이상의 유효한 값 배열: `{"productCatalog"}` (Caffeine/Redis cache region names).<br/>`@AutoCacheable(value = {"productCatalog"}, key = "#id")` | Caffeine L1 또는 Redis L2에서 관리할 논리 캐시 이름 목록입니다.<br/>*주의:* Caffeine/Redis 캐시 영역명과 일치해야 하며, 쓰기·삭제 메서드에 대응하는 `@AutoCacheEvict`를 반드시 쌍으로 선언하세요. |
-| `key` | `String` | `""` | 아니오 (선택) | 메서드 인자를 참조하는 SpEL 표현식(예: `"'product:' + #id"`) 또는 자동 키 생성용 `""`.<br/>`@AutoCacheable(value = {"products"}, key = "'sku:' + #skuCode")` | SpEL 캐시 키 표현식(`v0.1.0`은 `EntityName:id`를 결정론적으로 안전하게 생성합니다).<br/>*주의:* 멀티테넌트 앱에서는 테넌트 간 캐시 오염을 막기 위해 키에 반드시 테넌트 ID를 포함하세요. |
+| `key` | `String` | `""` | 아니오 (선택) | 메서드 인자를 참조하는 SpEL 표현식(예: `"'product:' + #id"`) 또는 자동 키 생성용 `""`.<br/>`@AutoCacheable(value = {"products"}, key = "'sku:' + #skuCode")` | SpEL 캐시 키 표현식(`v0.1.1`은 `EntityName:id`를 결정론적으로 안전하게 생성합니다).<br/>*주의:* 멀티테넌트 앱에서는 테넌트 간 캐시 오염을 막기 위해 키에 반드시 테넌트 ID를 포함하세요. |
 
 ```java
 @AutoCacheable(value = {"products"}, key = "#id")

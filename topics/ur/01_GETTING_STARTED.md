@@ -1,4 +1,4 @@
-# 01. فوری آغاز، دو ڈائریکٹری معاہدہ اور Fail-Fast اسٹارٹ اپ تشخیص (`0.1.0`)
+# 01. فوری آغاز، دو ڈائریکٹری معاہدہ اور Fail-Fast اسٹارٹ اپ تشخیص (`0.1.1`)
 
 > **زبانیں**: **اردو** | [English](../en/01_GETTING_STARTED.md) | [Tiếng Việt](../vi/01_GETTING_STARTED.md) | [日本語](../ja/01_GETTING_STARTED.md) | [中文](../zh/01_GETTING_STARTED.md) | [تمام 20 زبانیں](../README.md) | [مکمل دستی کتابچہ (EN)](../../GUIDE_EN.md) | [20-زبان انٹرایکٹو پورٹل](../../index.html#quickstart)
 
@@ -6,7 +6,7 @@
 
 ## 1. سخت دو ڈائریکٹری ڈومین معاہدہ (`entity/` اور `controller/`)
 
-**`io.github.natswarchuan:spring-nwvmc:0.1.0`** پر مبنی Spring Boot ایپلی کیشنز کاروباری ڈومین کو صرف دو ڈائریکٹریز میں منظم کرتی ہیں:
+**`io.github.natswarchuan:spring-nwvmc:0.1.1`** پر مبنی Spring Boot ایپلی کیشنز کاروباری ڈومین کو صرف دو ڈائریکٹریز میں منظم کرتی ہیں:
 
 1. `entity/`: `BaseAuditEntity` (بلٹ ان UUIDv7 پرائمری کی اور `@Version` آپٹیمسٹک لاکنگ) کو ایکسٹینڈ کرنے والی JPA اینٹیٹیز، جن میں Bean Validation (`jakarta.validation.constraints.*`)، B-Tree انڈیکس اور ڈیکلیریٹو اینوٹیشنز (`@EntitySecurity`، `@FieldSecurity`، `@StateMachine`، `@AutoCode`، `@AutoSlug`، `@UniqueField`، `@ComputedField`، `@AuditTrail`، `@MultiTenant`) شامل ہوتی ہیں۔
 2. `controller/`: `@AutoRestController` سے نشان زد مارکر انٹرفیس جو `AutoApiController<E>` یا `AutoReadApi<E>` جیسے قابلِ ترکیب سب انٹرفیس کو ایکسٹینڈ کرتے ہیں (معیاری Spring MVC `@RequestBody`/`@RequestParam`/`@PathVariable` بھی سپورٹ ہوتے ہیں)۔
@@ -26,7 +26,7 @@
   <dependency>
     <groupId>io.github.natswarchuan</groupId>
     <artifactId>spring-nwvmc</artifactId>
-    <version>0.1.0</version>
+    <version>0.1.1</version>
   </dependency>
 </dependencies>
 
@@ -46,7 +46,7 @@
 ```kotlin
 // Gradle (Kotlin DSL — build.gradle.kts)
 dependencies {
-    implementation("io.github.natswarchuan:spring-nwvmc:0.1.0")
+    implementation("io.github.natswarchuan:spring-nwvmc:0.1.1")
 }
 tasks.withType<JavaCompile> {
     options.compilerArgs.add("-parameters")
@@ -67,7 +67,7 @@ tasks.withType<JavaCompile> {
   <dependency>
     <groupId>com.github.NatswarChuan</groupId>
     <artifactId>Spring-NWVMC</artifactId>
-    <version>v0.1.0</version>
+    <version>v0.1.1</version>
   </dependency>
 </dependencies>
 ```

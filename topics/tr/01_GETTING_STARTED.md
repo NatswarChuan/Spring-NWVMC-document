@@ -1,4 +1,4 @@
-# 01. Hızlı Başlangıç, İki Dizin Sözleşmesi ve Fail-Fast Başlatma Tanıları (`0.1.0`)
+# 01. Hızlı Başlangıç, İki Dizin Sözleşmesi ve Fail-Fast Başlatma Tanıları (`0.1.1`)
 
 > **Diller**: **Türkçe** | [English](../en/01_GETTING_STARTED.md) | [Tiếng Việt](../vi/01_GETTING_STARTED.md) | [日本語](../ja/01_GETTING_STARTED.md) | [中文](../zh/01_GETTING_STARTED.md) | [Tüm 20 Dil](../README.md) | [Tam Kılavuz (EN)](../../GUIDE_EN.md) | [20 Dilli Etkileşimli Portal](../../index.html#quickstart)
 
@@ -6,7 +6,7 @@
 
 ## 1. Katı İki Dizinli Alan Sözleşmesi (`entity/` ve `controller/`)
 
-**`io.github.natswarchuan:spring-nwvmc:0.1.0`** kullanan Spring Boot uygulamaları iş alanlarını yalnızca iki dizinde düzenler:
+**`io.github.natswarchuan:spring-nwvmc:0.1.1`** kullanan Spring Boot uygulamaları iş alanlarını yalnızca iki dizinde düzenler:
 
 1. `entity/`: `BaseAuditEntity` sınıfını genişleten JPA varlıkları (yerleşik UUIDv7 birincil anahtar ve `@Version` iyimser kilitleme), Bean Validation kısıtları (`jakarta.validation.constraints.*`), B-Tree indeksleri ve bildirimsel anotasyonlar (`@EntitySecurity`, `@FieldSecurity`, `@StateMachine`, `@AutoCode`, `@AutoSlug`, `@UniqueField`, `@ComputedField`, `@AuditTrail`, `@MultiTenant`).
 2. `controller/`: `@AutoRestController` ile işaretli ve `AutoApiController<E>` veya `AutoReadApi<E>` gibi birleştirilebilir alt arayüzleri genişleten işaretçi arayüzler (standart Spring MVC `@RequestBody`/`@RequestParam`/`@PathVariable` da desteklenir).
@@ -26,7 +26,7 @@ Standart CRUD ötesindeki iş akışları `Service` arayüzleri ile bağımsız 
   <dependency>
     <groupId>io.github.natswarchuan</groupId>
     <artifactId>spring-nwvmc</artifactId>
-    <version>0.1.0</version>
+    <version>0.1.1</version>
   </dependency>
 </dependencies>
 
@@ -46,7 +46,7 @@ Standart CRUD ötesindeki iş akışları `Service` arayüzleri ile bağımsız 
 ```kotlin
 // Gradle (Kotlin DSL — build.gradle.kts)
 dependencies {
-    implementation("io.github.natswarchuan:spring-nwvmc:0.1.0")
+    implementation("io.github.natswarchuan:spring-nwvmc:0.1.1")
 }
 tasks.withType<JavaCompile> {
     options.compilerArgs.add("-parameters")
@@ -67,7 +67,7 @@ tasks.withType<JavaCompile> {
   <dependency>
     <groupId>com.github.NatswarChuan</groupId>
     <artifactId>Spring-NWVMC</artifactId>
-    <version>v0.1.0</version>
+    <version>v0.1.1</version>
   </dependency>
 </dependencies>
 ```

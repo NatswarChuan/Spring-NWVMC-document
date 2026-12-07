@@ -1,11 +1,11 @@
-# Spring-NWVMC (`0.1.0`) — Official Documentation Portal & AI-Agent Adoption Kit
+# Spring-NWVMC (`0.1.1`) — Official Documentation Portal & AI-Agent Adoption Kit
 
-[![Maven Central](https://img.shields.io/badge/Maven%20Central-io.github.natswarchuan%3Aspring--nwvmc%3A0.1.0-blue.svg)](https://central.sonatype.com/artifact/io.github.natswarchuan/spring-nwvmc)
+[![Maven Central](https://img.shields.io/badge/Maven%20Central-io.github.natswarchuan%3Aspring--nwvmc%3A0.1.1-blue.svg)](https://central.sonatype.com/artifact/io.github.natswarchuan/spring-nwvmc)
 [![Live Docs](https://img.shields.io/badge/GitHub%20Pages-Live%20Portal-10b981.svg)](https://natswarchuan.github.io/Spring-NWVMC-document/)
 [![Framework Source](https://img.shields.io/badge/GitHub-Spring--NWVMC-181717.svg)](https://github.com/NatswarChuan/Spring-NWVMC)
 [![License](https://img.shields.io/badge/License-Apache--2.0-lightgrey.svg)](LICENSE)
 
-Official **GitHub Pages** documentation portal (built bundle + full React 19 / Vite / TypeScript source code), multilingual Markdown manuals, and universal **AI-Agent Adoption Kit** for **`io.github.natswarchuan:spring-nwvmc:0.1.0`**.
+Official **GitHub Pages** documentation portal (built bundle + full React 19 / Vite / TypeScript source code), multilingual Markdown manuals, and universal **AI-Agent Adoption Kit** for **`io.github.natswarchuan:spring-nwvmc:0.1.1`**.
 
 ---
 
@@ -17,13 +17,13 @@ Official **GitHub Pages** documentation portal (built bundle + full React 19 / V
 
 ---
 
-## Quick Maven Central Dependency (`0.1.0`)
+## Quick Maven Central Dependency (`0.1.1`)
 
 ```xml
 <dependency>
   <groupId>io.github.natswarchuan</groupId>
   <artifactId>spring-nwvmc</artifactId>
-  <version>0.1.0</version>
+  <version>0.1.1</version>
 </dependency>
 ```
 
