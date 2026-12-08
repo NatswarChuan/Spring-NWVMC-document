@@ -1,8 +1,8 @@
-# 06. 全部 60 个声明式注解完整技术规范（`0.1.1`）
+# 06. 全部 60 个声明式注解完整技术规范（`0.1.2`）
 
 > **语言**: [English](../en/06_DECLARATIVE_ANNOTATIONS.md) | [Tiếng Việt](../vi/06_DECLARATIVE_ANNOTATIONS.md) | [日本語](../ja/06_DECLARATIVE_ANNOTATIONS.md) | **中文** | [全部 20 种语言](../README.md) | [完整参考手册](../../GUIDE_ZH.md) | [20 语言互动文档门户](../../index.html#annotations)
 
-完整收录 `io.github.natswarchuan:spring-nwvmc:0.1.1` 全部 **60 个声明式注解**（直接提取自 Java `@interface` 源码）：精确包名、`@Target`、**全部属性**、Java 类型、解析后默认值、必填/可选标记、**使用方法**、**适用场景**、**不适用场景与常见陷阱**，以及经过实测验证的 Java 代码片段。
+完整收录 `io.github.natswarchuan:spring-nwvmc:0.1.2` 全部 **60 个声明式注解**（直接提取自 Java `@interface` 源码）：精确包名、`@Target`、**全部属性**、Java 类型、解析后默认值、必填/可选标记、**使用方法**、**适用场景**、**不适用场景与常见陷阱**，以及经过实测验证的 Java 代码片段。
 
 ## 60 个注解速查索引
 
@@ -135,7 +135,7 @@ ApiResponse<Map<String, String>> getTaxonomyEscapeHatchStats();
 - **运行时行为**: 通过缓存的 MethodHandle 调用 delegateBean.delegateMethod，并完整包裹参数校验与事务边界。
 - **使用方法**: 在控制器方法上配合 `@AutoGet`/`@AutoPost` 或通过 `path`/`httpMethod` 声明自定义端点，并利用 `delegateBean`/`delegateMethod` 委托到独立的 Spring Bean Helper。
 - **适用场景**: 适用于挂载在实体控制器下的领域工作流动作，如结算、退款、审批、取消订单或跨实体事务流程。
-- **何时不适用及注意事项**: 自 `0.1.1` 起 `@CustomEndpoint` 统一经由 `invokeProtectedOperation` 执行（`@EntitySecurity` 由 `ControllerOperationVerbUtil` 按 HTTP 动词优先判定：`GET`/`HEAD`→`readRoles`、`DELETE`→`deleteRoles`、写方法→`writeRoles`，仅无注解方法回退 `READ_OPERATIONS`/`writeRoles`；同时激活 `@RateLimit`、`@Idempotent` 与字段脱敏），事务边界请放在目标 `@Lazy @Service` Bean 上；简单状态流转优先用 `@BusinessAction`。
+- **何时不适用及注意事项**: 自 `0.1.2` 起 `@CustomEndpoint` 统一经由 `invokeProtectedOperation` 执行（`@EntitySecurity` 由 `ControllerOperationVerbUtil` 按 HTTP 动词优先判定：`GET`/`HEAD`→`readRoles`、`DELETE`→`deleteRoles`、写方法→`writeRoles`，仅无注解方法回退 `READ_OPERATIONS`/`writeRoles`；同时激活 `@RateLimit`、`@Idempotent` 与字段脱敏），事务边界请放在目标 `@Lazy @Service` Bean 上；简单状态流转优先用 `@BusinessAction`。
 
 | 属性名 | Java 类型 | 默认值 | 是否必填 | 有效值与示例 | 说明与运行时注意 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -266,7 +266,7 @@ ApiResponse<Void> deleteById(@AutoVariable("id") UUID id);
 - **运行时行为**: 通过 DynamicQueryParameterParserHelper 解析，并经由 QueryGuardrailEnforcerUtil 执行安全边界校验。
 - **使用方法**: 在控制器接口方法参数上标注 `@AutoParam("status")` 或设置 `required = false, defaultValue = "ACTIVE"`。
 - **适用场景**: 希望控制器接口保持 100% Pure Java（零 `org.springframework.web.*` 导入）并绑定 URL 查询参数时使用。
-- **何时不适用及注意事项**: 切勿用于 URI 路径占位符（用 `@AutoVariable`）或 JSON 请求体（用 `@AutoBody`）。注：`v0.1.1` 也兼容直接使用 Spring `@RequestParam`。
+- **何时不适用及注意事项**: 切勿用于 URI 路径占位符（用 `@AutoVariable`）或 JSON 请求体（用 `@AutoBody`）。注：`v0.1.2` 也兼容直接使用 Spring `@RequestParam`。
 
 | 属性名 | Java 类型 | 默认值 | 是否必填 | 有效值与示例 | 说明与运行时注意 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -287,7 +287,7 @@ ApiResponse<PageResponse<E>> getPage(@AutoParam(name = "page", required = false)
 - **运行时行为**: 从 MVC 路径模板中解析并转换为强类型 Java UUID 或 String。
 - **使用方法**: 在 Pure Java 控制器接口中标注 URI 变量参数，例如 `findById(@AutoVariable("id") UUID id)`。
 - **适用场景**: 在 Pure Java 控制器接口中解析 URI 模板变量（如 `{id}`、`{slug}`、`{code}`）时使用。
-- **何时不适用及注意事项**: 不要用于 `?query=` 查询参数（用 `@AutoParam`）或请求体（用 `@AutoBody`）；`v0.1.1` 同样支持原生 `@PathVariable`。
+- **何时不适用及注意事项**: 不要用于 `?query=` 查询参数（用 `@AutoParam`）或请求体（用 `@AutoBody`）；`v0.1.2` 同样支持原生 `@PathVariable`。
 
 | 属性名 | Java 类型 | 默认值 | 是否必填 | 有效值与示例 | 说明与运行时注意 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -1096,11 +1096,11 @@ private String effect; // ALLOW or DENY
 - **运行时行为**: 由 IdempotencyAspect 与 ProxyIdempotencyGuardHelper 通过 Caffeine TTL 并发锁执行（冲突抛出 ConflictBusinessException HTTP 409）；缺省键自动放行，IdempotencyManagerHelper 可选提供 SHA-256 辅助方法。
 - **使用方法**: 标注在 `@AutoRestController` 接口/方法（由 `ProxyIdempotencyGuardHelper` 拦截）或非 `final` 的 Spring `@Service` Bean 方法上；执行失败时自动释放锁允许客户端重试，成功则持久化去重键。
 - **适用场景**: 适用于电商下单支付、转账扣款及移动端弱网双连点易引发重复请求的 POST 写操作。
-- **何时不适用及注意事项**: 不要加在 GET 只读查询上，也不要直接标在 `@CustomEndpoint` 方法期待 Spring AOP 生效（请标在被委托的 Spring Bean 方法上）；多节点集群需自定义 `IdempotencyStoreProvider` SPI。
+- **何时不适用及注意事项**: 不要加在 GET 只读查询上；请标注在控制器接口方法（通过 `ProxyIdempotencyGuardHelper` 统一覆盖 CRUD、`@CustomEndpoint` 与 `@ServiceOverride`）或非 `final` 的 Spring `@Service` 方法上，多节点集群请提供 Redis/JDBC `IdempotencyStoreProvider` SPI。
 
 | 属性名 | Java 类型 | 默认值 | 是否必填 | 有效值与示例 | 说明与运行时注意 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `headerName` | `String` | `"X-Idempotency-Key"` | 否（可选） | 合法的 HTTP 请求/响应头名称（传输时大小写不敏感，例如 `"X-Idempotency-Key"`）。<br/>`@Idempotent(headerName = "Idempotency-Key", ttlSeconds = 600L)` | 承载客户端幂等键的 HTTP 请求头名称；未传或传空字符串时不触发拦截。<br/>*注意:* 客户端每次业务提交须生成唯一 UUIDv7 并在网络重试时复用同一请求头；跨域场景需将该头加入 CORS `allowedHeaders`。 |
+| `headerName` | `String` | `"X-Idempotency-Key"` | 否（可选） | 合法的 HTTP 请求/响应头名称（传输时大小写不敏感，例如 `"X-Idempotency-Key"`）。<br/>`@Idempotent(headerName = "Idempotency-Key", ttlSeconds = 600L)` | 承载客户端幂等键的 HTTP 请求头名称；无缝兼容标准 `"Idempotency-Key"` 与 `"X-Idempotency-Key"`（同时传入不同值将抛出 `InvalidParameterException` 返回 `400 Bad Request`；未传或空白字符串放行）。<br/>*注意:* 客户端每次业务提交须生成唯一 UUIDv7 并在网络重试时复用同一请求头；跨域场景需将该头加入 CORS `allowedHeaders`。 |
 | `ttlSeconds` | `long` | `300L` | 否（可选） | 正数（`>= 1`），单位：秒；例如 `300L`。<br/>`@Idempotent(ttlSeconds = 900L)` | 去重记忆窗口期（秒），在此期间重放同一非空幂等键将抛出 HTTP 409 Conflict（默认 300L = 5 分钟）。<br/>*注意:* 响应快照在 Redis/内存中的保留时长；依据客户端重试窗口设为 `300L–86400L`（如支付回调建议 24 小时）。 |
 
 ```java
@@ -1204,7 +1204,7 @@ private String effect; // ALLOW or DENY
 | 属性名 | Java 类型 | 默认值 | 是否必填 | 有效值与示例 | 说明与运行时注意 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | `value` | `String[]` | `{}` | 否（可选） | 包含零个或多个以下有效标识的数组：`{"productCatalog"}` (Caffeine/Redis cache region names)。<br/>`@AutoCacheable(value = {"productCatalog"}, key = "#id")` | 缓存名称数组，依据 app.framework.cache.type 路由到底层 Caffeine L1 或 Redis L2。<br/>*注意:* 缓存区名称须与 Caffeine/Redis 配置一致；每个写/删操作务必配对相同的 `@AutoCacheEvict(value = ...)` 防止读到陈旧数据。 |
-| `key` | `String` | `""` | 否（可选） | 引用方法参数的 SpEL 表达式（例如 `"'product:' + #id"`），留空 `""` 则自动生成键。<br/>`@AutoCacheable(value = {"products"}, key = "'sku:' + #skuCode")` | SpEL 缓存键表达式（`v0.1.1` AutoCacheAspect 内置对 `EntityName:id` 的确定性解析以防 Class 反射异常）。<br/>*注意:* 在多租户应用中，缓存键必须包含租户标识，严防跨租户缓存串读。 |
+| `key` | `String` | `""` | 否（可选） | 引用方法参数的 SpEL 表达式（例如 `"'product:' + #id"`），留空 `""` 则自动生成键。<br/>`@AutoCacheable(value = {"products"}, key = "'sku:' + #skuCode")` | SpEL 缓存键表达式（`v0.1.2` AutoCacheAspect 内置对 `EntityName:id` 的确定性解析以防 Class 反射异常）。<br/>*注意:* 在多租户应用中，缓存键必须包含租户标识，严防跨租户缓存串读。 |
 
 ```java
 @AutoCacheable(value = {"products"}, key = "#id")
@@ -1224,7 +1224,7 @@ private String effect; // ALLOW or DENY
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | `value` | `String[]` | `{}` | 否（可选） | 包含零个或多个以下有效标识的数组：`{"productCatalog"}` (target cache region names to evict)。<br/>`@AutoCacheEvict(value = {"productCatalog"}, key = "#id")` | 方法成功执行后需要清除的缓存空间名称数组。<br/>*注意:* 在应用启动阶段即刻校验；拼写错误或非法的 `value` 配置会在接收流量前快速失败。 |
 | `key` | `String` | `""` | 否（可选） | 引用方法参数的 SpEL 表达式（例如 `"'product:' + #id"`），留空 `""` 则自动生成键。<br/>`@AutoCacheEvict(value = {"products"}, key = "#id", allEntries = false)` | 定位被修改单条记录缓存项的 SpEL 键表达式（如 `EntityName:id`）。<br/>*注意:* 必须与 `@AutoCacheable.key` 生成完全一致的键格式；当 `allEntries = true` 时该属性被忽略。 |
-| `allEntries` | `boolean` | `false` | 否（可选） | `true`（清空目标缓存区内的全部条目）或 `false`（仅淘汰由 key 解析出的单条缓存记录）。<br/>`@AutoCacheEvict(value = {"productCatalog"}, allEntries = true)` | 设为 true 时清除缓存；`v0.1.1` 按当前实体前缀安全清理，不再误清空其他实体缓存。<br/>*注意:* 高并发下清空整个缓存区容易引发数据库缓存雪崩（惊群效应）；优先使用精准 `key` 淘汰策略。 |
+| `allEntries` | `boolean` | `false` | 否（可选） | `true`（清空目标缓存区内的全部条目）或 `false`（仅淘汰由 key 解析出的单条缓存记录）。<br/>`@AutoCacheEvict(value = {"productCatalog"}, allEntries = true)` | 设为 true 时清除缓存；`v0.1.2` 按当前实体前缀安全清理，不再误清空其他实体缓存。<br/>*注意:* 高并发下清空整个缓存区容易引发数据库缓存雪崩（惊群效应）；优先使用精准 `key` 淘汰策略。 |
 
 ```java
 @AutoCacheEvict(value = {"entityById"}, key = "#id", allEntries = false)

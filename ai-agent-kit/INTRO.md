@@ -1,4 +1,4 @@
-# Spring-NWVMC (`0.1.1` / `v0.1.1`) — AI-Agent & Developer Introduction
+# Spring-NWVMC (`0.1.2` / `v0.1.2`) — AI-Agent & Developer Introduction
 
 > **Purpose:** Fast, accurate architectural orientation so any developer or AI coding agent (**Claude**, **Gemini / Antigravity**, **ChatGPT / Codex**, **Cursor**, **GitHub Copilot**, **Windsurf**, **Cline / Roo**, **DeepSeek**, **Qwen**, **Grok**, **Llama**, **Mistral**, **Aider**) understands **what Spring-NWVMC is**, **how it works at runtime**, and **how to adopt it cleanly** in a Java 21 + Spring Boot 3.x project.
 
@@ -6,7 +6,7 @@
 
 ## 1. What Is Spring-NWVMC?
 
-**Spring-NWVMC** (*Next-Wave Virtual Multi-Controller*) is a **Single-Module Zero-Boilerplate Starter** for **Java 21 LTS** and **Spring Boot 3.2.5 / 3.3.5 / 3.4.0** built for Java 21 Virtual Threads.
+**Spring-NWVMC** (*Next-Wave Virtual Multi-Controller*) is a **Single-Module Zero-Boilerplate Starter** for **Java 21 LTS** and **Spring Boot 3.3.5 / 3.4.5 / 3.5.0** built for Java 21 Virtual Threads.
 
 Instead of writing repetitive `Repository` + `Service` + `ServiceImpl` + `Mapper` + `Controller` boilerplate for every CRUD table, you follow the **Two-Directory Domain Contract**:
 
@@ -17,9 +17,9 @@ At startup, `ControllerToApiAutoConfiguration` synthesizes a **JDK Dynamic Proxy
 
 ---
 
-## 2. Verified Artifact Coordinates (`0.1.1` — Official Maven Central)
+## 2. Verified Artifact Coordinates (`0.1.2` — Official Maven Central)
 
-- **Minimum Runtime:** Java **21 LTS** (`UnsupportedJavaVersionException` fail-fast below JDK 21) + Spring Boot **3.2.5 – 3.4.x** (standalone `spring-boot-dependencies` `3.3.5` BOM; `spring-boot-starter-websocket` and `spring-boot-starter-data-redis` are `<optional>true</optional>` — declare them explicitly when using STOMP or Redis).
+- **Minimum Runtime:** Java **21 LTS** (`UnsupportedJavaVersionException` fail-fast below JDK 21) + Spring Boot **3.3.5 – 3.5.0** (standalone `spring-boot-dependencies` `3.3.5` BOM; `spring-boot-starter-websocket`, `spring-boot-starter-data-redis`, and `springdoc-openapi-starter-webmvc-ui` are `<optional>true</optional>` — declare them explicitly when using STOMP, Redis, or Swagger UI).
 - **Official Documentation Portal (GitHub Pages):** [https://natswarchuan.github.io/Spring-NWVMC-document/](https://natswarchuan.github.io/Spring-NWVMC-document/)
 - **Important:** Maven compiler MUST retain parameter names (`<parameters>true</parameters>`) so SpEL keys in `@DistributedLock` / `@AutoCacheable` and `@RequestParam` / `@PathVariable` resolve reliably.
 
@@ -28,7 +28,7 @@ At startup, `ControllerToApiAutoConfiguration` synthesizes a **JDK Dynamic Proxy
 <dependency>
   <groupId>io.github.natswarchuan</groupId>
   <artifactId>spring-nwvmc</artifactId>
-  <version>0.1.1</version>
+  <version>0.1.2</version>
 </dependency>
 ```
 
@@ -38,7 +38,7 @@ repositories {
   mavenCentral()
 }
 dependencies {
-  implementation("io.github.natswarchuan:spring-nwvmc:0.1.1")
+  implementation("io.github.natswarchuan:spring-nwvmc:0.1.2")
 }
 ```
 
@@ -54,7 +54,7 @@ dependencies {
 <dependency>
   <groupId>com.github.NatswarChuan</groupId>
   <artifactId>Spring-NWVMC</artifactId>
-  <version>v0.1.1</version>
+  <version>v0.1.2</version>
 </dependency>
 ```
 
@@ -114,7 +114,7 @@ Once Spring-NWVMC is on the classpath, these enterprise endpoints activate autom
 Every Spring-NWVMC feature built with this kit follows **Spec-Driven Development (SDD)** + **Test-Driven Development (TDD)**:
 - **SDD (`specs/<feature>/{spec.md, plan.md, tasks.md}`):** Define `Given / When / Then` `REQ-ID`s, entity schemas, API surfaces, security/RBAC matrices, and NFRs BEFORE coding, resolving every `[NEEDS CLARIFICATION]` item upfront and verifying zero drift against Spring-NWVMC's live `/v3/api-docs`, `/metadata`, `/schema/zod`, and GraphQL SDL.
 - **TDD (`Red → Green → Refactor` across 4 Test Tiers):** Write failing JUnit 5 / `MockMvc` tests tied to `REQ-ID`s first, implement minimal declarative Spring-NWVMC code until green, refactor cleanly, and finish with `mvn clean verify` (`0` failures, `0` `@Disabled`) and Apache JMeter `0.0%` error rate.
-- **Empirical Proof:** Verified against `controller-to-api-framework/` (`625/625` unit tests) and the clean-room **NovaMart Multi-Merchant E-Commerce** reference (`controller-to-api-implementation/`, `25/25` integration & unit tests across 10 modules including 4-entity Dynamic DB-RBAC `DENY > ALLOW` + `1,003`-request JMeter `0.0%` error rate, `p95 = 106.6 ms`, `108.0 req/s`).
+- **Empirical Proof:** Verified against `controller-to-api-framework/` (`675/675` unit tests) and the clean-room **NovaMart Multi-Merchant E-Commerce** reference (`controller-to-api-implementation/`, `25/25` integration & unit tests across 10 modules including 4-entity Dynamic DB-RBAC `DENY > ALLOW` + `1,003`-request JMeter `0.0%` error rate, `p95 = 106.6 ms`, `108.0 req/s`).
 
 ---
 

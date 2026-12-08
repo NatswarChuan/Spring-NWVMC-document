@@ -1,4 +1,4 @@
-# 07. Универсальный комплект внедрения для ИИ-агентов (`SKILL` · `RULES` · `INTRO` · `CHECKLIST` и `llms.txt`, `0.1.1`)
+# 07. Универсальный комплект внедрения для ИИ-агентов (`SKILL` · `RULES` · `INTRO` · `CHECKLIST` и `llms.txt`, `0.1.2`)
 
 > **Языки**: **Русский** | [English](../en/07_AI_AGENT_ADOPTION_KIT.md) | [Tiếng Việt](../vi/07_AI_AGENT_ADOPTION_KIT.md) | [日本語](../ja/07_AI_AGENT_ADOPTION_KIT.md) | [中文](../zh/07_AI_AGENT_ADOPTION_KIT.md) | [Все 20 языков](../README.md) | [Полное руководство (EN)](../../GUIDE_EN.md) | [Интерактивный портал (20 языков)](../../index.html#ai-agent-kit)
 
@@ -6,11 +6,11 @@
 
 ## 1. Назначение и архитектура комплекта (`ai-agent-kit/`)
 
-**Spring-NWVMC AI-Agent Adoption Kit** ([`ai-agent-kit/`](../../../ai-agent-kit/)) обеспечивает **любых ИИ-агентов разработки и LLM на рынке** машинно-проверенными 1:1 спецификациями из исходного кода (`60` аннотаций в `6` точных пакетах Java, `133` атрибута, `40` автоэндпоинтов, точные ключи `app.framework.*` и проверенные правила `0.1.1`), исключая галлюцинации и ошибки при первом же внедрении.
+**Spring-NWVMC AI-Agent Adoption Kit** ([`ai-agent-kit/`](../../../ai-agent-kit/)) обеспечивает **любых ИИ-агентов разработки и LLM на рынке** машинно-проверенными 1:1 спецификациями из исходного кода (`60` аннотаций в `6` точных пакетах Java, `133` атрибута, `40` автоэндпоинтов, точные ключи `app.framework.*` и проверенные правила `0.1.2`), исключая галлюцинации и ошибки при первом же внедрении.
 
 | Файл / Каталог | Назначение |
 | :--- | :--- |
-| [`ai-agent-kit/INTRO.md`](../../../ai-agent-kit/INTRO.md) | Обзор архитектуры: Maven Central `io.github.natswarchuan:spring-nwvmc:0.1.1` и JitPack `v0.1.1`, контракт 2 каталогов (`entity/` + `controller/`), 9 составных интерфейсов, 6 пакетов аннотаций и 6 встроенных подсистем |
+| [`ai-agent-kit/INTRO.md`](../../../ai-agent-kit/INTRO.md) | Обзор архитектуры: Maven Central `io.github.natswarchuan:spring-nwvmc:0.1.2` и JitPack `v0.1.2`, контракт 2 каталогов (`entity/` + `controller/`), 9 составных интерфейсов, 6 пакетов аннотаций и 6 встроенных подсистем |
 | [`ai-agent-kit/RULES.md`](../../../ai-agent-kit/RULES.md) | Строгие защитные правила от галлюцинаций с каждой подтверждённой ловушкой runtime |
 | [`ai-agent-kit/SKILL.md`](../../../ai-agent-kit/SKILL.md) | Поэтапный навык `spring-nwvmc-adoption` с 7 рабочими сценариями и матрицей диагностики 15 типовых сбоев |
 | [`ai-agent-kit/CHECKLIST.md`](../../../ai-agent-kit/CHECKLIST.md) | 7-этапный чек-лист приёмки перед релизом (Pre-Flight -> Проектирование -> Ловушки Runtime -> Блокировка продакшена -> Производительность -> `mvn clean verify`) |

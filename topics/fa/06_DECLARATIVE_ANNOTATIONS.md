@@ -1,8 +1,8 @@
-# 06. مشخصات فنی کامل هر ۶۰ حاشیه‌نویسی اعلانی (`0.1.1`)
+# 06. مشخصات فنی کامل هر ۶۰ حاشیه‌نویسی اعلانی (`0.1.2`)
 
 > **زبان‌ها**: **فارسی** | [English](../en/06_DECLARATIVE_ANNOTATIONS.md) | [Tiếng Việt](../vi/06_DECLARATIVE_ANNOTATIONS.md) | [日本語](../ja/06_DECLARATIVE_ANNOTATIONS.md) | [中文](../zh/06_DECLARATIVE_ANNOTATIONS.md) | [هر ۲۰ زبان](../README.md) | [راهنمای کامل (EN)](../../GUIDE_EN.md) | [پورتال تعاملی ۲۰ زبانه](../../index.html#annotations)
 
-مرجع فنی جامع برای هر **۶۰ حاشیه‌نویسی اعلانی (Declarative Annotations)** در `io.github.natswarchuan:spring-nwvmc:0.1.1` که مستقیماً از کد منبع Java `@interface` استخراج شده است: پکیج دقیق، `@Target`، **تمامی ویژگی‌ها**، نوع Java، مقدار پیش‌فرض، وضعیت اجباری/اختیاری، **نحوه استفاده**، **زمان مناسب استفاده**، **زمان عدم استفاده و نکات هشدار** همراه با نمونه‌کدهای تاییدشده Java.
+مرجع فنی جامع برای هر **۶۰ حاشیه‌نویسی اعلانی (Declarative Annotations)** در `io.github.natswarchuan:spring-nwvmc:0.1.2` که مستقیماً از کد منبع Java `@interface` استخراج شده است: پکیج دقیق، `@Target`، **تمامی ویژگی‌ها**، نوع Java، مقدار پیش‌فرض، وضعیت اجباری/اختیاری، **نحوه استفاده**، **زمان مناسب استفاده**، **زمان عدم استفاده و نکات هشدار** همراه با نمونه‌کدهای تاییدشده Java.
 
 ## فهرست سریع (۶۰ حاشیه‌نویسی)
 
@@ -135,7 +135,7 @@ ApiResponse<Map<String, String>> getTaxonomyEscapeHatchStats();
 - **رفتار در زمان اجرا**: متد delegateBean.delegateMethod را از طریق MethodHandle کش‌شده با اعتبارسنجی و تراکنش کامل اجرا می‌کند.
 - **نحوه استفاده**: روی متد کنترلر ویژگی‌های `path`، `httpMethod`، `delegateBean` و `delegateMethod` را برای تفویض به یک بین مستقل قرار دهید.
 - **چه زمانی استفاده شود**: برای اکشن‌های دامنه مانند تسویه‌حساب، بازپرداخت، تایید یا تراکنش‌های چندموجودیتی استفاده کنید.
-- **چه زمانی استفاده نشود و دام‌های رایج**: در `0.1.1` روت `@CustomEndpoint` از مسیر `invokeProtectedOperation` عبور می‌کند (`@EntitySecurity` ابتدا بر اساس متد HTTP تصمیم می‌گیرد: `GET`/`HEAD`→`readRoles`، `DELETE`→`deleteRoles`، تغییر→`writeRoles`، و `@RateLimit` و `@Idempotent` نیز فعال هستند)؛ `@Transactional` را روی `@Lazy @Service` هدف قرار دهید و برای تغییر وضعیت ساده از `@BusinessAction` استفاده کنید.
+- **چه زمانی استفاده نشود و دام‌های رایج**: در `0.1.2` روت `@CustomEndpoint` از مسیر `invokeProtectedOperation` عبور می‌کند (`@EntitySecurity` ابتدا بر اساس متد HTTP تصمیم می‌گیرد: `GET`/`HEAD`→`readRoles`، `DELETE`→`deleteRoles`، تغییر→`writeRoles`، و `@RateLimit` و `@Idempotent` نیز فعال هستند)؛ `@Transactional` را روی `@Lazy @Service` هدف قرار دهید و برای تغییر وضعیت ساده از `@BusinessAction` استفاده کنید.
 
 | ویژگی | نوع Java | مقدار پیش‌فرض | اجباری | مقادیر مجاز و مثال | توضیحات و نکات زمان اجرا |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -1100,7 +1100,7 @@ private String effect; // ALLOW or DENY
 
 | ویژگی | نوع Java | مقدار پیش‌فرض | اجباری | مقادیر مجاز و مثال | توضیحات و نکات زمان اجرا |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `headerName` | `String` | `"X-Idempotency-Key"` | خیر (اختیاری) | نام معتبر هدر HTTP (بدون حساسیت به حروف بزرگ و کوچک در شبکه، مانند `"X-Idempotency-Key"`).<br/>`@Idempotent(headerName = "Idempotency-Key", ttlSeconds = 600L)` | هدر HTTP حاوی کلید عدم تکرار؛ در نبود آن بررسی رد می‌شود.<br/>*نکته:* کلاینت باید برای هر عملیات یک UUIDv7 یکتا بفرستد و در تلاش مجدد تکرار کند؛ آن را در CORS `allowedHeaders` مجاز کنید. |
+| `headerName` | `String` | `"X-Idempotency-Key"` | خیر (اختیاری) | نام معتبر هدر HTTP (بدون حساسیت به حروف بزرگ و کوچک در شبکه، مانند `"X-Idempotency-Key"`).<br/>`@Idempotent(headerName = "Idempotency-Key", ttlSeconds = 600L)` | هدر HTTP حاوی کلید عدم تکرار؛ هر دو `"Idempotency-Key"` و `"X-Idempotency-Key"` پشتیبانی می‌شوند (تضاد مقادیر خطای `400 Bad Request` می‌دهد؛ نبودن عبور می‌کند).<br/>*نکته:* کلاینت باید برای هر عملیات یک UUIDv7 یکتا بفرستد و در تلاش مجدد تکرار کند؛ آن را در CORS `allowedHeaders` مجاز کنید. |
 | `ttlSeconds` | `long` | `300L` | خیر (اختیاری) | عدد مثبت (`>= 1`) بر حسب ثانیه؛ مانند `300L`.<br/>`@Idempotent(ttlSeconds = 900L)` | پنجره زمانی به ثانیه که ارسال مجدد کلید با HTTP 409 رد می‌شود.<br/>*نکته:* مدت نگهداری پاسخ در Redis یا حافظه؛ بر اساس پنجره تلاش مجدد بین `300L` تا `86400L` تنظیم کنید. |
 
 ```java
@@ -1204,7 +1204,7 @@ private String effect; // ALLOW or DENY
 | ویژگی | نوع Java | مقدار پیش‌فرض | اجباری | مقادیر مجاز و مثال | توضیحات و نکات زمان اجرا |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | `value` | `String[]` | `{}` | خیر (اختیاری) | آرایه‌ای از صفر یا چند مقدار معتبر: `{"productCatalog"}` (Caffeine/Redis cache region names).<br/>`@AutoCacheable(value = {"productCatalog"}, key = "#id")` | نام کش‌های منطقی در Caffeine یا Redis.<br/>*نکته:* نام نواحی کش باید با تنظیمات Caffeine/Redis منطبق باشد و همراه با `@AutoCacheEvict` در عملیات نوشتن استفاده شود. |
-| `key` | `String` | `""` | خیر (اختیاری) | عبارت SpEL با ارجاع به پارامترهای متد (مانند `"'product:' + #id"`) یا `""` برای تولید خودکار کلید.<br/>`@AutoCacheable(value = {"products"}, key = "'sku:' + #skuCode")` | عبارت کلید SpEL (نسخه 0.1.1 به صورت قطعی `EntityName:id` را می‌سازد).<br/>*نکته:* در برنامه‌های چندمستأجره حتماً شناسه مستأجر را در کلید کش بگنجانید تا نشت داده رخ ندهد. |
+| `key` | `String` | `""` | خیر (اختیاری) | عبارت SpEL با ارجاع به پارامترهای متد (مانند `"'product:' + #id"`) یا `""` برای تولید خودکار کلید.<br/>`@AutoCacheable(value = {"products"}, key = "'sku:' + #skuCode")` | عبارت کلید SpEL (نسخه 0.1.2 به صورت قطعی `EntityName:id` را می‌سازد).<br/>*نکته:* در برنامه‌های چندمستأجره حتماً شناسه مستأجر را در کلید کش بگنجانید تا نشت داده رخ ندهد. |
 
 ```java
 @AutoCacheable(value = {"products"}, key = "#id")

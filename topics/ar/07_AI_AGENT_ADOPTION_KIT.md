@@ -1,4 +1,4 @@
-# 07. حزمة التبني الشاملة لوكلاء الذكاء الاصطناعي (`SKILL` · `RULES` · `INTRO` · `CHECKLIST` و`llms.txt`، `0.1.1`)
+# 07. حزمة التبني الشاملة لوكلاء الذكاء الاصطناعي (`SKILL` · `RULES` · `INTRO` · `CHECKLIST` و`llms.txt`، `0.1.2`)
 
 > **اللغات**: **العربية** | [English](../en/07_AI_AGENT_ADOPTION_KIT.md) | [Tiếng Việt](../vi/07_AI_AGENT_ADOPTION_KIT.md) | [日本語](../ja/07_AI_AGENT_ADOPTION_KIT.md) | [中文](../zh/07_AI_AGENT_ADOPTION_KIT.md) | [جميع اللغات الـ 20](../README.md) | [الدليل الكامل (EN)](../../GUIDE_EN.md) | [البوابة التفاعلية (20 لغة)](../../index.html#ai-agent-kit)
 
@@ -6,11 +6,11 @@
 
 ## 1. الهدف وبنية الحزمة (`ai-agent-kit/`)
 
-تزوّد **Spring-NWVMC AI-Agent Adoption Kit** ([`ai-agent-kit/`](../../../ai-agent-kit/)) **كل وكيل برمجة ذكاء اصطناعي وكل نموذج LLM في السوق** بحقائق متحقق منها آليًا 1:1 من الشيفرة المصدرية (`60` تعليقًا توضيحيًا ضمن `6` حزم Java دقيقة، `133` خاصية، `40` نقطة نهاية تلقائية، مفاتيح `app.framework.*` وضوابط تشغيل `0.1.1` مجربة) لدمج Spring-NWVMC بدقة من المحاولة الأولى دون هلوسة.
+تزوّد **Spring-NWVMC AI-Agent Adoption Kit** ([`ai-agent-kit/`](../../../ai-agent-kit/)) **كل وكيل برمجة ذكاء اصطناعي وكل نموذج LLM في السوق** بحقائق متحقق منها آليًا 1:1 من الشيفرة المصدرية (`60` تعليقًا توضيحيًا ضمن `6` حزم Java دقيقة، `133` خاصية، `40` نقطة نهاية تلقائية، مفاتيح `app.framework.*` وضوابط تشغيل `0.1.2` مجربة) لدمج Spring-NWVMC بدقة من المحاولة الأولى دون هلوسة.
 
 | الملف / المجلد | الدور |
 | :--- | :--- |
-| [`ai-agent-kit/INTRO.md`](../../../ai-agent-kit/INTRO.md) | نظرة معمارية: Maven Central `io.github.natswarchuan:spring-nwvmc:0.1.1` وJitPack `v0.1.1`، عقد المجلدين (`entity/` + `controller/`)، 9 واجهات قابلة للتركيب، 6 حزم تعليقات، 6 نظامًا فرعيًا مدمجًا |
+| [`ai-agent-kit/INTRO.md`](../../../ai-agent-kit/INTRO.md) | نظرة معمارية: Maven Central `io.github.natswarchuan:spring-nwvmc:0.1.2` وJitPack `v0.1.2`، عقد المجلدين (`entity/` + `controller/`)، 9 واجهات قابلة للتركيب، 6 حزم تعليقات، 6 نظامًا فرعيًا مدمجًا |
 | [`ai-agent-kit/RULES.md`](../../../ai-agent-kit/RULES.md) | ضوابط صارمة ضد الهلوسة توثق كل فخ تشغيلي مُثبت عمليًا |
 | [`ai-agent-kit/SKILL.md`](../../../ai-agent-kit/SKILL.md) | مهارة `spring-nwvmc-adoption` التدريجية مع 7 مسارات عمل خطوة بخطوة ومصفوفة تشخيص لـ 15 أسباب جذرية |
 | [`ai-agent-kit/CHECKLIST.md`](../../../ai-agent-kit/CHECKLIST.md) | بوابة تحقق من 7 مراحل قبل التسليم (ما قبل البدء ← التصميم ← فخاخ التشغيل ← إغلاق الإنتاج ← الأداء ← `mvn clean verify`) |

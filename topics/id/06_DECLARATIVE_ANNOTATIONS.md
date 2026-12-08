@@ -1,8 +1,8 @@
-# 06. Spesifikasi Lengkap 60 Anotasi Deklaratif (`0.1.1`)
+# 06. Spesifikasi Lengkap 60 Anotasi Deklaratif (`0.1.2`)
 
 > **Bahasa**: **Bahasa Indonesia** | [English](../en/06_DECLARATIVE_ANNOTATIONS.md) | [Tiếng Việt](../vi/06_DECLARATIVE_ANNOTATIONS.md) | [日本語](../ja/06_DECLARATIVE_ANNOTATIONS.md) | [中文](../zh/06_DECLARATIVE_ANNOTATIONS.md) | [Semua 20 Bahasa](../README.md) | [Panduan Lengkap (EN)](../../GUIDE_EN.md) | [Portal Interaktif 20 Bahasa](../../index.html#annotations)
 
-Referensi teknis menyeluruh untuk seluruh **60 Anotasi Deklaratif** pada `io.github.natswarchuan:spring-nwvmc:0.1.1`, diekstrak langsung dari deklarasi Java `@interface`: paket persis, `@Target`, **setiap atribut**, tipe Java, nilai default, status wajib/opsional, **cara penggunaan**, **kapan digunakan**, **kapan TIDAK digunakan & jebakan umum**, beserta cuplikan kode Java terverifikasi.
+Referensi teknis menyeluruh untuk seluruh **60 Anotasi Deklaratif** pada `io.github.natswarchuan:spring-nwvmc:0.1.2`, diekstrak langsung dari deklarasi Java `@interface`: paket persis, `@Target`, **setiap atribut**, tipe Java, nilai default, status wajib/opsional, **cara penggunaan**, **kapan digunakan**, **kapan TIDAK digunakan & jebakan umum**, beserta cuplikan kode Java terverifikasi.
 
 ## Indeks Matriks Cepat (60 Anotasi)
 
@@ -135,7 +135,7 @@ ApiResponse<Map<String, String>> getTaxonomyEscapeHatchStats();
 - **Perilaku Runtime**: Memanggil delegateBean.delegateMethod lewat MethodHandle ter-cache dengan validasi dan transaksi penuh.
 - **Cara Menggunakan**: Deklarasikan metode di interface dengan `path`, `httpMethod`, `delegateBean`, dan `delegateMethod` menuju bean Spring helper.
 - **Kapan Digunakan**: Gunakan untuk aksi domain khusus seperti checkout, pengembalian dana, persetujuan, atau transaksi lintas-entitas.
-- **Kapan TIDAK Digunakan & Jebakan**: Di `0.1.1`, `@CustomEndpoint` dieksekusi di dalam `invokeProtectedOperation` (`@EntitySecurity` mengevaluasi metode HTTP lebih dulu — `GET`/`HEAD`→`readRoles`, `DELETE`→`deleteRoles`, mutasi→`writeRoles` — plus `@RateLimit` dan `@Idempotent` aktif); taruh `@Transactional` di bean `@Lazy @Service` dan gunakan `@BusinessAction` untuk transisi sederhana.
+- **Kapan TIDAK Digunakan & Jebakan**: Di `0.1.2`, `@CustomEndpoint` dieksekusi di dalam `invokeProtectedOperation` (`@EntitySecurity` mengevaluasi metode HTTP lebih dulu — `GET`/`HEAD`→`readRoles`, `DELETE`→`deleteRoles`, mutasi→`writeRoles` — plus `@RateLimit` dan `@Idempotent` aktif); taruh `@Transactional` di bean `@Lazy @Service` dan gunakan `@BusinessAction` untuk transisi sederhana.
 
 | Atribut | Tipe Java | Nilai Default | Wajib | Nilai Valid & Contoh | Deskripsi & Catatan Runtime |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -1100,7 +1100,7 @@ private String effect; // ALLOW or DENY
 
 | Atribut | Tipe Java | Nilai Default | Wajib | Nilai Valid & Contoh | Deskripsi & Catatan Runtime |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `headerName` | `String` | `"X-Idempotency-Key"` | Tidak (Opsional) | Nama header HTTP valid (tidak peka huruf besar/kecil di jaringan, mis. `"X-Idempotency-Key"`).<br/>`@Idempotent(headerName = "Idempotency-Key", ttlSeconds = 600L)` | Header HTTP yang membawa kunci idempotensi klien; kosong berarti dilewati.<br/>*Catatan:* Klien harus mengirim UUIDv7 unik per operasi dan memakainya lagi saat retry; daftarkan di CORS `allowedHeaders`. |
+| `headerName` | `String` | `"X-Idempotency-Key"` | Tidak (Opsional) | Nama header HTTP valid (tidak peka huruf besar/kecil di jaringan, mis. `"X-Idempotency-Key"`).<br/>`@Idempotent(headerName = "Idempotency-Key", ttlSeconds = 600L)` | Header HTTP pembawa kunci idempotensi; menerima `"Idempotency-Key"` dan `"X-Idempotency-Key"` (nilai bertentangan ditolak `400 Bad Request`; kosong dilewati).<br/>*Catatan:* Klien harus mengirim UUIDv7 unik per operasi dan memakainya lagi saat retry; daftarkan di CORS `allowedHeaders`. |
 | `ttlSeconds` | `long` | `300L` | Tidak (Opsional) | Angka positif (`>= 1`) dalam satuan detik; mis. `300L`.<br/>`@Idempotent(ttlSeconds = 900L)` | Jendela deduplikasi dalam detik yang menolak ulangan dengan HTTP 409 Conflict (300L).<br/>*Catatan:* Masa simpan respons di Redis/memori; atur `300L–86400L` sesuai jendela retry klien (mis. 24 jam untuk pembayaran). |
 
 ```java
@@ -1204,7 +1204,7 @@ private String effect; // ALLOW or DENY
 | Atribut | Tipe Java | Nilai Default | Wajib | Nilai Valid & Contoh | Deskripsi & Catatan Runtime |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | `value` | `String[]` | `{}` | Tidak (Opsional) | Array berisi nol atau lebih nilai valid: `{"productCatalog"}` (Caffeine/Redis cache region names).<br/>`@AutoCacheable(value = {"productCatalog"}, key = "#id")` | Nama cache logis pada Caffeine L1 atau Redis L2.<br/>*Catatan:* Nama wilayah harus cocok dengan konfigurasi Caffeine/Redis; pasangkan setiap operasi tulis dengan `@AutoCacheEvict`. |
-| `key` | `String` | `""` | Tidak (Opsional) | Ekspresi SpEL yang merujuk argumen metode (mis. `"'product:' + #id"`) atau `""` untuk kunci otomatis.<br/>`@AutoCacheable(value = {"products"}, key = "'sku:' + #skuCode")` | Ekspresi kunci SpEL (`v0.1.1` menyelesaikan `EntityName:id` secara deterministik).<br/>*Catatan:* Pada aplikasi multi-tenant, selalu sertakan tenantId dalam kunci cache untuk mencegah kebocoran lintas tenant. |
+| `key` | `String` | `""` | Tidak (Opsional) | Ekspresi SpEL yang merujuk argumen metode (mis. `"'product:' + #id"`) atau `""` untuk kunci otomatis.<br/>`@AutoCacheable(value = {"products"}, key = "'sku:' + #skuCode")` | Ekspresi kunci SpEL (`v0.1.2` menyelesaikan `EntityName:id` secara deterministik).<br/>*Catatan:* Pada aplikasi multi-tenant, selalu sertakan tenantId dalam kunci cache untuk mencegah kebocoran lintas tenant. |
 
 ```java
 @AutoCacheable(value = {"products"}, key = "#id")

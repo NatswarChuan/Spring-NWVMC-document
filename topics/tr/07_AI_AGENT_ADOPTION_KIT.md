@@ -1,4 +1,4 @@
-# 07. Evrensel AI-Agent Benimseme Kiti (`SKILL` · `RULES` · `INTRO` · `CHECKLIST` ve `llms.txt`, `0.1.1`)
+# 07. Evrensel AI-Agent Benimseme Kiti (`SKILL` · `RULES` · `INTRO` · `CHECKLIST` ve `llms.txt`, `0.1.2`)
 
 > **Diller**: **Türkçe** | [English](../en/07_AI_AGENT_ADOPTION_KIT.md) | [Tiếng Việt](../vi/07_AI_AGENT_ADOPTION_KIT.md) | [日本語](../ja/07_AI_AGENT_ADOPTION_KIT.md) | [中文](../zh/07_AI_AGENT_ADOPTION_KIT.md) | [Tüm 20 Dil](../README.md) | [Tam Kılavuz (EN)](../../GUIDE_EN.md) | [20 Dilli Etkileşimli Portal](../../index.html#ai-agent-kit)
 
@@ -6,11 +6,11 @@
 
 ## 1. Amaç ve Kit Mimarisi (`ai-agent-kit/`)
 
-**Spring-NWVMC AI-Agent Adoption Kit** ([`ai-agent-kit/`](../../../ai-agent-kit/)), **piyasadaki her yapay zeka kodlama ajanına ve LLM’e** kaynak koddan 1:1 makine doğrulamalı bilgileri (`6` kesin Java paketindeki `60` anotasyon, `133` öznitelik, `40` otomatik uç nokta, kesin `app.framework.*` anahtarları ve doğrulanmış `0.1.1` çalışma zamanı kuralları) sunarak halüsinasyon ve çalışma zamanı sürprizi olmadan ilk denemede kusursuz entegrasyon sağlar.
+**Spring-NWVMC AI-Agent Adoption Kit** ([`ai-agent-kit/`](../../../ai-agent-kit/)), **piyasadaki her yapay zeka kodlama ajanına ve LLM’e** kaynak koddan 1:1 makine doğrulamalı bilgileri (`6` kesin Java paketindeki `60` anotasyon, `133` öznitelik, `40` otomatik uç nokta, kesin `app.framework.*` anahtarları ve doğrulanmış `0.1.2` çalışma zamanı kuralları) sunarak halüsinasyon ve çalışma zamanı sürprizi olmadan ilk denemede kusursuz entegrasyon sağlar.
 
 | Dosya / Dizin | Görev |
 | :--- | :--- |
-| [`ai-agent-kit/INTRO.md`](../../../ai-agent-kit/INTRO.md) | Mimari kılavuz: Maven Central `io.github.natswarchuan:spring-nwvmc:0.1.1` ve JitPack `v0.1.1`, 2 dizin sözleşmesi (`entity/` + `controller/`), 9 birleştirilebilir arayüz, 6 anotasyon paketi ve 6 yerleşik alt sistem |
+| [`ai-agent-kit/INTRO.md`](../../../ai-agent-kit/INTRO.md) | Mimari kılavuz: Maven Central `io.github.natswarchuan:spring-nwvmc:0.1.2` ve JitPack `v0.1.2`, 2 dizin sözleşmesi (`entity/` + `controller/`), 9 birleştirilebilir arayüz, 6 anotasyon paketi ve 6 yerleşik alt sistem |
 | [`ai-agent-kit/RULES.md`](../../../ai-agent-kit/RULES.md) | Sıkı halüsinasyon önleyici koruma kuralları ve doğrulanmış çalışma zamanı tuzakları |
 | [`ai-agent-kit/SKILL.md`](../../../ai-agent-kit/SKILL.md) | Aşamalı `spring-nwvmc-adoption` becerisi: 7 adım adım iş akışı ve 15 satırlık kök neden sorun giderme matrisi |
 | [`ai-agent-kit/CHECKLIST.md`](../../../ai-agent-kit/CHECKLIST.md) | Teslim öncesi 7 aşamalı onay kapısı (Ön Kontrol -> Tasarım -> Çalışma Zamanı Tuzakları -> Üretim Kilitleme -> Performans -> `mvn clean verify`) |

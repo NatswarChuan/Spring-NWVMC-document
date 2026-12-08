@@ -1,9 +1,9 @@
-# GitHub Copilot Instructions — Spring-NWVMC (`0.1.1`, SDD + TDD)
+# GitHub Copilot Instructions — Spring-NWVMC (`0.1.2`, SDD + TDD)
 
-> Install at `.github/copilot-instructions.md` in any Java 21 + Spring Boot 3.x repository using **Spring-NWVMC (`io.github.natswarchuan:spring-nwvmc:0.1.1`)**.
+> Install at `.github/copilot-instructions.md` in any Java 21 + Spring Boot 3.x repository using **Spring-NWVMC (`io.github.natswarchuan:spring-nwvmc:0.1.2`)**.
 
 ## Framework Context & Reference Files
-This codebase uses **Spring-NWVMC (`0.1.1`)** from Maven Central (`io.github.natswarchuan:spring-nwvmc:0.1.1`; optional JitPack mirror `v0.1.1`).
+This codebase uses **Spring-NWVMC (`0.1.2`)** from Maven Central (`io.github.natswarchuan:spring-nwvmc:0.1.2`; optional JitPack mirror `v0.1.2`).
 Full verified references live in `.agents/skills/spring-nwvmc-adoption/`:
 - `SKILL.md` — SDD + TDD workflows & troubleshooting table
 - `INTRO.md`, `RULES.md`, `CHECKLIST.md` — Orientation, SDD/TDD & anti-hallucination guardrails, 7-phase sign-off
@@ -19,7 +19,7 @@ Full verified references live in `.agents/skills/spring-nwvmc-adoption/`:
 - **TDD Red → Green → Refactor:** Write a failing JUnit 5 / `MockMvc` test (`@DisplayName("REQ-XXX: ...")`) BEFORE production code (and regression test first for every bug fix), verify RED failure, implement minimal declarative code until GREEN, then REFACTOR. NEVER weaken assertions or use `@Disabled`. Cover all 4 tiers (Unit, `MockMvc` Integration, Contract Drift, Concurrency/JMeter).
 
 ## Mandatory Coding Guidelines
-1. **Build Configuration:** Java **21 LTS**, Spring Boot **3.2.5 / 3.3.5 / 3.4.0**, `<parameters>true</parameters>` in `maven-compiler-plugin`.
+1. **Build Configuration:** Java **21 LTS**, Spring Boot **3.3.5 / 3.4.5 / 3.5.0**, `<parameters>true</parameters>` in `maven-compiler-plugin`.
 2. **2-Directory Contract:**
    - Place JPA entities extending `BaseAuditEntity` in `entity/`. Never use `@Data` on JPA entities (`@Getter @Setter @NoArgsConstructor @AllArgsConstructor @SuperBuilder @EqualsAndHashCode(callSuper = true)`). Never invent `@SoftDelete` (soft-delete, UUIDv7 `id`, and `@Version` come from `BaseAuditEntity`).
    - Place `@AutoRestController` interfaces in `controller/` extending `AutoApiController<E>` (40 endpoints) or narrow capability interfaces (`AutoReadApi<E>`, `AutoKeysetApi<E>`, `AutoAnalyticsApi<E>`, `AutoSchemaApi<E>`, `AutoWriteApi<E>`, `AutoBatchApi<E>`, `AutoExportImportApi<E>`, `AutoWorkflowApi<E>`, `AutoAiApi<E>`).
@@ -36,10 +36,10 @@ Full verified references live in `.agents/skills/spring-nwvmc-adoption/`:
    - Query filters: use dot syntax (`retailPrice.gte=1000&productName.like=MacBook`), NEVER `__gte`.
    - CamelCase base paths: `ECommerceOrder` resolves to `/api/v1/e-commerce-orders`; specify `@AutoRestController(basePath = "...")` if custom URI needed.
    - Inject framework `@AutoComponent` helpers (`DynamicEntityAiMetadataProviderHelper`, `AiNaturalLanguageQueryParserHelper`, `ThirdPartyRestClientHelper`, `WebhookDispatcherHelper`) via `ObjectProvider<T>` and call `.getObject()` at runtime.
-   - Consumer `@Service` beans annotated with `@DistributedLock`, `@AutoCacheable`, `@AutoCacheEvict`, or `@TargetDataSource` MUST be **non-final** and **`@Lazy`**, AND callers injecting them MUST use **`ObjectProvider<MyService>`** or **`@Lazy`** (`0.1.1` supports method-level `@TargetDataSource` natively). NEVER place `@Transactional` on `public final class` Helpers. Use `HttpHeaderConstant.HEADER_X_IDEMPOTENCY_KEY` for `"X-Idempotency-Key"`.
+   - Consumer `@Service` beans annotated with `@DistributedLock`, `@AutoCacheable`, `@AutoCacheEvict`, or `@TargetDataSource` MUST be **non-final** and **`@Lazy`**, AND callers injecting them MUST use **`ObjectProvider<MyService>`** or **`@Lazy`** (`0.1.2` supports method-level `@TargetDataSource` natively). NEVER place `@Transactional` on `public final class` Helpers. Prefer `HttpHeaderConstant.HEADER_IDEMPOTENCY_KEY` for `"Idempotency-Key"` (`"X-Idempotency-Key"` alias supported; conflicting headers -> `400`); built-in Caffeine stores target Single-JVM (plug Redis/JDBC `IdempotencyStoreProvider` / `DistributedLockProvider` SPIs for multi-pod scaling).
    - Dev JWT endpoint is **`POST /api/v1/auth/token?username=admin&role=ROLE_ADMIN`**; `JwtTokenService.generateToken(username, userId, roles)` takes **`username` FIRST**.
    - Controllers declaring `readDto = X.class` map all responses through `X`; move custom DTO endpoints to a controller without `readDto`.
-   - Both `@ServiceOverride` and `@CustomEndpoint` pass through `invokeProtectedOperation` (`0.1.1` resolves HTTP verb annotations first: `GET`/`HEAD` -> `readRoles`, `DELETE` -> `deleteRoles`, other HTTP verbs -> `writeRoles`; unannotated methods fallback to `SecurityConstant.READ_OPERATIONS` / `writeRoles`); keep `@Transactional` on the delegated `@Lazy @Service` bean.
+   - Both `@ServiceOverride` and `@CustomEndpoint` pass through `invokeProtectedOperation` (`0.1.2` resolves HTTP verb annotations first: `GET`/`HEAD` -> `readRoles`, `DELETE` -> `deleteRoles`, other HTTP verbs -> `writeRoles`; unannotated methods fallback to `SecurityConstant.READ_OPERATIONS` / `writeRoles`); keep `@Transactional` on the delegated `@Lazy @Service` bean.
    - Outbox event types use `EventConstant` (`ENTITY_CREATED`); `POST /api/v1/storage/upload` returns `201 Created`.
 5. **Security Baseline:**
    - Keep `app.framework.studio.enabled: false`, `demo-token-endpoint-enabled: false`, `fail-fast-weak-jwt-secret: true`, and `JWT_SECRET >= 32` UTF-8 bytes in `application.yml` / `application-prod.yml`.

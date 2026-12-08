@@ -1,4 +1,4 @@
-# 07. 通用 AI-Agent 集成工具包（`SKILL` · `RULES` · `INTRO` · `CHECKLIST` 与 `llms.txt`，`0.1.1`）
+# 07. 通用 AI-Agent 集成工具包（`SKILL` · `RULES` · `INTRO` · `CHECKLIST` 与 `llms.txt`，`0.1.2`）
 
 > **语言**: [English](../en/07_AI_AGENT_ADOPTION_KIT.md) | [Tiếng Việt](../vi/07_AI_AGENT_ADOPTION_KIT.md) | [日本語](../ja/07_AI_AGENT_ADOPTION_KIT.md) | **中文** | [全部 20 种语言](../README.md) | [完整参考手册](../../GUIDE_ZH.md) | [20 语言互动文档门户](../../index.html#ai-agent-kit)
 
@@ -6,11 +6,11 @@
 
 ## 1. 设计目标与工具包架构（`ai-agent-kit/`）
 
-**Spring-NWVMC AI-Agent Adoption Kit**（`../../../ai-agent-kit/`）为**市面上所有 AI 编程代理与大模型**提供 1:1 机器校验的权威事实（`6` 个精确 Java 包中的 `60` 个注解、`133` 项属性、`40` 个自动端点、`app.framework.*` 配置键与实测验证的 `0.1.1` 运行时护栏），助力团队一次精准落地，杜绝幻觉注解与运行时踩坑。
+**Spring-NWVMC AI-Agent Adoption Kit**（`../../../ai-agent-kit/`）为**市面上所有 AI 编程代理与大模型**提供 1:1 机器校验的权威事实（`6` 个精确 Java 包中的 `60` 个注解、`133` 项属性、`40` 个自动端点、`app.framework.*` 配置键与实测验证的 `0.1.2` 运行时护栏），助力团队一次精准落地，杜绝幻觉注解与运行时踩坑。
 
 | 文件 / 目录 | 作用说明 |
 | :--- | :--- |
-| [`ai-agent-kit/INTRO.md`](../../../ai-agent-kit/INTRO.md) | 架构总览：Maven Central `io.github.natswarchuan:spring-nwvmc:0.1.1` 与 JitPack `v0.1.1`、双目录契约（`entity/` + `controller/`）、9 个可组合能力接口、6 个注解包、6 个内置子系统 |
+| [`ai-agent-kit/INTRO.md`](../../../ai-agent-kit/INTRO.md) | 架构总览：Maven Central `io.github.natswarchuan:spring-nwvmc:0.1.2` 与 JitPack `v0.1.2`、双目录契约（`entity/` + `controller/`）、9 个可组合能力接口、6 个注解包、6 个内置子系统 |
 | [`ai-agent-kit/RULES.md`](../../../ai-agent-kit/RULES.md) | 严格防幻觉护栏，收录所有实测验证的运行时陷阱 |
 | [`ai-agent-kit/SKILL.md`](../../../ai-agent-kit/SKILL.md) | 渐进披露式 `spring-nwvmc-adoption` 技能手册（7 套落地工作流 + 15 行根因排障矩阵） |
 | [`ai-agent-kit/CHECKLIST.md`](../../../ai-agent-kit/CHECKLIST.md) | 7 阶段交付前核验闸门（前置检查 -> 领域设计 -> 运行时陷阱 -> 生产安全锁定 -> 性能 -> `mvn clean verify`） |

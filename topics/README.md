@@ -1,8 +1,8 @@
-# Spring-NWVMC (`0.1.1`) — Multilingual Topic Guides (20 Languages × 7 Topics = 140 Guides)
+# Spring-NWVMC (`0.1.2`) — Multilingual Topic Guides (20 Languages × 7 Topics = 140 Guides)
 
 > **[Interactive 20-Language Portal](../index.html)** · **[English Manual](../GUIDE_EN.md)** · **[Tiếng Việt](../GUIDE_VI.md)** · **[日本語](../GUIDE_JA.md)** · **[中文](../GUIDE_ZH.md)** · **[AI-Agent Kit](../../ai-agent-kit/README.md)** · **[`llms.txt`](../llms.txt)**
 
-Every Spring-NWVMC `0.1.1` (`io.github.natswarchuan:spring-nwvmc:0.1.1`) deep-dive topic guide is available in all **20 languages** supported by the interactive portal and Dev Studio (including RTL languages `ar`, `ur`, `fa`).
+Every Spring-NWVMC `0.1.2` (`io.github.natswarchuan:spring-nwvmc:0.1.2`) deep-dive topic guide is available in all **20 languages** supported by the interactive portal and Dev Studio (including RTL languages `ar`, `ur`, `fa`).
 
 | Code | Language | 01. Getting Started | 02. 40 REST APIs | 03. Query & GraphQL | 04. Security, Metrics & i18n | 05. 8 SPIs & Overrides | 06. 60 Annotations | 07. AI-Agent Kit |
 | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |

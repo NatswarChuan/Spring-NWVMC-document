@@ -17,12 +17,12 @@ const IDEMPOTENCY_FLOW = `sequenceDiagram
   participant Client
   participant Guard as ProxyIdempotencyGuardHelper
   participant Cache as Caffeine Cache (TTL 86400s)
-  Client->>Guard: POST /api/v1/payment-transactions (X-Idempotency-Key: k-101)
+  Client->>Guard: POST /api/v1/checkout-payments (Idempotency-Key: k-101)
   alt Missing or Blank Key
     Guard-->>Client: Bypass idempotency guard and proceed directly
   else Fresh Key (Not in Cache)
     Guard->>Cache: Record in-flight key with ttlSeconds
-    Guard-->>Client: 201 Created (PaymentTransaction persisted)
+    Guard-->>Client: 201 Created (CheckoutPayment persisted)
   else Duplicate or Concurrent Key within TTL
     Guard-->>Client: 409 Conflict (ConflictBusinessException)
   end`;
@@ -111,10 +111,10 @@ import io.github.natswarchuan.core.controller.AutoApiController;
 
 @AutoRestController
 @Idempotent(
-    headerName = HttpHeaderConstant.HEADER_X_IDEMPOTENCY_KEY,
+    headerName = HttpHeaderConstant.HEADER_IDEMPOTENCY_KEY,
     ttlSeconds = AopConstant.SECONDS_PER_DAY)
 public interface PaymentTransactionController extends AutoApiController<PaymentTransaction> {
-  // Auto-mounted at /api/v1/payment-transactions; duplicate X-Idempotency-Key returns 409 Conflict!
+  // Auto-mounted at /api/v1/payment-transactions; duplicate Idempotency-Key returns 409 Conflict!
 }`,
           },
           {
@@ -161,14 +161,14 @@ public class PaymentTransaction extends BaseAuditEntity {
 # 1st attempt -> HTTP 201 Created (generates TXN-XXXXXXXX automatically via @AutoCode)
 curl -i -X POST "http://localhost:8080/api/v1/payment-transactions" \\
   -H "Authorization: Bearer $ADMIN_TOKEN" \\
-  -H "X-Idempotency-Key: $KEY" \\
+  -H "Idempotency-Key: $KEY" \\
   -H "Content-Type: application/json" \\
   -d '{"orderCode":"ORD-B2C2B2C-DOC01","paymentMethod":"CREDIT_CARD","amount":2414.00,"currency":"USD","status":"CAPTURED","gatewayProvider":"STRIPE"}'
 
-# 2nd attempt with the SAME X-Idempotency-Key -> HTTP 409 Conflict (zero double-charge!)
+# 2nd attempt with the SAME Idempotency-Key -> HTTP 409 Conflict (zero double-charge!)
 curl -i -X POST "http://localhost:8080/api/v1/payment-transactions" \\
   -H "Authorization: Bearer $ADMIN_TOKEN" \\
-  -H "X-Idempotency-Key: $KEY" \\
+  -H "Idempotency-Key: $KEY" \\
   -H "Content-Type: application/json" \\
   -d '{"orderCode":"ORD-B2C2B2C-DOC01","paymentMethod":"CREDIT_CARD","amount":2414.00,"currency":"USD","status":"CAPTURED","gatewayProvider":"STRIPE"}'`,
           },

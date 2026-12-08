@@ -1,4 +1,4 @@
-# 07. Bộ Kit Hướng Dẫn AI-Agent (`SKILL` · `RULES` · `INTRO` · `CHECKLIST` & `llms.txt`, `0.1.1`)
+# 07. Bộ Kit Hướng Dẫn AI-Agent (`SKILL` · `RULES` · `INTRO` · `CHECKLIST` & `llms.txt`, `0.1.2`)
 
 > **Ngôn ngữ**: [English](../en/07_AI_AGENT_ADOPTION_KIT.md) | **Tiếng Việt** | [日本語](../ja/07_AI_AGENT_ADOPTION_KIT.md) | [中文](../zh/07_AI_AGENT_ADOPTION_KIT.md) | [Đủ 20 Ngôn Ngữ](../README.md) | [Cẩm Nang Đầy Đủ](../../GUIDE_VI.md) | [Cổng Tài Liệu 20 Ngôn Ngữ](../../index.html#ai-agent-kit)
 
@@ -6,11 +6,11 @@
 
 ## 1. Mục Tiêu & Kiến Trúc Bộ Kit (`ai-agent-kit/`)
 
-**Spring-NWVMC AI-Agent Adoption Kit** ([`ai-agent-kit/`](../../../ai-agent-kit/)) trang bị cho **mọi AI-Agent và mô hình LLM trên thị trường** dữ liệu đã kiểm chứng tự động 1:1 từ mã nguồn (`60` annotation trên đúng `6` package Java, `133` thuộc tính, `40` auto-endpoint, thuộc tính `app.framework.*` và toàn bộ bẫy runtime thực chiến của `0.1.1`), giúp đội ngũ áp dụng framework chính xác ngay lần đầu mà không ảo giác annotation hay vấp lỗi khởi động.
+**Spring-NWVMC AI-Agent Adoption Kit** ([`ai-agent-kit/`](../../../ai-agent-kit/)) trang bị cho **mọi AI-Agent và mô hình LLM trên thị trường** dữ liệu đã kiểm chứng tự động 1:1 từ mã nguồn (`60` annotation trên đúng `6` package Java, `133` thuộc tính, `40` auto-endpoint, thuộc tính `app.framework.*` và toàn bộ bẫy runtime thực chiến của `0.1.2`), giúp đội ngũ áp dụng framework chính xác ngay lần đầu mà không ảo giác annotation hay vấp lỗi khởi động.
 
 | Tệp / Thư mục | Vai Trò |
 | :--- | :--- |
-| [`ai-agent-kit/INTRO.md`](../../../ai-agent-kit/INTRO.md) | Định hướng kiến trúc: Maven Central `io.github.natswarchuan:spring-nwvmc:0.1.1` & JitPack `v0.1.1`, Hợp đồng 2 thư mục (`entity/` + `controller/`), 9 capability interfaces (`AutoReadApi`..`AutoAiApi`), 6 package annotation, 6 subsystem |
+| [`ai-agent-kit/INTRO.md`](../../../ai-agent-kit/INTRO.md) | Định hướng kiến trúc: Maven Central `io.github.natswarchuan:spring-nwvmc:0.1.2` & JitPack `v0.1.2`, Hợp đồng 2 thư mục (`entity/` + `controller/`), 9 capability interfaces (`AutoReadApi`..`AutoAiApi`), 6 package annotation, 6 subsystem |
 | [`ai-agent-kit/RULES.md`](../../../ai-agent-kit/RULES.md) | Luật sắt chống ảo giác khóa chặt toàn bộ bẫy runtime thực chiến |
 | [`ai-agent-kit/SKILL.md`](../../../ai-agent-kit/SKILL.md) | Kỹ năng `spring-nwvmc-adoption` gồm 7 workflow thực thi từng bước + bảng chẩn đoán nguyên nhân gốc cho 15 lỗi phổ biến |
 | [`ai-agent-kit/CHECKLIST.md`](../../../ai-agent-kit/CHECKLIST.md) | Cổng soát xét 7 giai đoạn (Pre-Flight -> Thiết kế -> Bẫy Runtime -> Khóa Bảo Mật Production -> Hiệu năng -> `mvn clean verify`) |

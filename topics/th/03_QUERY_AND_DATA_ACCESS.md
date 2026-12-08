@@ -1,4 +1,4 @@
-# 03. 13 ตัวดำเนินการกรองไดนามิก, Query Guardrails, Keyset O(1) และ GraphQL SDL (`0.1.1`)
+# 03. 13 ตัวดำเนินการกรองไดนามิก, Query Guardrails, Keyset O(1) และ GraphQL SDL (`0.1.2`)
 
 > **ภาษา**: **ไทย** | [English](../en/03_QUERY_AND_DATA_ACCESS.md) | [Tiếng Việt](../vi/03_QUERY_AND_DATA_ACCESS.md) | [日本語](../ja/03_QUERY_AND_DATA_ACCESS.md) | [中文](../zh/03_QUERY_AND_DATA_ACCESS.md) | [ครบทั้ง 20 ภาษา](../README.md) | [คู่มือฉบับสมบูรณ์ (EN)](../../GUIDE_EN.md) | [พอร์ทัลเอกสารแบบโต้ตอบ 20 ภาษา](../../index.html#query-operators)
 

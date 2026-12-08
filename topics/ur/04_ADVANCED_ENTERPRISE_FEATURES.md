@@ -1,4 +1,4 @@
-# 04. سیکیورٹی، ملٹی کلاؤڈ اسٹوریج، `@ServiceOverride`، میٹرکس اور 20-زبان i18n (`0.1.1`)
+# 04. سیکیورٹی، ملٹی کلاؤڈ اسٹوریج، `@ServiceOverride`، میٹرکس اور 20-زبان i18n (`0.1.2`)
 
 > **زبانیں**: **اردو** | [English](../en/04_ADVANCED_ENTERPRISE_FEATURES.md) | [Tiếng Việt](../vi/04_ADVANCED_ENTERPRISE_FEATURES.md) | [日本語](../ja/04_ADVANCED_ENTERPRISE_FEATURES.md) | [中文](../zh/04_ADVANCED_ENTERPRISE_FEATURES.md) | [تمام 20 زبانیں](../README.md) | [مکمل دستی کتابچہ (EN)](../../GUIDE_EN.md) | [20-زبان انٹرایکٹو پورٹل](../../index.html#security-rbac)
 

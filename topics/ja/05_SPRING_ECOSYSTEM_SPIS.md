@@ -1,4 +1,4 @@
-# 05. 8 つの SPI Customizer インターフェース、`@CustomEndpoint` および `@ServiceOverride`（`0.1.1`）
+# 05. 8 つの SPI Customizer インターフェース、`@CustomEndpoint` および `@ServiceOverride`（`0.1.2`）
 
 > **言語**: [English](../en/05_SPRING_ECOSYSTEM_SPIS.md) | [Tiếng Việt](../vi/05_SPRING_ECOSYSTEM_SPIS.md) | **日本語** | [中文](../zh/05_SPRING_ECOSYSTEM_SPIS.md) | [全 20 言語一覧](../README.md) | [完全リファレンスマニュアル](../../GUIDE_JA.md) | [20言語インタラクティブポータル](../../index.html#customizers)
 
@@ -22,7 +22,7 @@
 `7` コアテレメトリグループ（`CustomizerGroupConstant`）の有効 Bean は `GET /api/v1/system/customizers` で確認できます（`StorageCustomizer` は `StorageCustomizerRegistryHelper` で独立管理）。
 
 
-> **実行時インターセプターとメタデータ／テレメトリフックの違い（`0.1.1`）：** `SecurityIdentityCustomizer` は毎リクエスト時に `SecurityFilterChainBridge` と `SecurityAuthorityDecisionHelper` から実行されます。残り `7` 種は `GET /api/v1/system/customizers` および `StorageCustomizerRegistryHelper` 向けのメタデータ・テレメトリ登録フックです。
+> **実行時インターセプターとメタデータ／テレメトリフックの違い（`0.1.2`）：** `SecurityIdentityCustomizer` は毎リクエスト時に `SecurityFilterChainBridge` と `SecurityAuthorityDecisionHelper` から実行されます。残り `7` 種は `GET /api/v1/system/customizers` および `StorageCustomizerRegistryHelper` 向けのメタデータ・テレメトリ登録フックです。
 
 ---
 

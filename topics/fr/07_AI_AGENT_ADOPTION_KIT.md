@@ -1,4 +1,4 @@
-# 07. Kit Universel d’Adoption pour Agents IA (`SKILL` · `RULES` · `INTRO` · `CHECKLIST` & `llms.txt`, `0.1.1`)
+# 07. Kit Universel d’Adoption pour Agents IA (`SKILL` · `RULES` · `INTRO` · `CHECKLIST` & `llms.txt`, `0.1.2`)
 
 > **Langues**: **Français** | [English](../en/07_AI_AGENT_ADOPTION_KIT.md) | [Tiếng Việt](../vi/07_AI_AGENT_ADOPTION_KIT.md) | [日本語](../ja/07_AI_AGENT_ADOPTION_KIT.md) | [中文](../zh/07_AI_AGENT_ADOPTION_KIT.md) | [Les 20 Langues](../README.md) | [Manuel Complet (EN)](../../GUIDE_EN.md) | [Portail Interactif (20 Langues)](../../index.html#ai-agent-kit)
 
@@ -6,11 +6,11 @@
 
 ## 1. Objectif et Architecture du Kit (`ai-agent-kit/`)
 
-Le **Spring-NWVMC AI-Agent Adoption Kit** ([`ai-agent-kit/`](../../../ai-agent-kit/)) fournit à **tous les agents de code IA et LLM du marché** des spécifications vérifiées automatiquement 1:1 depuis le code source (`60` annotations dans `6` packages Java exacts, `133` attributs, `40` endpoints automatiques, clés `app.framework.*` et garde-fous runtime vérifiés en `0.1.1`) afin d’intégrer Spring-NWVMC avec justesse dès le premier essai, sans hallucinations.
+Le **Spring-NWVMC AI-Agent Adoption Kit** ([`ai-agent-kit/`](../../../ai-agent-kit/)) fournit à **tous les agents de code IA et LLM du marché** des spécifications vérifiées automatiquement 1:1 depuis le code source (`60` annotations dans `6` packages Java exacts, `133` attributs, `40` endpoints automatiques, clés `app.framework.*` et garde-fous runtime vérifiés en `0.1.2`) afin d’intégrer Spring-NWVMC avec justesse dès le premier essai, sans hallucinations.
 
 | Fichier / Dossier | Rôle |
 | :--- | :--- |
-| [`ai-agent-kit/INTRO.md`](../../../ai-agent-kit/INTRO.md) | Vue d’ensemble architecturale : Maven Central `io.github.natswarchuan:spring-nwvmc:0.1.1` & JitPack `v0.1.1`, contrat 2 répertoires (`entity/` + `controller/`), 9 interfaces composables, 6 packages d’annotations et 6 sous-systèmes intégrés |
+| [`ai-agent-kit/INTRO.md`](../../../ai-agent-kit/INTRO.md) | Vue d’ensemble architecturale : Maven Central `io.github.natswarchuan:spring-nwvmc:0.1.2` & JitPack `v0.1.2`, contrat 2 répertoires (`entity/` + `controller/`), 9 interfaces composables, 6 packages d’annotations et 6 sous-systèmes intégrés |
 | [`ai-agent-kit/RULES.md`](../../../ai-agent-kit/RULES.md) | Garde-fous stricts anti-hallucination encodant chaque piège d’exécution vérifié |
 | [`ai-agent-kit/SKILL.md`](../../../ai-agent-kit/SKILL.md) | Skill progressive `spring-nwvmc-adoption` avec 7 workflows étape par étape et matrice de dépannage à 15 causes racines |
 | [`ai-agent-kit/CHECKLIST.md`](../../../ai-agent-kit/CHECKLIST.md) | Porte de validation en 7 phases avant livraison (Pré-vol -> Conception -> Pièges Runtime -> Verrouillage Production -> Performance -> `mvn clean verify`) |

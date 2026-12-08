@@ -1,4 +1,4 @@
-# 01. Getting Started, Two-Directory Contract & Fail-Fast Diagnostics (`0.1.1`)
+# 01. Getting Started, Two-Directory Contract & Fail-Fast Diagnostics (`0.1.2`)
 
 > **Languages**: **English** | [Tiếng Việt](../vi/01_GETTING_STARTED.md) | [日本語](../ja/01_GETTING_STARTED.md) | [中文](../zh/01_GETTING_STARTED.md) | [All 20 Languages](../README.md) | [Complete Manual](../../GUIDE_EN.md) | [20-Language Interactive Portal](../../index.html#quickstart)
 
@@ -6,7 +6,7 @@
 
 ## 1. Strict Two-Directory Domain Contract (`entity/` & `controller/`)
 
-Applications built with **`io.github.natswarchuan:spring-nwvmc:0.1.1`** organize business domains into two directories:
+Applications built with **`io.github.natswarchuan:spring-nwvmc:0.1.2`** organize business domains into two directories:
 
 1. `entity/`: JPA domain entities extending `BaseAuditEntity` (built-in UUIDv7 PK and `@Version` optimistic locking), carrying Bean Validation constraints (`jakarta.validation.constraints.*`), B-Tree indexes, and declarative annotations (`@EntitySecurity`, `@FieldSecurity`, `@StateMachine`, `@AutoCode`, `@AutoSlug`, `@UniqueField`, `@ComputedField`, `@AuditTrail`, `@MultiTenant`).
 2. `controller/`: Marker interfaces annotated with `@AutoRestController` extending `AutoApiController<E>` or composable subsets such as `AutoReadApi<E>` (also supporting standard Spring MVC `@RequestBody`/`@RequestParam`/`@PathVariable`).
@@ -26,7 +26,7 @@ Domain workflows beyond generic CRUD live in `Service` interfaces and independen
   <dependency>
     <groupId>io.github.natswarchuan</groupId>
     <artifactId>spring-nwvmc</artifactId>
-    <version>0.1.1</version>
+    <version>0.1.2</version>
   </dependency>
 </dependencies>
 
@@ -46,7 +46,7 @@ Domain workflows beyond generic CRUD live in `Service` interfaces and independen
 ```kotlin
 // Gradle (Kotlin DSL — build.gradle.kts)
 dependencies {
-    implementation("io.github.natswarchuan:spring-nwvmc:0.1.1")
+    implementation("io.github.natswarchuan:spring-nwvmc:0.1.2")
 }
 tasks.withType<JavaCompile> {
     options.compilerArgs.add("-parameters")
@@ -67,7 +67,7 @@ For direct GitHub builds via [JitPack](https://jitpack.io):
   <dependency>
     <groupId>com.github.NatswarChuan</groupId>
     <artifactId>Spring-NWVMC</artifactId>
-    <version>v0.1.1</version>
+    <version>v0.1.2</version>
   </dependency>
 </dependencies>
 ```

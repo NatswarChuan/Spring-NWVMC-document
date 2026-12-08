@@ -1,8 +1,8 @@
-# 06. Complete Specification of All 60 Declarative Annotations (`0.1.1`)
+# 06. Complete Specification of All 60 Declarative Annotations (`0.1.2`)
 
 > **Languages**: **English** | [Tiếng Việt](../vi/06_DECLARATIVE_ANNOTATIONS.md) | [日本語](../ja/06_DECLARATIVE_ANNOTATIONS.md) | [中文](../zh/06_DECLARATIVE_ANNOTATIONS.md) | [All 20 Languages](../README.md) | [Complete Manual](../../GUIDE_EN.md) | [20-Language Interactive Portal](../../index.html#annotations)
 
-Exhaustive technical reference for all **60 Declarative Annotations** in `io.github.natswarchuan:spring-nwvmc:0.1.1`, extracted verbatim from Java `@interface` declarations: exact package, `@Target`, **every attribute**, Java type, resolved default value, required vs. optional flag, **how to use**, **when to use**, **when NOT to use & common pitfalls**, and verified Java code snippets.
+Exhaustive technical reference for all **60 Declarative Annotations** in `io.github.natswarchuan:spring-nwvmc:0.1.2`, extracted verbatim from Java `@interface` declarations: exact package, `@Target`, **every attribute**, Java type, resolved default value, required vs. optional flag, **how to use**, **when to use**, **when NOT to use & common pitfalls**, and verified Java code snippets.
 
 ## Quick Matrix Index (60 Annotations)
 
@@ -135,7 +135,7 @@ ApiResponse<Map<String, String>> getTaxonomyEscapeHatchStats();
 - **Runtime Behavior**: Invokes delegateBean.delegateMethod through cached MethodHandle lookup with full validation and transaction wrapping.
 - **How to Use**: Combine with `@AutoPost`/`@AutoGet` or specify `httpMethod`/`path` on a controller method and point `delegateBean` + `delegateMethod` to a custom Spring bean helper.
 - **When to Use**: Use for rich domain actions such as checkout, refund, order cancellation, report generation, or multi-entity transactions within an entity controller.
-- **When NOT to Use & Pitfalls**: In `0.1.1`, `@CustomEndpoint` executes inside `invokeProtectedOperation` (`@EntitySecurity` resolves by HTTP verb first via `ControllerOperationVerbUtil` — `GET`/`HEAD` use `readRoles`, `DELETE` uses `deleteRoles`, other HTTP verbs use `writeRoles`; only unannotated methods fallback to `READ_OPERATIONS`/`writeRoles` — plus `@RateLimit`, `@Idempotent`, and field masking), while transaction boundaries belong on the target `@Lazy @Service` bean; use `@BusinessAction` for simple state transitions.
+- **When NOT to Use & Pitfalls**: In `0.1.2`, `@CustomEndpoint` executes inside `invokeProtectedOperation` (`@EntitySecurity` resolves by HTTP verb first via `ControllerOperationVerbUtil` — `GET`/`HEAD` use `readRoles`, `DELETE` uses `deleteRoles`, other HTTP verbs use `writeRoles`; only unannotated methods fallback to `READ_OPERATIONS`/`writeRoles` — plus `@RateLimit`, `@Idempotent`, and field masking), while transaction boundaries belong on the target `@Lazy @Service` bean; use `@BusinessAction` for simple state transitions.
 
 | Attribute | Java Type | Default Value | Required | Accepted Values & Example | Description & Runtime Caveats |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -266,7 +266,7 @@ ApiResponse<Void> deleteById(@AutoVariable("id") UUID id);
 - **Runtime Behavior**: Extracted via DynamicQueryParameterParserHelper with QueryGuardrailEnforcerUtil validation.
 - **How to Use**: Place `@AutoParam("page")` or `@AutoParam(name = "status", required = false, defaultValue = "ACTIVE")` on method parameters in controller interfaces.
 - **When to Use**: Use when keeping controller interfaces 100% Pure Java (zero `org.springframework.web.*` imports) while binding HTTP query parameters.
-- **When NOT to Use & Pitfalls**: Never use `@AutoParam` for URI path placeholders (`{id}` -> `@AutoVariable`) or JSON request bodies (`@AutoBody`). Note: `v0.1.1` also supports standard Spring `@RequestParam` on controller interfaces if preferred.
+- **When NOT to Use & Pitfalls**: Never use `@AutoParam` for URI path placeholders (`{id}` -> `@AutoVariable`) or JSON request bodies (`@AutoBody`). Note: `v0.1.2` also supports standard Spring `@RequestParam` on controller interfaces if preferred.
 
 | Attribute | Java Type | Default Value | Required | Accepted Values & Example | Description & Runtime Caveats |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -287,7 +287,7 @@ ApiResponse<PageResponse<E>> getPage(@AutoParam(name = "page", required = false)
 - **Runtime Behavior**: Parsed into typed Java UUID/String values from MVC path templates.
 - **How to Use**: Annotate path identifier parameters like `findById(@AutoVariable("id") UUID id)` inside Pure Java controller interfaces.
 - **When to Use**: Use whenever extracting `{id}`, `{slug}`, or `{code}` from URI templates in Pure Java interfaces.
-- **When NOT to Use & Pitfalls**: Do NOT use for `?query=` parameters (`@AutoParam`) or HTTP JSON bodies (`@AutoBody`). Note: `v0.1.1` also accepts standard `@PathVariable`.
+- **When NOT to Use & Pitfalls**: Do NOT use for `?query=` parameters (`@AutoParam`) or HTTP JSON bodies (`@AutoBody`). Note: `v0.1.2` also accepts standard `@PathVariable`.
 
 | Attribute | Java Type | Default Value | Required | Accepted Values & Example | Description & Runtime Caveats |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -1096,11 +1096,11 @@ private String effect; // ALLOW or DENY
 - **Runtime Behavior**: Enforced by IdempotencyAspect + ProxyIdempotencyGuardHelper with Caffeine TTL in-flight locking (throws ConflictBusinessException HTTP 409). Null/blank keys pass through; IdempotencyManagerHelper offers optional SHA-256 helpers.
 - **How to Use**: Place `@Idempotent` on `@AutoRestController` methods/interfaces (`ProxyIdempotencyGuardHelper`) or non-final Spring `@Service` methods (`IdempotencyAspect` + atomic `IdempotencyStoreProvider`). Failures release the key so clients can safely retry.
 - **When to Use**: Use for checkout/payment capture, wallet transfers, webhook ingestion, and POST mutations vulnerable to mobile/network double-taps.
-- **When NOT to Use & Pitfalls**: Do NOT place on GET reads or `@CustomEndpoint` methods without putting it inside the Spring bean service method where Spring AOP intercepts, and supply Redis `IdempotencyStoreProvider` for multi-pod deployments.
+- **When NOT to Use & Pitfalls**: Do NOT place on read-only GET endpoints; place on controller interface methods (covering CRUD, `@CustomEndpoint`, and `@ServiceOverride` via `ProxyIdempotencyGuardHelper`) or non-final Spring `@Service` beans (`IdempotencyAspect`), and supply a Redis/JDBC `IdempotencyStoreProvider` for multi-pod deployments.
 
 | Attribute | Java Type | Default Value | Required | Accepted Values & Example | Description & Runtime Caveats |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `headerName` | `String` | `"X-Idempotency-Key"` | No (Optional) | Valid HTTP header name (case-insensitive on wire, e.g., `"X-Idempotency-Key"`).<br/>`@Idempotent(headerName = "Idempotency-Key", ttlSeconds = 600L)` | HTTP header carrying client-generated idempotency key; requests omitting or sending blank keys bypass deduplication.<br/>*Caveat:* Clients must send a unique UUIDv7 per logical mutation attempt and reuse the exact same header on network retries; expose this header in CORS `allowedHeaders`. |
+| `headerName` | `String` | `"X-Idempotency-Key"` | No (Optional) | Valid HTTP header name (case-insensitive on wire, e.g., `"X-Idempotency-Key"`).<br/>`@Idempotent(headerName = "Idempotency-Key", ttlSeconds = 600L)` | HTTP header carrying client-generated idempotency key; accepts both standard `"Idempotency-Key"` and `"X-Idempotency-Key"` seamlessly (conflicting values across both headers fail with `400 Bad Request` via `InvalidParameterException`; missing/blank headers bypass deduplication).<br/>*Caveat:* Clients must send a unique UUIDv7 per logical mutation attempt and reuse the exact same header on network retries; expose this header in CORS `allowedHeaders`. |
 | `ttlSeconds` | `long` | `300L` | No (Optional) | Positive number (`>= 1`) in seconds; e.g., `300L`.<br/>`@Idempotent(ttlSeconds = 900L)` | Deduplication window in seconds during which re-submitting the same non-blank key throws HTTP 409 Conflict (default 300L = 5m).<br/>*Caveat:* Retention window for cached responses in Redis/in-memory store; set `300L–86400L` depending on client retry horizons (e.g., 24h for payment webhooks). |
 
 ```java
@@ -1204,7 +1204,7 @@ private String effect; // ALLOW or DENY
 | Attribute | Java Type | Default Value | Required | Accepted Values & Example | Description & Runtime Caveats |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | `value` | `String[]` | `{}` | No (Optional) | Array of zero or more valid tokens: `{"productCatalog"}` (Caffeine/Redis cache region names).<br/>`@AutoCacheable(value = {"productCatalog"}, key = "#id")` | Target logical cache names managed by Caffeine L1 or Redis L2 depending on app.framework.cache.type.<br/>*Caveat:* Cache region names must match your configured Caffeine/Redis regions; pair every write/delete mutation with matching `@AutoCacheEvict(value = ...)` to avoid stale reads. |
-| `key` | `String` | `""` | No (Optional) | SpEL expression referencing method arguments (e.g., `"'product:' + #id"`) or empty `""` to auto-generate key.<br/>`@AutoCacheable(value = {"products"}, key = "'sku:' + #skuCode")` | SpEL key expression (v0.1.1 AutoCacheAspect safely resolves EntityName:id deterministically without failing on Class property access).<br/>*Caveat:* In multi-tenant apps, always include `#tenantId` or current tenant context in the cache key to prevent cross-tenant cache poisoning. |
+| `key` | `String` | `""` | No (Optional) | SpEL expression referencing method arguments (e.g., `"'product:' + #id"`) or empty `""` to auto-generate key.<br/>`@AutoCacheable(value = {"products"}, key = "'sku:' + #skuCode")` | SpEL key expression (v0.1.2 AutoCacheAspect safely resolves EntityName:id deterministically without failing on Class property access).<br/>*Caveat:* In multi-tenant apps, always include `#tenantId` or current tenant context in the cache key to prevent cross-tenant cache poisoning. |
 
 ```java
 @AutoCacheable(value = {"products"}, key = "#id")
@@ -1224,7 +1224,7 @@ private String effect; // ALLOW or DENY
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | `value` | `String[]` | `{}` | No (Optional) | Array of zero or more valid tokens: `{"productCatalog"}` (target cache region names to evict).<br/>`@AutoCacheEvict(value = {"productCatalog"}, key = "#id")` | Target cache names to evict upon method completion.<br/>*Caveat:* Validated eagerly during application bootstrap; misspelled names or invalid `value` values fail fast before serving traffic. |
 | `key` | `String` | `""` | No (Optional) | SpEL expression referencing method arguments (e.g., `"'product:' + #id"`) or empty `""` to auto-generate key.<br/>`@AutoCacheEvict(value = {"products"}, key = "#id", allEntries = false)` | SpEL key expression selecting the single mutated entity cache entry (e.g. EntityName:id).<br/>*Caveat:* Must evaluate to the exact same key format as `@AutoCacheable.key`; ignored when `allEntries = true`. |
-| `allEntries` | `boolean` | `false` | No (Optional) | `true` (clear every key in target cache region) or `false` (evict only the single entry resolved by key).<br/>`@AutoCacheEvict(value = {"productCatalog"}, allEntries = true)` | When true, clears matching entity-scoped keys (v0.1.1 safely scopes eviction to the entity prefix instead of wiping unrelated entities).<br/>*Caveat:* Clearing entire regions under heavy traffic can trigger a cache stampede (thundering herd) against the database; prefer targeted `key` eviction whenever possible. |
+| `allEntries` | `boolean` | `false` | No (Optional) | `true` (clear every key in target cache region) or `false` (evict only the single entry resolved by key).<br/>`@AutoCacheEvict(value = {"productCatalog"}, allEntries = true)` | When true, clears matching entity-scoped keys (v0.1.2 safely scopes eviction to the entity prefix instead of wiping unrelated entities).<br/>*Caveat:* Clearing entire regions under heavy traffic can trigger a cache stampede (thundering herd) against the database; prefer targeted `key` eviction whenever possible. |
 
 ```java
 @AutoCacheEvict(value = {"entityById"}, key = "#id", allEntries = false)

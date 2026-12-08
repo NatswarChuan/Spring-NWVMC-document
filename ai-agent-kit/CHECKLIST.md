@@ -1,4 +1,4 @@
-# Spring-NWVMC (`0.1.1`) — SDD, TDD & Zero-Defect Verification Checklist
+# Spring-NWVMC (`0.1.2`) — SDD, TDD & Zero-Defect Verification Checklist
 
 > **For AI Agents:** Execute every applicable section below as a hard gate before reporting a task complete.
 > **For Developers:** Use this checklist during spec sign-off, PR review, and production go-live.
@@ -19,7 +19,7 @@
 
 - [ ] **JDK 21 LTS Active:** `java -version` reports Java 21+; `pom.xml` sets `<java.version>21</java.version>` and `<maven.compiler.release>21</maven.compiler.release>`.
 - [ ] **Compiler `-parameters` Enabled:** `maven-compiler-plugin` configures `<parameters>true</parameters>` (required for SpEL `#paramName` in `@DistributedLock` / `@AutoCacheable` and Spring MVC param binding).
-- [ ] **Exact `0.1.1` Dependency:** `io.github.natswarchuan:spring-nwvmc:0.1.1` (Maven Central primary, standalone BOM `3.3.5`; add `spring-boot-starter-websocket` explicitly if using STOMP) or optional JitPack mirror `com.github.NatswarChuan:Spring-NWVMC:v0.1.1` added cleanly.
+- [ ] **Exact `0.1.2` Dependency:** `io.github.natswarchuan:spring-nwvmc:0.1.2` (Maven Central primary, standalone BOM `3.3.5`; add `spring-boot-starter-websocket` or `springdoc-openapi-starter-webmvc-ui` `2.6.0`/`2.8.9+` explicitly if using STOMP or Swagger UI) or optional JitPack mirror `com.github.NatswarChuan:Spring-NWVMC:v0.1.2` added cleanly.
 - [ ] **Virtual Threads & JPA Safe Defaults:** `spring.threads.virtual.enabled: true` and `spring.jpa.open-in-view: false` configured in `application.yml`.
 - [ ] **Query Guardrails Configured:** `app.framework.query-guardrails` sets `max-join-depth` (`<= 3`), `max-filter-criteria` (`<= 25`), `max-page-size` (`<= 200`), `max-unpaged-fetch-limit` (`<= 5000`).
 
@@ -46,9 +46,10 @@
 - [ ] **Transition Calls Use Query Param:** HTTP requests call `POST /api/v1/{entity}/{id}/transition?targetState=NEXT_STATE`, NOT JSON body.
 - [ ] **Filter Operators Use Dot Syntax:** Queries use `field.gte=`, `field.like=`, `field.in=`, NEVER `field__gte=`.
 - [ ] **`ObjectProvider<T>` Used for Framework `@AutoComponent` Helpers:** Any consumer `@Component` injecting `DynamicEntityAiMetadataProviderHelper`, `AiNaturalLanguageQueryParserHelper`, `ThirdPartyRestClientHelper`, or `WebhookDispatcherHelper` uses `ObjectProvider<T>`.
-- [ ] **AOP `@Service` Beans Are Non-Final, `@Lazy`, AND Lazily Injected:** Every `@Service` using `@DistributedLock`, `@AutoCacheable`, `@AutoCacheEvict`, or `@TargetDataSource` is non-final and annotated with `@Lazy`, AND every `@Component` injecting it uses `ObjectProvider<MyService>` or `@Lazy` on the injected parameter (`0.1.1` orders aspects strictly after `ExposeInvocationInterceptor` and supports method-level and class-level `@TargetDataSource` natively).
+- [ ] **AOP `@Service` Beans Are Non-Final, `@Lazy`, AND Lazily Injected:** Every `@Service` using `@DistributedLock`, `@AutoCacheable`, `@AutoCacheEvict`, or `@TargetDataSource` is non-final and annotated with `@Lazy`, AND every `@Component` injecting it uses `ObjectProvider<MyService>` or `@Lazy` on the injected parameter (`0.1.2` orders aspects strictly after `ExposeInvocationInterceptor` and supports method-level and class-level `@TargetDataSource` natively).
 - [ ] **No `@Transactional` on `public final class` Helpers:** Keep `@Transactional` strictly on non-final `@Lazy @Service` classes to prevent CGLIB `AopConfigException` on boot.
-- [ ] **`@Idempotent` Header Constant Verified:** Uses `HttpHeaderConstant.HEADER_X_IDEMPOTENCY_KEY` (or `AopConstant.HEADER_IDEMPOTENCY_KEY`) for `"X-Idempotency-Key"` — NEVER `HttpHeaderConstant.HEADER_IDEMPOTENCY_KEY` (`"Idempotency-Key"`), which silently skips deduplication!
+- [ ] **`@Idempotent` Header Constant Verified:** Prefer standard `HttpHeaderConstant.HEADER_IDEMPOTENCY_KEY` (`"Idempotency-Key"`); `HttpHeaderConstant.HEADER_X_IDEMPOTENCY_KEY` (`"X-Idempotency-Key"`) is also accepted as an alias — NEVER send conflicting values across both headers simultaneously. Optional `@AutoParam` query parameters must explicitly set `required = false`.
+- [ ] **Dynamic `@AutoCacheable` Regions Ready (`0.1.2`):** `CacheEngineFactoryHelper` uses zero-arg dynamic `CaffeineCacheManager` and `ConcurrentMapCacheManager` constructors so custom cache region names work automatically without pre-registration.
 - [ ] **Auth Token & `JwtTokenService` Verified:** Dev curl scripts use `POST /api/v1/auth/token?username=admin&role=ROLE_ADMIN` (NOT `GET /system/studio/demo-token`); tests call `jwtTokenService.generateToken(username, userId, roles)` (`username` first!).
 - [ ] **Outbox Event Names Accurate:** Tests and dispatchers match `EventConstant` (`ENTITY_CREATED`, `ENTITY_UPDATED`, `ENTITY_DELETED`, `ENTITY_STATE_CHANGED`).
 - [ ] **Storage Upload Expects `201 Created`:** Upload clients/tests expect HTTP `201 Created` with `data.fileId`.
@@ -61,7 +62,7 @@
 - [ ] **Field Masking Verified:** Sensitive fields carry `@FieldSecurity(viewRoles = ..., nullifyInsteadOfMask = true)` or `maskPattern = "******"`.
 - [ ] **Multi-Tenant Auth Boundary Verified (if applicable):** `@MultiTenant` entities reject missing `X-Tenant-ID` (`403`), override spoofed body `tenantId`, block cross-tenant IDOR (`403`), AND a `SecurityIdentityCustomizer` / upstream auth filter verifies the caller's signed JWT `tenantId` claim / DB membership matches `X-Tenant-ID`.
 - [ ] **DB-RBAC Marker Uniqueness:** No duplicate single-valued markers (`@RoleCode`, `@PermissionCode`, `@UserRoleSubject`, `@PolicyEffect`, etc.) on any entity.
-- [ ] **Production `application.yml` / `application-prod.yml` Locked Down:**
+- [ ] **Production `application.yml` / `application-prod.yml` Locked Down (`0.1.2`):**
   - `app.framework.studio.enabled: false`
   - `app.framework.studio.demo-token-endpoint-enabled: false`
   - `app.framework.studio.show-i18n-diagnostics: false`
@@ -69,6 +70,13 @@
   - `app.framework.security.fail-fast-weak-jwt-secret: true`
   - `app.framework.security.default-deny-unannotated-entities: true`
   - `app.framework.security.require-authenticated-api-paths: true` (allowlist only intentionally public read-only paths via `SecurityIdentityCustomizer`)
+  - `app.framework.security.require-jwt-tenant-claim: true`
+  - `app.framework.security.trust-forwarded-headers: false`
+  - `app.framework.security.database-rbac-stale-grace-seconds: 300`
+  - `app.framework.security.graphql-introspection-enabled: false`
+  - `app.framework.security.graphql-max-query-depth: 6`
+  - `app.framework.security.graphql-max-query-complexity: 128`
+  - `app.framework.security.websocket-allowed-origin-patterns` restricted to approved origins (no wildcard `*`)
   - `app.framework.security.jwt-secret: ${JWT_SECRET}` (`>= 32` UTF-8 bytes for HS256 / `>= 64` bytes for HS512; shared across pods; never hardcoded in Git)
   - `springdoc.api-docs.enabled: false` and `springdoc.swagger-ui.enabled: false`; restrict CORS origins via `SecurityIdentityCustomizer`; disable `storage.enabled: false` and `ai.enabled: false` unless explicitly authorized; use `ddl-auto: validate` + Flyway/Liquibase (NEVER `ddl-auto: update` in prod).
 - [ ] **Dev Studio Isolated:** `enabled: true`, `demo-token-endpoint-enabled: true`, and H2 `ddl-auto: update` exist ONLY in `application-dev.yml`.

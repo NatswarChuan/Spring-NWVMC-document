@@ -1,4 +1,4 @@
-# 04. Bezpieczeństwo, pamięć Multi-Cloud, `@ServiceOverride`, metryki i i18n w 20 językach (`0.1.1`)
+# 04. Bezpieczeństwo, pamięć Multi-Cloud, `@ServiceOverride`, metryki i i18n w 20 językach (`0.1.2`)
 
 > **Języki**: **Polski** | [English](../en/04_ADVANCED_ENTERPRISE_FEATURES.md) | [Tiếng Việt](../vi/04_ADVANCED_ENTERPRISE_FEATURES.md) | [日本語](../ja/04_ADVANCED_ENTERPRISE_FEATURES.md) | [中文](../zh/04_ADVANCED_ENTERPRISE_FEATURES.md) | [Wszystkie 20 języków](../README.md) | [Pełny podręcznik (EN)](../../GUIDE_EN.md) | [Interaktywny portal (20 języków)](../../index.html#security-rbac)
 

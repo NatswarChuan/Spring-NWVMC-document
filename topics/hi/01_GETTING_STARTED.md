@@ -1,4 +1,4 @@
-# 01. त्वरित आरंभ, दो-डायरेक्टरी अनुबंध और Fail-Fast स्टार्टअप निदान (`0.1.1`)
+# 01. त्वरित आरंभ, दो-डायरेक्टरी अनुबंध और Fail-Fast स्टार्टअप निदान (`0.1.2`)
 
 > **भाषाएँ**: **हिन्दी** | [English](../en/01_GETTING_STARTED.md) | [Tiếng Việt](../vi/01_GETTING_STARTED.md) | [日本語](../ja/01_GETTING_STARTED.md) | [中文](../zh/01_GETTING_STARTED.md) | [सभी 20 भाषाएँ](../README.md) | [संपूर्ण मैनुअल (EN)](../../GUIDE_EN.md) | [20-भाषा इंटरैक्टिव पोर्टल](../../index.html#quickstart)
 
@@ -6,7 +6,7 @@
 
 ## 1. सख्त दो-डायरेक्टरी डोमेन अनुबंध (`entity/` और `controller/`)
 
-**`io.github.natswarchuan:spring-nwvmc:0.1.1`** के साथ निर्मित Spring Boot एप्लिकेशन व्यवसाय डोमेन को केवल दो डायरेक्टरी में व्यवस्थित करते हैं:
+**`io.github.natswarchuan:spring-nwvmc:0.1.2`** के साथ निर्मित Spring Boot एप्लिकेशन व्यवसाय डोमेन को केवल दो डायरेक्टरी में व्यवस्थित करते हैं:
 
 1. `entity/`: `BaseAuditEntity` (अंतर्निहित UUIDv7 प्राइमरी की और `@Version` ऑप्टिमिस्टिक लॉकिंग) को विस्तृत करने वाली JPA एंटिटी, जिनमें Bean Validation (`jakarta.validation.constraints.*`), B-Tree इंडेक्स और डिक्लेरेटिव एनोटेशन (`@EntitySecurity`, `@FieldSecurity`, `@StateMachine`, `@AutoCode`, `@AutoSlug`, `@UniqueField`, `@ComputedField`, `@AuditTrail`, `@MultiTenant`) होते हैं।
 2. `controller/`: `@AutoRestController` से चिह्नित मार्कर इंटरफ़ेस जो `AutoApiController<E>` या `AutoReadApi<E>` जैसे संयोज्य उप-इंटरफ़ेस का विस्तार करते हैं (मानक Spring MVC `@RequestBody`/`@RequestParam`/`@PathVariable` भी समर्थित हैं)।
@@ -26,7 +26,7 @@
   <dependency>
     <groupId>io.github.natswarchuan</groupId>
     <artifactId>spring-nwvmc</artifactId>
-    <version>0.1.1</version>
+    <version>0.1.2</version>
   </dependency>
 </dependencies>
 
@@ -46,7 +46,7 @@
 ```kotlin
 // Gradle (Kotlin DSL — build.gradle.kts)
 dependencies {
-    implementation("io.github.natswarchuan:spring-nwvmc:0.1.1")
+    implementation("io.github.natswarchuan:spring-nwvmc:0.1.2")
 }
 tasks.withType<JavaCompile> {
     options.compilerArgs.add("-parameters")
@@ -67,7 +67,7 @@ tasks.withType<JavaCompile> {
   <dependency>
     <groupId>com.github.NatswarChuan</groupId>
     <artifactId>Spring-NWVMC</artifactId>
-    <version>v0.1.1</version>
+    <version>v0.1.2</version>
   </dependency>
 </dependencies>
 ```

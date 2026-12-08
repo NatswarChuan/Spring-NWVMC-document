@@ -1,8 +1,8 @@
-# 06. Đặc Tả Toàn Diện 60 Declarative Annotations (`0.1.1`)
+# 06. Đặc Tả Toàn Diện 60 Declarative Annotations (`0.1.2`)
 
 > **Ngôn ngữ**: [English](../en/06_DECLARATIVE_ANNOTATIONS.md) | **Tiếng Việt** | [日本語](../ja/06_DECLARATIVE_ANNOTATIONS.md) | [中文](../zh/06_DECLARATIVE_ANNOTATIONS.md) | [Đủ 20 Ngôn Ngữ](../README.md) | [Cẩm Nang Đầy Đủ](../../GUIDE_VI.md) | [Cổng Tài Liệu 20 Ngôn Ngữ](../../index.html#annotations)
 
-Tài liệu tham chiếu đầy đủ **60 Declarative Annotations** của `io.github.natswarchuan:spring-nwvmc:0.1.1`, trích xuất trực tiếp từ mã nguồn `@interface` Java: gói package, `@Target`, danh sách **toàn bộ thuộc tính**, kiểu dữ liệu Java, giá trị mặc định, trạng thái bắt buộc/tùy chọn, **cách sử dụng**, **khi nào NÊN dùng**, **khi nào KHÔNG nên dùng & lưu ý bẫy thường gặp**, cùng ví dụ Java thực chiến.
+Tài liệu tham chiếu đầy đủ **60 Declarative Annotations** của `io.github.natswarchuan:spring-nwvmc:0.1.2`, trích xuất trực tiếp từ mã nguồn `@interface` Java: gói package, `@Target`, danh sách **toàn bộ thuộc tính**, kiểu dữ liệu Java, giá trị mặc định, trạng thái bắt buộc/tùy chọn, **cách sử dụng**, **khi nào NÊN dùng**, **khi nào KHÔNG nên dùng & lưu ý bẫy thường gặp**, cùng ví dụ Java thực chiến.
 
 ## Mục Lục Nhanh 60 Annotations
 
@@ -135,7 +135,7 @@ ApiResponse<Map<String, String>> getTaxonomyEscapeHatchStats();
 - **Hành vi Runtime**: Gọi delegateBean.delegateMethod qua MethodHandle đã lưu cache kèm validation và giao dịch đầy đủ.
 - **Cách sử dụng**: Khai báo hàm trên interface với `path`, `httpMethod`, `delegateBean` và `delegateMethod` (hoặc kết hợp `@AutoGet`/`@AutoPost`) trỏ tới một Spring `@Component` Helper độc lập.
 - **Khi nào NÊN sử dụng**: Sử dụng khi cần mở các luồng hành động nghiệp vụ chuyên biệt trên resource như thanh toán (checkout), hoàn tiền (refund), phê duyệt hoặc giao dịch đa bảng.
-- **Khi nào KHÔNG nên sử dụng & Lưu ý**: Từ `0.1.1`, `@CustomEndpoint` chạy bên trong `invokeProtectedOperation` (áp dụng đầy đủ `@EntitySecurity` theo HTTP verb qua `ControllerOperationVerbUtil` — `GET`/`HEAD` dùng `readRoles`, `DELETE` dùng `deleteRoles`, tác vụ ghi dùng `writeRoles`; chỉ hàm không gắn mapping mới fallback về `READ_OPERATIONS`/`writeRoles` — kèm `@RateLimit`, `@Idempotent` và che trường); hãy đặt `@Transactional` ở bean `@Lazy @Service` đích và dùng `@BusinessAction` cho chuyển trạng thái đơn giản.
+- **Khi nào KHÔNG nên sử dụng & Lưu ý**: Từ `0.1.2`, `@CustomEndpoint` chạy bên trong `invokeProtectedOperation` (áp dụng đầy đủ `@EntitySecurity` theo HTTP verb qua `ControllerOperationVerbUtil` — `GET`/`HEAD` dùng `readRoles`, `DELETE` dùng `deleteRoles`, tác vụ ghi dùng `writeRoles`; chỉ hàm không gắn mapping mới fallback về `READ_OPERATIONS`/`writeRoles` — kèm `@RateLimit`, `@Idempotent` và che trường); hãy đặt `@Transactional` ở bean `@Lazy @Service` đích và dùng `@BusinessAction` cho chuyển trạng thái đơn giản.
 
 | Thuộc tính | Kiểu Java | Giá trị mặc định | Bắt buộc | Giá trị hợp lệ & Ví dụ | Mô tả & Lưu ý Runtime |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -266,7 +266,7 @@ ApiResponse<Void> deleteById(@AutoVariable("id") UUID id);
 - **Hành vi Runtime**: Được trích xuất qua DynamicQueryParameterParserHelper kèm kiểm tra an toàn bởi QueryGuardrailEnforcerUtil.
 - **Cách sử dụng**: Gắn trực tiếp lên tham số hàm trong interface Controller, tương tự `@RequestParam` nhưng không import Spring Web.
 - **Khi nào NÊN sử dụng**: Dùng khi muốn giữ Controller Interface hoàn toàn Pure Java (0 import `org.springframework.web.*`) mà vẫn bind đầy đủ query parameters.
-- **Khi nào KHÔNG nên sử dụng & Lưu ý**: KHÔNG dùng cho path variable (`{id}` -> `@AutoVariable`) hoặc JSON body (`@AutoBody`). Lưu ý từ `v0.1.1`, framework cũng hỗ trợ trực tiếp `@RequestParam` chuẩn Spring MVC.
+- **Khi nào KHÔNG nên sử dụng & Lưu ý**: KHÔNG dùng cho path variable (`{id}` -> `@AutoVariable`) hoặc JSON body (`@AutoBody`). Lưu ý từ `v0.1.2`, framework cũng hỗ trợ trực tiếp `@RequestParam` chuẩn Spring MVC.
 
 | Thuộc tính | Kiểu Java | Giá trị mặc định | Bắt buộc | Giá trị hợp lệ & Ví dụ | Mô tả & Lưu ý Runtime |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -287,7 +287,7 @@ ApiResponse<PageResponse<E>> getPage(@AutoParam(name = "page", required = false)
 - **Hành vi Runtime**: Phân tích từ mẫu đường dẫn MVC thành giá trị kiểu Java UUID hoặc String.
 - **Cách sử dụng**: Gắn trực tiếp vào tham số nhận biến từ `{...}` trên đường dẫn, ví dụ `findById(@AutoVariable("id") UUID id)`.
 - **Khi nào NÊN sử dụng**: Dùng khi lấy giá trị `{id}`, `{slug}`, `{code}` từ URI mà vẫn giữ interface không phụ thuộc `org.springframework.web.*`.
-- **Khi nào KHÔNG nên sử dụng & Lưu ý**: KHÔNG dùng cho query string (`?page=` -> `@AutoParam`) hay JSON body (`@AutoBody`). Từ `v0.1.1` bạn cũng có thể dùng trực tiếp `@PathVariable`.
+- **Khi nào KHÔNG nên sử dụng & Lưu ý**: KHÔNG dùng cho query string (`?page=` -> `@AutoParam`) hay JSON body (`@AutoBody`). Từ `v0.1.2` bạn cũng có thể dùng trực tiếp `@PathVariable`.
 
 | Thuộc tính | Kiểu Java | Giá trị mặc định | Bắt buộc | Giá trị hợp lệ & Ví dụ | Mô tả & Lưu ý Runtime |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -306,7 +306,7 @@ ApiResponse<E> getById(@AutoVariable("id") UUID id);
 - **Mục đích**: Giải tuần tự JSON body HTTP thành đối tượng DTO hoặc Entity kết hợp kích hoạt @Valid.
 - **Hành vi Runtime**: Được kiểm định qua LocalValidatorFactoryBean trước khi đi vào transaction tầng Service.
 - **Cách sử dụng**: Đặt `@AutoBody` lên tham số payload của các hàm `@AutoPost`/`@AutoPut`/`@AutoPatch` trong interface Controller (kèm `@Valid` khi cần Bean Validation).
-- **Khi nào NÊN sử dụng**: Dùng khi ánh xạ HTTP JSON Request Body sang Entity hoặc DTO trên interface Controller không cần import `@RequestBody` (tuy `v0.1.1` cũng hỗ trợ `@RequestBody`).
+- **Khi nào NÊN sử dụng**: Dùng khi ánh xạ HTTP JSON Request Body sang Entity hoặc DTO trên interface Controller không cần import `@RequestBody` (tuy `v0.1.2` cũng hỗ trợ `@RequestBody`).
 - **Khi nào KHÔNG nên sử dụng & Lưu ý**: KHÔNG gắn lên hàm GET/DELETE không có request body, và không khai báo hai `@AutoBody` trong cùng một phương thức.
 
 | Thuộc tính | Kiểu Java | Giá trị mặc định | Bắt buộc | Giá trị hợp lệ & Ví dụ | Mô tả & Lưu ý Runtime |
@@ -1096,11 +1096,11 @@ private String effect; // ALLOW or DENY
 - **Hành vi Runtime**: Thực thi qua IdempotencyAspect + ProxyIdempotencyGuardHelper dùng khóa Caffeine TTL (ném ConflictBusinessException HTTP 409); bỏ qua khi thiếu header và có IdempotencyManagerHelper hỗ trợ SHA-256 tùy chọn.
 - **Cách sử dụng**: Gắn lên hàm/interface `@AutoRestController` hoặc phương thức thuộc Spring `@Service` không `final`; nếu thực thi lỗi, framework tự giải phóng khóa để client retry an toàn.
 - **Khi nào NÊN sử dụng**: Dùng cho API thanh toán, chuyển tiền hoặc tạo đơn hàng có nguy cơ bị bấm đúp (double-submit) hoặc retry mạng.
-- **Khi nào KHÔNG nên sử dụng & Lưu ý**: KHÔNG gắn lên hàm GET, không gắn trên `@CustomEndpoint` (nếu cần AspectJ hãy gắn thẳng vào hàm trong Bean được ủy quyền), và nhớ thay SPI `IdempotencyStoreProvider` sang Redis nếu chạy nhiều pod.
+- **Khi nào KHÔNG nên sử dụng & Lưu ý**: KHÔNG gắn lên hàm GET chỉ đọc; gắn lên interface Controller (bao phủ CRUD, `@CustomEndpoint` và `@ServiceOverride` qua `ProxyIdempotencyGuardHelper`) hoặc bean Spring `@Service` không `final` (`IdempotencyAspect`), và thay SPI `IdempotencyStoreProvider` sang Redis/JDBC nếu chạy nhiều pod.
 
 | Thuộc tính | Kiểu Java | Giá trị mặc định | Bắt buộc | Giá trị hợp lệ & Ví dụ | Mô tả & Lưu ý Runtime |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `headerName` | `String` | `"X-Idempotency-Key"` | Không (Tùy chọn) | Tên HTTP Header hợp lệ (không phân biệt hoa/thường trên giao thức mạng, vd. `"X-Idempotency-Key"`).<br/>`@Idempotent(headerName = "Idempotency-Key", ttlSeconds = 600L)` | Tên HTTP Header chứa khóa chống trùng lặp (mặc định `"X-Idempotency-Key"`; thiếu hoặc rỗng sẽ bỏ qua).<br/>*Lưu ý:* Client cần gửi 1 mã UUIDv7 duy nhất cho mỗi giao dịch và gửi lại đúng mã đó khi retry mạng; nhớ mở header này trong CORS `allowedHeaders`. |
+| `headerName` | `String` | `"X-Idempotency-Key"` | Không (Tùy chọn) | Tên HTTP Header hợp lệ (không phân biệt hoa/thường trên giao thức mạng, vd. `"X-Idempotency-Key"`).<br/>`@Idempotent(headerName = "Idempotency-Key", ttlSeconds = 600L)` | Tên HTTP Header chứa khóa chống trùng lặp; chấp nhận song song `"Idempotency-Key"` và `"X-Idempotency-Key"` (gửi cả hai với giá trị xung đột trả `400 Bad Request`; thiếu/rỗng bỏ qua).<br/>*Lưu ý:* Client cần gửi 1 mã UUIDv7 duy nhất cho mỗi giao dịch và gửi lại đúng mã đó khi retry mạng; nhớ mở header này trong CORS `allowedHeaders`. |
 | `ttlSeconds` | `long` | `300L` | Không (Tùy chọn) | Số dương (`>= 1`) tính theo đơn vị giây; vd. `300L`.<br/>`@Idempotent(ttlSeconds = 900L)` | Thời gian ghi nhớ khóa chống trùng lặp tính bằng giây; gửi trùng trong khoảng này trả về `HTTP 409 Conflict` (`300L`).<br/>*Lưu ý:* Thời gian lưu giữ phản hồi chống trùng lặp trên Redis/RAM; đặt `300L–86400L` tùy chu kỳ retry (vd. 24 giờ cho thanh toán). |
 
 ```java
@@ -1204,7 +1204,7 @@ private String effect; // ALLOW or DENY
 | Thuộc tính | Kiểu Java | Giá trị mặc định | Bắt buộc | Giá trị hợp lệ & Ví dụ | Mô tả & Lưu ý Runtime |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | `value` | `String[]` | `{}` | Không (Tùy chọn) | Mảng chứa không hoặc nhiều giá trị hợp lệ: `{"productCatalog"}` (Caffeine/Redis cache region names).<br/>`@AutoCacheable(value = {"productCatalog"}, key = "#id")` | Tên vùng nhớ đệm cache (`cacheNames`), điều phối tự động qua Caffeine L1 hoặc Redis L2 theo `app.framework.cache.type`.<br/>*Lưu ý:* Tên vùng cache phải khớp cấu hình Caffeine/Redis; luôn gắn `@AutoCacheEvict` tương ứng ở các hàm ghi/xóa để chống dữ liệu cũ (stale cache). |
-| `key` | `String` | `""` | Không (Tùy chọn) | Biểu thức SpEL tham chiếu tham số hàm (vd. `"'product:' + #id"`) hoặc để trống `""` để tự sinh khóa từ lớp và tham số.<br/>`@AutoCacheable(value = {"products"}, key = "'sku:' + #skuCode")` | Biểu thức SpEL tạo khóa cache (`v0.1.1` giải quyết lỗi truy cập `Class` và tạo key chuẩn `EntityName:id` tách biệt theo từng Entity).<br/>*Lưu ý:* Trong hệ thống đa khách hàng (multi-tenant), bắt buộc ghép `tenantId` vào khóa cache để ngăn rò rỉ dữ liệu giữa các tenant. |
+| `key` | `String` | `""` | Không (Tùy chọn) | Biểu thức SpEL tham chiếu tham số hàm (vd. `"'product:' + #id"`) hoặc để trống `""` để tự sinh khóa từ lớp và tham số.<br/>`@AutoCacheable(value = {"products"}, key = "'sku:' + #skuCode")` | Biểu thức SpEL tạo khóa cache (`v0.1.2` giải quyết lỗi truy cập `Class` và tạo key chuẩn `EntityName:id` tách biệt theo từng Entity).<br/>*Lưu ý:* Trong hệ thống đa khách hàng (multi-tenant), bắt buộc ghép `tenantId` vào khóa cache để ngăn rò rỉ dữ liệu giữa các tenant. |
 
 ```java
 @AutoCacheable(value = {"products"}, key = "#id")
@@ -1218,13 +1218,13 @@ private String effect; // ALLOW or DENY
 - **Hành vi Runtime**: Chạy dứt điểm sau khi ghi thành công, tránh trả nhầm dữ liệu cũ.
 - **Cách sử dụng**: Đặt lên các hàm cập nhật/xóa (`update`, `delete`) khớp khóa key với `@AutoCacheable` để tránh dữ liệu cũ.
 - **Khi nào NÊN sử dụng**: Dùng đi kèm ở mọi luồng sửa/xóa bản ghi đang được cache bởi `@AutoCacheable`.
-- **Khi nào KHÔNG nên sử dụng & Lưu ý**: KHÔNG bật `allEntries = true` bừa bãi trên hàm `create` (gây bão truy vấn Cache Stampede dội thẳng xuống DB; `v0.1.1` đã gỡ trên `create` của CRUD mặc định).
+- **Khi nào KHÔNG nên sử dụng & Lưu ý**: KHÔNG bật `allEntries = true` bừa bãi trên hàm `create` (gây bão truy vấn Cache Stampede dội thẳng xuống DB; `v0.1.2` đã gỡ trên `create` của CRUD mặc định).
 
 | Thuộc tính | Kiểu Java | Giá trị mặc định | Bắt buộc | Giá trị hợp lệ & Ví dụ | Mô tả & Lưu ý Runtime |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | `value` | `String[]` | `{}` | Không (Tùy chọn) | Mảng chứa không hoặc nhiều giá trị hợp lệ: `{"productCatalog"}` (target cache region names to evict).<br/>`@AutoCacheEvict(value = {"productCatalog"}, key = "#id")` | Tên vùng nhớ cache sẽ bị xóa sau khi thao tác ghi hoàn thành.<br/>*Lưu ý:* Được kiểm tra nghiêm ngặt ngay khi khởi động ứng dụng; sai chính tả hoặc giá trị `value` không hợp lệ sẽ fail-fast trước khi mở cổng đón request. |
 | `key` | `String` | `""` | Không (Tùy chọn) | Biểu thức SpEL tham chiếu tham số hàm (vd. `"'product:' + #id"`) hoặc để trống `""` để tự sinh khóa từ lớp và tham số.<br/>`@AutoCacheEvict(value = {"products"}, key = "#id", allEntries = false)` | Biểu thức SpEL định vị đúng key bản ghi bị sửa để xóa cục bộ (vd. `EntityName:id`).<br/>*Lưu ý:* Phải sinh đúng định dạng khóa khớp tuyệt đối với `@AutoCacheable.key`; bị bỏ qua khi `allEntries = true`. |
-| `allEntries` | `boolean` | `false` | Không (Tùy chọn) | `true` (xóa toàn bộ khóa trong vùng cache đích) hoặc `false` (chỉ xóa đúng 1 mục được xác định bởi thuộc tính key).<br/>`@AutoCacheEvict(value = {"productCatalog"}, allEntries = true)` | Khi `true`, dọn sạch các mục theo tiền tố của đúng Entity bị tác động (`v0.1.1` không còn xóa nhầm Entity khác).<br/>*Lưu ý:* Xóa sạch cả vùng cache dưới tải cao dễ gây hiệu ứng sập tải DB (cache stampede); ưu tiên xóa đích danh theo `key` bất cứ khi nào có thể. |
+| `allEntries` | `boolean` | `false` | Không (Tùy chọn) | `true` (xóa toàn bộ khóa trong vùng cache đích) hoặc `false` (chỉ xóa đúng 1 mục được xác định bởi thuộc tính key).<br/>`@AutoCacheEvict(value = {"productCatalog"}, allEntries = true)` | Khi `true`, dọn sạch các mục theo tiền tố của đúng Entity bị tác động (`v0.1.2` không còn xóa nhầm Entity khác).<br/>*Lưu ý:* Xóa sạch cả vùng cache dưới tải cao dễ gây hiệu ứng sập tải DB (cache stampede); ưu tiên xóa đích danh theo `key` bất cứ khi nào có thể. |
 
 ```java
 @AutoCacheEvict(value = {"entityById"}, key = "#id", allEntries = false)

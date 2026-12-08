@@ -1,6 +1,6 @@
-# Spring-NWVMC (`0.1.1`) — Exact Non-Annotation Class, Constant & SPI Imports
+# Spring-NWVMC (`0.1.2`) — Exact Non-Annotation Class, Constant & SPI Imports
 
-> **Zero `javap` Guarantee:** Every import path, method signature, and constant below is verified 1:1 against `io.github.natswarchuan:spring-nwvmc:0.1.1` (optional JitPack mirror `v0.1.1`) and `controller-to-api-framework/`.
+> **Zero `javap` Guarantee:** Every import path, method signature, and constant below is verified 1:1 against `io.github.natswarchuan:spring-nwvmc:0.1.2` (optional JitPack mirror `v0.1.2`) and `controller-to-api-framework/`.
 > Use this table whenever writing consumer entities, controllers, helpers, services, exceptions, customizers, or tests — never guess package names.
 
 ---
@@ -41,7 +41,7 @@
 | Constant Class | Exact Import | Frequently Used Constants |
 | :--- | :--- | :--- |
 | `RoleConstant` | `io.github.natswarchuan.common.constant.RoleConstant` | `ROLE_USER`, `ROLE_ADMIN`, `ROLE_SUPER_ADMIN` |
-| `HttpHeaderConstant` | `io.github.natswarchuan.common.constant.HttpHeaderConstant` | `HEADER_AUTHORIZATION`, `HEADER_IDEMPOTENCY_KEY` (`"Idempotency-Key"`), **`HEADER_X_IDEMPOTENCY_KEY`** (`"X-Idempotency-Key"`), `HEADER_TENANT_ID` (`"X-Tenant-ID"`), **`HEADER_TRACE_ID`** (`"X-Request-ID"`) |
+| `HttpHeaderConstant` | `io.github.natswarchuan.common.constant.HttpHeaderConstant` | `HEADER_AUTHORIZATION`, **`HEADER_IDEMPOTENCY_KEY`** (`"Idempotency-Key"`, preferred standard), `HEADER_X_IDEMPOTENCY_KEY` (`"X-Idempotency-Key"`, SPA alias), `HEADER_TENANT_ID` (`"X-Tenant-ID"`), **`HEADER_TRACE_ID`** (`"X-Request-ID"`) |
 | `AopConstant` | `io.github.natswarchuan.common.constant.AopConstant` | `HEADER_IDEMPOTENCY_KEY` (`"X-Idempotency-Key"`), `SECONDS_PER_DAY` (`86400L`), `DEFAULT_IDEMPOTENCY_TTL_SECONDS` (`300L`) |
 | `AspectOrderConstant` | `io.github.natswarchuan.common.constant.AspectOrderConstant` | `ORDER_DATASOURCE_ROUTING` (`HIGHEST_PRECEDENCE + 100`), `ORDER_DISTRIBUTED_LOCK` (`+110`), `ORDER_IDEMPOTENCY` (`+120`), `ORDER_AUTO_CACHE` (`+130`), `ORDER_EXECUTION_PROFILING` (`+140`) |
 | `EventConstant` | `io.github.natswarchuan.common.constant.EventConstant` | `EVENT_TYPE_CREATED` (`"ENTITY_CREATED"`), `EVENT_TYPE_UPDATED` (`"ENTITY_UPDATED"`), `EVENT_TYPE_DELETED` (`"ENTITY_DELETED"`), `EVENT_TYPE_STATE_CHANGED` (`"ENTITY_STATE_CHANGED"`) |
@@ -95,11 +95,11 @@
 
 All 8 non-invasive customizer interfaces use Java `default` methods under `io.github.natswarchuan.customization.customizer.*`:
 
-### Active Runtime Security Interceptor (Invoked on Boot & Every Request in `0.1.1`)
-- **`io.github.natswarchuan.customization.customizer.SecurityIdentityCustomizer`** — Active runtime hook wired into `SecurityFilterChainBridge` (applied strictly before `anyRequest()` in `0.1.1`), `PureJavaSecurityFilterBridge`, and `SecurityAuthorityDecisionHelper` (`customizeSecurityFilterChain`, `augmentSubjectAuthorities`, `evaluateCustomAuthorization` ABAC voting, and JWT `tenantId` vs `X-Tenant-ID` verification).
+### Active Runtime Security Interceptor (Invoked on Boot & Every Request in `0.1.2`)
+- **`io.github.natswarchuan.customization.customizer.SecurityIdentityCustomizer`** — Active runtime hook wired into `SecurityFilterChainBridge` (applied strictly before `anyRequest()` in `0.1.2`), `PureJavaSecurityFilterBridge`, and `SecurityAuthorityDecisionHelper` (`customizeSecurityFilterChain`, `augmentSubjectAuthorities`, `evaluateCustomAuthorization` ABAC voting, and JWT `tenantId` vs `X-Tenant-ID` verification).
 
 ### Metadata / Telemetry Registration Hooks (`GET /api/v1/system/customizers` & `StorageCustomizerRegistryHelper`)
-> **Honesty Note (`0.1.1`):** The 7 customizers below register context descriptors (`*CustomizerContextDto`) indexed for platform telemetry and extension metadata; they do **not** intercept live JPA, Resilience4j, or STOMP request pipelines in `0.1.1` (use `@ServiceOverride`, `@CustomEndpoint`, `OutboxEventDispatcherProvider`, `WebhookHttpTransportProvider`, `DistributedLockProvider`, or `IdempotencyStoreProvider` for live request/event interception):
+> **Honesty Note (`0.1.2`):** The 7 customizers below register context descriptors (`*CustomizerContextDto`) indexed for platform telemetry and extension metadata; they do **not** intercept live JPA, Resilience4j, or STOMP request pipelines in `0.1.2` (use `@ServiceOverride`, `@CustomEndpoint`, `OutboxEventDispatcherProvider`, `WebhookHttpTransportProvider`, `DistributedLockProvider`, or `IdempotencyStoreProvider` for live request/event interception):
 - `io.github.natswarchuan.customization.customizer.SpringCoreCustomizer`
 - `io.github.natswarchuan.customization.customizer.PlatformAiCustomizer`
 - `io.github.natswarchuan.customization.customizer.DataAccessCustomizer`

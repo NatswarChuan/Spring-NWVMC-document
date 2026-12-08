@@ -1,4 +1,4 @@
-# 04. Güvenlik, Çoklu Bulut Depolama, `@ServiceOverride`, Metrikler ve 20 Dilli i18n (`0.1.1`)
+# 04. Güvenlik, Çoklu Bulut Depolama, `@ServiceOverride`, Metrikler ve 20 Dilli i18n (`0.1.2`)
 
 > **Diller**: **Türkçe** | [English](../en/04_ADVANCED_ENTERPRISE_FEATURES.md) | [Tiếng Việt](../vi/04_ADVANCED_ENTERPRISE_FEATURES.md) | [日本語](../ja/04_ADVANCED_ENTERPRISE_FEATURES.md) | [中文](../zh/04_ADVANCED_ENTERPRISE_FEATURES.md) | [Tüm 20 Dil](../README.md) | [Tam Kılavuz (EN)](../../GUIDE_EN.md) | [20 Dilli Etkileşimli Portal](../../index.html#security-rbac)
 

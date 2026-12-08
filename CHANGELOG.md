@@ -2,6 +2,20 @@
 
 All notable changes to `io.github.natswarchuan:spring-nwvmc` are documented in this file following [Semantic Versioning](https://semver.org/).
 
+## [0.1.2] - 2026-12-08
+
+### Security
+- **Mandatory Tenant Claim Binding & Forwarded Header Gating**: Added `app.framework.security.require-jwt-tenant-claim` (blocks tenant header spoofing across non-bypass roles) and `app.framework.security.trust-forwarded-headers` (default `false`) across `JwtAuthenticationFilter`, `TenantSecurityFilterHelper`, `RateLimitPartitionUtil`, and `TraceIdFilter` HSTS checks.
+- **GraphQL Introspection, Depth & Complexity Limiter**: Added `graphql-introspection-enabled` (`false` in prod baselines), `graphql-max-query-depth` (default `6`), and `graphql-max-query-complexity` (default `128`) in `GraphQLQueryGuardUtil` & `GraphQLDynamicApiController`.
+- **WebSocket Origin & Broadcast Least-Privilege Masking**: Restricted WebSocket/STOMP origins (`websocket-allowed-origin-patterns`, loopback defaults when blank) via `WebSocketSecurityUtil`, and added `FieldSecurityMaskingHelper.maskBroadcastDetachedCopy` in `EntityEventWebSocketBroadcasterListener` and `EntityEventWebhookDispatcherListener` so `@FieldSecurity` fields never leak to broadcast subscribers or outbound webhook listeners.
+- **DB-RBAC Fail-Closed Grace & Concrete Endpoint Guards**: Added `database-rbac-stale-grace-seconds`, fail-closed unauthenticated principal rejection in `RowLevelSecurityFilterHelper.assertCallerPrincipalPresent`, and SSRF/CRLF/size guards on concrete storage and telemetry controllers.
+
+### Fixed & Changed
+- **Dynamic Cache Regions (`CaffeineCacheManager` / `ConcurrentMapCacheManager`)**: Switched `CacheEngineFactoryHelper` and `CacheConfig` to zero-arg dynamic `CacheManager` constructors so custom `@AutoCacheable` regions (such as analytics summaries) provision automatically without `dynamic=false` cache misses.
+- **Optional `@AutoParam` Declarations & Standard `Idempotency-Key`**: Marked optional `timestamp` (`TimeTravelDynamicApiController`) and `folder` (`FileStorageController`) parameters `@AutoParam(..., required = false)`, and standardized `HttpHeaderConstant.HEADER_IDEMPOTENCY_KEY` (`"Idempotency-Key"`) while preserving `X-Idempotency-Key` compatibility with conflict detection.
+- **Webhook Annotations & Dev Studio Presets**: Added `events()`, `includeFullPayload()`, and `secretHeader()` to `@EntityWebhook`; replaced hardcoded Studio presets with sorted controller-derived routes, dynamic entity count badge, HTTP error handling, formatted endpoint badges, and full RTL `dir="ltr"` code isolation.
+- **Optional `springdoc` & BOM Synchronization**: Aligned optional OpenAPI dependency handling (`springdoc-openapi-starter-webmvc-ui`), updated `META-INF/additional-spring-configuration-metadata.json` and all 21 `i18n/messages*.properties` bundles (`675/675` framework unit tests pass).
+
 ## [0.1.1] - 2026-12-03
 
 ### Security

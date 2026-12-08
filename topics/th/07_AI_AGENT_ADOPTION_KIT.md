@@ -1,4 +1,4 @@
-# 07. ชุดเครื่องมือสำหรับ AI-Agent แบบสากล (`SKILL` · `RULES` · `INTRO` · `CHECKLIST` และ `llms.txt`, `0.1.1`)
+# 07. ชุดเครื่องมือสำหรับ AI-Agent แบบสากล (`SKILL` · `RULES` · `INTRO` · `CHECKLIST` และ `llms.txt`, `0.1.2`)
 
 > **ภาษา**: **ไทย** | [English](../en/07_AI_AGENT_ADOPTION_KIT.md) | [Tiếng Việt](../vi/07_AI_AGENT_ADOPTION_KIT.md) | [日本語](../ja/07_AI_AGENT_ADOPTION_KIT.md) | [中文](../zh/07_AI_AGENT_ADOPTION_KIT.md) | [ครบทั้ง 20 ภาษา](../README.md) | [คู่มือฉบับสมบูรณ์ (EN)](../../GUIDE_EN.md) | [พอร์ทัลเอกสารแบบโต้ตอบ 20 ภาษา](../../index.html#ai-agent-kit)
 
@@ -6,11 +6,11 @@
 
 ## 1. เป้าหมายและสถาปัตยกรรมชุดเครื่องมือ (`ai-agent-kit/`)
 
-**Spring-NWVMC AI-Agent Adoption Kit** ([`ai-agent-kit/`](../../../ai-agent-kit/)) มอบข้อเท็จจริงที่ตรวจสอบด้วยเครื่อง 1:1 จากซอร์สโค้ดจริงแก่ **AI Coding Agent และ LLM ทุกรุ่นในตลาด** (`60` แอนโนเทชันใน `6` แพ็กเกจ Java ที่ถูกต้อง, `133` แอตทริบิวต์, `40` Endpoint อัตโนมัติ, คีย์ `app.framework.*` และกฎรันไทม์ `0.1.1` ที่ทดสอบจริง) เพื่อให้ใช้งาน Spring-NWVMC ได้แม่นยำตั้งแต่ครั้งแรกโดยไม่หลอนแอนโนเทชัน
+**Spring-NWVMC AI-Agent Adoption Kit** ([`ai-agent-kit/`](../../../ai-agent-kit/)) มอบข้อเท็จจริงที่ตรวจสอบด้วยเครื่อง 1:1 จากซอร์สโค้ดจริงแก่ **AI Coding Agent และ LLM ทุกรุ่นในตลาด** (`60` แอนโนเทชันใน `6` แพ็กเกจ Java ที่ถูกต้อง, `133` แอตทริบิวต์, `40` Endpoint อัตโนมัติ, คีย์ `app.framework.*` และกฎรันไทม์ `0.1.2` ที่ทดสอบจริง) เพื่อให้ใช้งาน Spring-NWVMC ได้แม่นยำตั้งแต่ครั้งแรกโดยไม่หลอนแอนโนเทชัน
 
 | ไฟล์ / โฟลเดอร์ | บทบาท |
 | :--- | :--- |
-| [`ai-agent-kit/INTRO.md`](../../../ai-agent-kit/INTRO.md) | ภาพรวมสถาปัตยกรรม: Maven Central `io.github.natswarchuan:spring-nwvmc:0.1.1` และ JitPack `v0.1.1`, สัญญา 2 โฟลเดอร์ (`entity/` + `controller/`), 9 อินเทอร์เฟซประกอบได้, 6 แพ็กเกจแอนโนเทชัน, 6 ระบบย่อยในตัว |
+| [`ai-agent-kit/INTRO.md`](../../../ai-agent-kit/INTRO.md) | ภาพรวมสถาปัตยกรรม: Maven Central `io.github.natswarchuan:spring-nwvmc:0.1.2` และ JitPack `v0.1.2`, สัญญา 2 โฟลเดอร์ (`entity/` + `controller/`), 9 อินเทอร์เฟซประกอบได้, 6 แพ็กเกจแอนโนเทชัน, 6 ระบบย่อยในตัว |
 | [`ai-agent-kit/RULES.md`](../../../ai-agent-kit/RULES.md) | กฎเหล็กป้องกันการหลอน ที่รวมทุกกับดักรันไทม์ซึ่งผ่านการพิสูจน์แล้ว |
 | [`ai-agent-kit/SKILL.md`](../../../ai-agent-kit/SKILL.md) | ทักษะแบบเปิดเผยเป็นขั้น `spring-nwvmc-adoption` พร้อม 7 ขั้นตอนการทำงานและตารางแก้ปัญหา 15 สาเหตุหลัก |
 | [`ai-agent-kit/CHECKLIST.md`](../../../ai-agent-kit/CHECKLIST.md) | รายการตรวจสอบ 7 ระยะก่อนส่งมอบ (Pre-Flight -> ออกแบบ -> กับดักรันไทม์ -> ล็อกความปลอดภัย Production -> ประสิทธิภาพ -> `mvn clean verify`) |

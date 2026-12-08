@@ -1,8 +1,8 @@
-# 06. Tüm 60 Bildirimsel Anotasyonun Eksiksiz Teknik Şartnamesi (`0.1.1`)
+# 06. Tüm 60 Bildirimsel Anotasyonun Eksiksiz Teknik Şartnamesi (`0.1.2`)
 
 > **Diller**: **Türkçe** | [English](../en/06_DECLARATIVE_ANNOTATIONS.md) | [Tiếng Việt](../vi/06_DECLARATIVE_ANNOTATIONS.md) | [日本語](../ja/06_DECLARATIVE_ANNOTATIONS.md) | [中文](../zh/06_DECLARATIVE_ANNOTATIONS.md) | [Tüm 20 Dil](../README.md) | [Tam Kılavuz (EN)](../../GUIDE_EN.md) | [20 Dilli Etkileşimli Portal](../../index.html#annotations)
 
-`io.github.natswarchuan:spring-nwvmc:0.1.1` içindeki tüm **60 Bildirimsel Anotasyonun** Java `@interface` kaynak kodundan birebir çıkarılmış kapsamlı teknik referansıdır: kesin paket adı, `@Target`, **her öznitelik**, Java türü, varsayılan değer, zorunlu/isteğe bağlı durumu, **nasıl kullanılır**, **ne zaman kullanılır**, **ne zaman KULLANILMAMALI ve tuzaklar**, ve doğrulanmış Java kod örnekleri.
+`io.github.natswarchuan:spring-nwvmc:0.1.2` içindeki tüm **60 Bildirimsel Anotasyonun** Java `@interface` kaynak kodundan birebir çıkarılmış kapsamlı teknik referansıdır: kesin paket adı, `@Target`, **her öznitelik**, Java türü, varsayılan değer, zorunlu/isteğe bağlı durumu, **nasıl kullanılır**, **ne zaman kullanılır**, **ne zaman KULLANILMAMALI ve tuzaklar**, ve doğrulanmış Java kod örnekleri.
 
 ## Hızlı Matris Dizini (60 Anotasyon)
 
@@ -135,7 +135,7 @@ ApiResponse<Map<String, String>> getTaxonomyEscapeHatchStats();
 - **Çalışma Zamanı Davranışı**: Tam doğrulama ve işlem sarmalamasıyla önbellekli MethodHandle üzerinden delegateBean.delegateMethod çağırır.
 - **Nasıl Kullanılır**: Arayüz metodunda `path`, `httpMethod`, `delegateBean` ve `delegateMethod` belirterek iş akışını bir Spring beanine devredin.
 - **Ne Zaman Kullanılır**: Ödeme, iade, onay veya çoklu varlık işlemleri gibi alan iş akışı uç noktaları için kullanın.
-- **Ne Zaman KULLANILMAMALI ve Tuzaklar**: `0.1.1` sürümünde `@CustomEndpoint`, `invokeProtectedOperation` içinden geçer (`@EntitySecurity` önce HTTP yöntemine göre `GET`/`HEAD`→`readRoles`, `DELETE`→`deleteRoles`, yazma→`writeRoles` uygular; `@RateLimit` ve `@Idempotent` de etkindir); `@Transactional` sınırını hedef `@Lazy @Service` beanine koyun ve basit geçişlerde `@BusinessAction` kullanın.
+- **Ne Zaman KULLANILMAMALI ve Tuzaklar**: `0.1.2` sürümünde `@CustomEndpoint`, `invokeProtectedOperation` içinden geçer (`@EntitySecurity` önce HTTP yöntemine göre `GET`/`HEAD`→`readRoles`, `DELETE`→`deleteRoles`, yazma→`writeRoles` uygular; `@RateLimit` ve `@Idempotent` de etkindir); `@Transactional` sınırını hedef `@Lazy @Service` beanine koyun ve basit geçişlerde `@BusinessAction` kullanın.
 
 | Öznitelik | Java Türü | Varsayılan Değer | Zorunlu | Geçerli Değerler ve Örnek | Açıklama ve Çalışma Zamanı Uyarıları |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -1100,7 +1100,7 @@ private String effect; // ALLOW or DENY
 
 | Öznitelik | Java Türü | Varsayılan Değer | Zorunlu | Geçerli Değerler ve Örnek | Açıklama ve Çalışma Zamanı Uyarıları |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `headerName` | `String` | `"X-Idempotency-Key"` | Hayır (İsteğe Bağlı) | Geçerli HTTP üstbilgi adı (ağda büyük/küçük harfe duyarsız, örn. `"X-Idempotency-Key"`).<br/>`@Idempotent(headerName = "Idempotency-Key", ttlSeconds = 600L)` | İstemci benzersizlik anahtarını taşıyan HTTP başlığı.<br/>*Uyarı:* İstemci her işlemde benzersiz UUIDv7 göndermeli ve yeniden denemede aynı başlığı kullanmalıdır; CORS `allowedHeaders` listesine ekleyin. |
+| `headerName` | `String` | `"X-Idempotency-Key"` | Hayır (İsteğe Bağlı) | Geçerli HTTP üstbilgi adı (ağda büyük/küçük harfe duyarsız, örn. `"X-Idempotency-Key"`).<br/>`@Idempotent(headerName = "Idempotency-Key", ttlSeconds = 600L)` | İstemci anahtarını taşıyan HTTP başlığı; `"Idempotency-Key"` ve `"X-Idempotency-Key"` birlikte desteklenir (çelişkili değerler `400 Bad Request` döndürür; boş/eksik atlanır).<br/>*Uyarı:* İstemci her işlemde benzersiz UUIDv7 göndermeli ve yeniden denemede aynı başlığı kullanmalıdır; CORS `allowedHeaders` listesine ekleyin. |
 | `ttlSeconds` | `long` | `300L` | Hayır (İsteğe Bağlı) | saniye cinsinden pozitif sayı (`>= 1`); örn. `300L`.<br/>`@Idempotent(ttlSeconds = 900L)` | Aynı anahtarın yeniden gönderiminde HTTP 409 döndürülecek süre (300L).<br/>*Uyarı:* Yanıtın Redis/bellekte tutulma süresidir; istemci yeniden deneme aralığına göre `300L–86400L` ayarlayın. |
 
 ```java
@@ -1204,7 +1204,7 @@ private String effect; // ALLOW or DENY
 | Öznitelik | Java Türü | Varsayılan Değer | Zorunlu | Geçerli Değerler ve Örnek | Açıklama ve Çalışma Zamanı Uyarıları |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | `value` | `String[]` | `{}` | Hayır (İsteğe Bağlı) | Sıfır veya daha fazla geçerli değer dizisi: `{"productCatalog"}` (Caffeine/Redis cache region names).<br/>`@AutoCacheable(value = {"productCatalog"}, key = "#id")` | Caffeine L1 veya Redis L2 önbellek adları listesi.<br/>*Uyarı:* Önbellek adları Caffeine/Redis yapılandırmasıyla eşleşmeli ve yazma metotları `@AutoCacheEvict` ile eşlenmelidir. |
-| `key` | `String` | `""` | Hayır (İsteğe Bağlı) | Metot parametrelerine başvuran SpEL ifadesi (örn. `"'product:' + #id"`) veya otomatik anahtar için `""`.<br/>`@AutoCacheable(value = {"products"}, key = "'sku:' + #skuCode")` | SpEL önbellek anahtarı (v0.1.1 belirlenimli olarak `EntityName:id` çözer).<br/>*Uyarı:* Çok kiracılı uygulamalarda kiracılar arası sızıntıyı önlemek için anahtara mutlaka kiracı kimliği ekleyin. |
+| `key` | `String` | `""` | Hayır (İsteğe Bağlı) | Metot parametrelerine başvuran SpEL ifadesi (örn. `"'product:' + #id"`) veya otomatik anahtar için `""`.<br/>`@AutoCacheable(value = {"products"}, key = "'sku:' + #skuCode")` | SpEL önbellek anahtarı (v0.1.2 belirlenimli olarak `EntityName:id` çözer).<br/>*Uyarı:* Çok kiracılı uygulamalarda kiracılar arası sızıntıyı önlemek için anahtara mutlaka kiracı kimliği ekleyin. |
 
 ```java
 @AutoCacheable(value = {"products"}, key = "#id")

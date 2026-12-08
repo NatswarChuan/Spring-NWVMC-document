@@ -1,4 +1,4 @@
-# 03. 13 Operator Filter Dinamis, Query Guardrails, Keyset O(1) & GraphQL SDL (`0.1.1`)
+# 03. 13 Operator Filter Dinamis, Query Guardrails, Keyset O(1) & GraphQL SDL (`0.1.2`)
 
 > **Bahasa**: **Bahasa Indonesia** | [English](../en/03_QUERY_AND_DATA_ACCESS.md) | [Tiếng Việt](../vi/03_QUERY_AND_DATA_ACCESS.md) | [日本語](../ja/03_QUERY_AND_DATA_ACCESS.md) | [中文](../zh/03_QUERY_AND_DATA_ACCESS.md) | [Semua 20 Bahasa](../README.md) | [Panduan Lengkap (EN)](../../GUIDE_EN.md) | [Portal Interaktif 20 Bahasa](../../index.html#query-operators)
 

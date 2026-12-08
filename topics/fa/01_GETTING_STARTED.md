@@ -1,4 +1,4 @@
-# 01. شروع سریع، قرارداد دو پوشه‌ای و عیب‌یابی Fail-Fast در زمان بالا آمدن (`0.1.1`)
+# 01. شروع سریع، قرارداد دو پوشه‌ای و عیب‌یابی Fail-Fast در زمان بالا آمدن (`0.1.2`)
 
 > **زبان‌ها**: **فارسی** | [English](../en/01_GETTING_STARTED.md) | [Tiếng Việt](../vi/01_GETTING_STARTED.md) | [日本語](../ja/01_GETTING_STARTED.md) | [中文](../zh/01_GETTING_STARTED.md) | [هر ۲۰ زبان](../README.md) | [راهنمای کامل (EN)](../../GUIDE_EN.md) | [پورتال تعاملی ۲۰ زبانه](../../index.html#quickstart)
 
@@ -6,7 +6,7 @@
 
 ## 1. قرارداد سخت‌گیرانه دو پوشه‌ای دامنه (`entity/` و `controller/`)
 
-برنامه‌های Spring Boot ساخته‌شده با **`io.github.natswarchuan:spring-nwvmc:0.1.1`** دامنه‌های کسب‌وکار را تنها در دو پوشه سازمان‌دهی می‌کنند:
+برنامه‌های Spring Boot ساخته‌شده با **`io.github.natswarchuan:spring-nwvmc:0.1.2`** دامنه‌های کسب‌وکار را تنها در دو پوشه سازمان‌دهی می‌کنند:
 
 1. `entity/`: موجودیت‌های JPA که از `BaseAuditEntity` ارث می‌برند (دارای کلید اصلی UUIDv7 و قفل خوش‌بینانه `@Version` داخلی)، همراه با قیود Bean Validation (`jakarta.validation.constraints.*`)، ایندکس‌های B-Tree و حاشیه‌نویسی‌های اعلانی (`@EntitySecurity`، `@FieldSecurity`، `@StateMachine`، `@AutoCode`، `@AutoSlug`، `@UniqueField`، `@ComputedField`، `@AuditTrail`، `@MultiTenant`).
 2. `controller/`: اینترفیس‌های نشانگر دارای `@AutoRestController` که `AutoApiController<E>` یا زیرمجموعه‌های ترکیبی مانند `AutoReadApi<E>` را گسترش می‌دهند (با پشتیبانی کامل از `@RequestBody`/`@RequestParam`/`@PathVariable` استاندارد Spring MVC).
@@ -26,7 +26,7 @@
   <dependency>
     <groupId>io.github.natswarchuan</groupId>
     <artifactId>spring-nwvmc</artifactId>
-    <version>0.1.1</version>
+    <version>0.1.2</version>
   </dependency>
 </dependencies>
 
@@ -46,7 +46,7 @@
 ```kotlin
 // Gradle (Kotlin DSL — build.gradle.kts)
 dependencies {
-    implementation("io.github.natswarchuan:spring-nwvmc:0.1.1")
+    implementation("io.github.natswarchuan:spring-nwvmc:0.1.2")
 }
 tasks.withType<JavaCompile> {
     options.compilerArgs.add("-parameters")
@@ -67,7 +67,7 @@ tasks.withType<JavaCompile> {
   <dependency>
     <groupId>com.github.NatswarChuan</groupId>
     <artifactId>Spring-NWVMC</artifactId>
-    <version>v0.1.1</version>
+    <version>v0.1.2</version>
   </dependency>
 </dependencies>
 ```

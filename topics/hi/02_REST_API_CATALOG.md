@@ -1,4 +1,4 @@
-# 02. 40 ऑटो-जनरेटेड REST अनुबंध और प्लेटफ़ॉर्म कंट्रोलर सूची (`0.1.1`)
+# 02. 40 ऑटो-जनरेटेड REST अनुबंध और प्लेटफ़ॉर्म कंट्रोलर सूची (`0.1.2`)
 
 > **भाषाएँ**: **हिन्दी** | [English](../en/02_REST_API_CATALOG.md) | [Tiếng Việt](../vi/02_REST_API_CATALOG.md) | [日本語](../ja/02_REST_API_CATALOG.md) | [中文](../zh/02_REST_API_CATALOG.md) | [सभी 20 भाषाएँ](../README.md) | [संपूर्ण मैनुअल (EN)](../../GUIDE_EN.md) | [20-भाषा इंटरैक्टिव पोर्टल](../../index.html#endpoints)
 

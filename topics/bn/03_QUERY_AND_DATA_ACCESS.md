@@ -1,4 +1,4 @@
-# 03. ১৩টি ডায়নামিক ফিল্টার অপারেটর, Query Guardrails, Keyset O(1) ও GraphQL SDL (`0.1.1`)
+# 03. ১৩টি ডায়নামিক ফিল্টার অপারেটর, Query Guardrails, Keyset O(1) ও GraphQL SDL (`0.1.2`)
 
 > **ভাষাসমূহ**: **বাংলা** | [English](../en/03_QUERY_AND_DATA_ACCESS.md) | [Tiếng Việt](../vi/03_QUERY_AND_DATA_ACCESS.md) | [日本語](../ja/03_QUERY_AND_DATA_ACCESS.md) | [中文](../zh/03_QUERY_AND_DATA_ACCESS.md) | [সকল ২০টি ভাষা](../README.md) | [সম্পূর্ণ ম্যানুয়াল (EN)](../../GUIDE_EN.md) | [২০-ভাষার ইন্টারঅ্যাক্টিভ পোর্টাল](../../index.html#query-operators)
 

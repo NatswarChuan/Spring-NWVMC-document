@@ -1,4 +1,4 @@
-# 02. Katalog 40 Kontrak REST Otomatis & Controller Platform Bawaan (`0.1.1`)
+# 02. Katalog 40 Kontrak REST Otomatis & Controller Platform Bawaan (`0.1.2`)
 
 > **Bahasa**: **Bahasa Indonesia** | [English](../en/02_REST_API_CATALOG.md) | [Tiếng Việt](../vi/02_REST_API_CATALOG.md) | [日本語](../ja/02_REST_API_CATALOG.md) | [中文](../zh/02_REST_API_CATALOG.md) | [Semua 20 Bahasa](../README.md) | [Panduan Lengkap (EN)](../../GUIDE_EN.md) | [Portal Interaktif 20 Bahasa](../../index.html#endpoints)
 

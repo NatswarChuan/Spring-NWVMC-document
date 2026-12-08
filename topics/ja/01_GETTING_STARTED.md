@@ -1,4 +1,4 @@
-# 01. クイックスタート、2ディレクトリ契約および Fail-Fast 起動診断（`0.1.1`）
+# 01. クイックスタート、2ディレクトリ契約および Fail-Fast 起動診断（`0.1.2`）
 
 > **言語**: [English](../en/01_GETTING_STARTED.md) | [Tiếng Việt](../vi/01_GETTING_STARTED.md) | **日本語** | [中文](../zh/01_GETTING_STARTED.md) | [全 20 言語一覧](../README.md) | [完全リファレンスマニュアル](../../GUIDE_JA.md) | [20言語インタラクティブポータル](../../index.html#quickstart)
 
@@ -6,7 +6,7 @@
 
 ## 1. 厳格な 2 ディレクトリドメイン契約（`entity/` と `controller/`）
 
-**`io.github.natswarchuan:spring-nwvmc:0.1.1`** を用いる Spring Boot アプリケーションは、業務ドメインを次の 2 つのディレクトリだけで構成します：
+**`io.github.natswarchuan:spring-nwvmc:0.1.2`** を用いる Spring Boot アプリケーションは、業務ドメインを次の 2 つのディレクトリだけで構成します：
 
 1. `entity/`: `BaseAuditEntity`（UUIDv7 主キーおよび `@Version` 楽観的ロックを内蔵）を継承する JPA エンティティ。Bean Validation（`jakarta.validation.constraints.*`）、B-Tree インデックス、および宣言的アノテーション（`@EntitySecurity`、`@FieldSecurity`、`@StateMachine`、`@AutoCode`、`@AutoSlug`、`@UniqueField`、`@ComputedField`、`@AuditTrail`、`@MultiTenant`）を記述します。
 2. `controller/`: `@AutoRestController` を付与し、`AutoApiController<E>` または `AutoReadApi<E>` などの機能別サブインターフェースを継承するマーカーインターフェース（標準 Spring MVC の `@RequestBody`/`@RequestParam`/`@PathVariable` も併用可能）。
@@ -26,7 +26,7 @@
   <dependency>
     <groupId>io.github.natswarchuan</groupId>
     <artifactId>spring-nwvmc</artifactId>
-    <version>0.1.1</version>
+    <version>0.1.2</version>
   </dependency>
 </dependencies>
 
@@ -46,7 +46,7 @@
 ```kotlin
 // Gradle (Kotlin DSL — build.gradle.kts)
 dependencies {
-    implementation("io.github.natswarchuan:spring-nwvmc:0.1.1")
+    implementation("io.github.natswarchuan:spring-nwvmc:0.1.2")
 }
 tasks.withType<JavaCompile> {
     options.compilerArgs.add("-parameters")
@@ -67,7 +67,7 @@ tasks.withType<JavaCompile> {
   <dependency>
     <groupId>com.github.NatswarChuan</groupId>
     <artifactId>Spring-NWVMC</artifactId>
-    <version>v0.1.1</version>
+    <version>v0.1.2</version>
   </dependency>
 </dependencies>
 ```

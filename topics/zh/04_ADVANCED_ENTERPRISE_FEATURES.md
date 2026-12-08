@@ -1,4 +1,4 @@
-# 04. 安全体系、多云存储、`@ServiceOverride`、可观测指标与 20 语言 i18n（`0.1.1`）
+# 04. 安全体系、多云存储、`@ServiceOverride`、可观测指标与 20 语言 i18n（`0.1.2`）
 
 > **语言**: [English](../en/04_ADVANCED_ENTERPRISE_FEATURES.md) | [Tiếng Việt](../vi/04_ADVANCED_ENTERPRISE_FEATURES.md) | [日本語](../ja/04_ADVANCED_ENTERPRISE_FEATURES.md) | **中文** | [全部 20 种语言](../README.md) | [完整参考手册](../../GUIDE_ZH.md) | [20 语言互动文档门户](../../index.html#security-rbac)
 
@@ -64,4 +64,4 @@
 
 内置 `FileStorageController`（`/api/v1/storage/*`）提供 `POST /upload`、`GET /download/{fileId}`、`GET /metadata/{fileId}`、`GET /exists/{fileId}`、`DELETE /{fileId}` 与 `POST /presigned-url`，由 `app.framework.storage.provider`（`LOCAL`/`S3`/`GCS`）与 `StorageCustomizer` 驱动。
 
-> **生产安全加固：** 暴露前请启用 `app.framework.security.require-authenticated-api-paths: true` 并在 Spring Security `SecurityFilterChain` 中保护 `/api/v1/storage/**`（同时配置 `max-file-size-bytes` 与允许的 MIME 类型）。
+> **生产安全加固：** 暴露前请启用 `app.framework.security.require-authenticated-api-paths: true` 并在 Spring Security `SecurityFilterChain` 中保护 `/api/v1/storage/**`（同时配置 `app.framework.storage.max-file-size` 与允许的 MIME 类型）。

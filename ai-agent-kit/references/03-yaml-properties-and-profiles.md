@@ -1,4 +1,4 @@
-# Spring-NWVMC (`0.1.1`) — Exact YAML Configuration Properties & Profiles
+# Spring-NWVMC (`0.1.2`) — Exact YAML Configuration Properties & Profiles
 
 > **100% Verified 1:1** against `controller-to-api-framework/src/main/java/io/github/natswarchuan/config/properties/*.java`.
 > Use ONLY these exact keys under `app.framework.*` and `spring-nwvmc.human-policies.*`.
@@ -69,11 +69,18 @@ app:
       row-level-security-enabled: true
       dynamic-database-rbac-enabled: true
       database-rbac-cache-ttl-seconds: 60
+      database-rbac-stale-grace-seconds: 300
       jwt-secret: ${JWT_SECRET}           # Shared across pods! >= 32 UTF-8 bytes (HS256) / >= 64 bytes (HS512)
       jwt-expiration-seconds: 3600
       fail-fast-weak-jwt-secret: true     # ALWAYS true in prod!
       default-deny-unannotated-entities: true   # Fail-closed: reject entities missing @EntitySecurity
       require-authenticated-api-paths: true     # Fail-closed: require auth on /api/v1/** (allowlist public GETs via SecurityIdentityCustomizer)
+      require-jwt-tenant-claim: true            # Fail-closed: require JWT tenantId claim matching X-Tenant-ID for non-bypass callers
+      trust-forwarded-headers: false            # Gate X-Forwarded-* parsing behind trusted reverse proxies only
+      graphql-introspection-enabled: false      # Disable __schema / __type introspection in prod
+      graphql-max-query-depth: 6                # Reject deeply nested GraphQL queries
+      graphql-max-query-complexity: 128         # Bound GraphQL execution cost
+      websocket-allowed-origin-patterns: https://app.example.com # Restrict STOMP CORS origins (defaults to loopback if blank)
 
     studio:
       enabled: false                      # ALWAYS false in prod!
@@ -181,6 +188,8 @@ app:
       jwt-secret: ${JWT_SECRET:DevOnlyLocalSecretKeyAtLeast32BytesLong!}
       fail-fast-weak-jwt-secret: false
       require-authenticated-api-paths: false
+      require-jwt-tenant-claim: false
+      graphql-introspection-enabled: true
     studio:
       enabled: true
       demo-token-endpoint-enabled: true
@@ -257,7 +266,7 @@ app:
         path-style-access: true
         presigned-url-ttl-seconds: 900
 
-# Google Cloud Storage (in 0.1.1+, GCS fails closed with StorageConfigurationException unless you supply a custom FileStorageProvider bean; prefer provider: LOCAL or S3)
+# Google Cloud Storage (in 0.1.2+, GCS fails closed with StorageConfigurationException unless you supply a custom FileStorageProvider bean; prefer provider: LOCAL or S3)
 # app.framework.storage.provider: GCS
 # app.framework.storage.gcs.bucket-name: ${GCS_BUCKET}
 # app.framework.storage.gcs.project-id: ${GCP_PROJECT_ID}

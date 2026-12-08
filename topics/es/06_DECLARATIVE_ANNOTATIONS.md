@@ -1,8 +1,8 @@
-# 06. Especificación Completa de las 60 Anotaciones Declarativas (`0.1.1`)
+# 06. Especificación Completa de las 60 Anotaciones Declarativas (`0.1.2`)
 
 > **Idiomas**: **Español** | [English](../en/06_DECLARATIVE_ANNOTATIONS.md) | [Tiếng Việt](../vi/06_DECLARATIVE_ANNOTATIONS.md) | [日本語](../ja/06_DECLARATIVE_ANNOTATIONS.md) | [中文](../zh/06_DECLARATIVE_ANNOTATIONS.md) | [Los 20 Idiomas](../README.md) | [Manual Completo (EN)](../../GUIDE_EN.md) | [Portal Interactivo (20 Idiomas)](../../index.html#annotations)
 
-Referencia técnica exhaustiva de las **60 Anotaciones Declarativas** de `io.github.natswarchuan:spring-nwvmc:0.1.1`, extraídas directamente del código Java `@interface`: paquete exacto, `@Target`, **todos los atributos**, tipo Java, valor por defecto, indicador obligatorio/opcional, **cómo usar**, **cuándo usar**, **cuándo NO usar y errores comunes**, y fragmentos Java verificados.
+Referencia técnica exhaustiva de las **60 Anotaciones Declarativas** de `io.github.natswarchuan:spring-nwvmc:0.1.2`, extraídas directamente del código Java `@interface`: paquete exacto, `@Target`, **todos los atributos**, tipo Java, valor por defecto, indicador obligatorio/opcional, **cómo usar**, **cuándo usar**, **cuándo NO usar y errores comunes**, y fragmentos Java verificados.
 
 ## Índice Rápido (60 Anotaciones)
 
@@ -135,7 +135,7 @@ ApiResponse<Map<String, String>> getTaxonomyEscapeHatchStats();
 - **Comportamiento en Ejecución**: Invoca delegateBean.delegateMethod mediante MethodHandle cacheado con validación completa y envoltura transaccional.
 - **Cómo Usar**: Declare un método en la interfaz con `path`, `httpMethod`, `delegateBean` y `delegateMethod` apuntando a un helper `@Component`.
 - **Cuándo Usar**: Úselo para acciones de dominio complejas como checkout, reembolso, aprobación o transacciones multi-entidad.
-- **Cuándo NO Usar y Precauciones**: En `0.1.1`, `@CustomEndpoint` se ejecuta dentro de `invokeProtectedOperation` (`@EntitySecurity` resuelve primero por verbo HTTP —`GET`/`HEAD`→`readRoles`, `DELETE`→`deleteRoles`, mutaciones→`writeRoles`— más `@RateLimit` e `@Idempotent` activos); coloque `@Transactional` en el `@Lazy @Service` delegado y use `@BusinessAction` para transiciones simples.
+- **Cuándo NO Usar y Precauciones**: En `0.1.2`, `@CustomEndpoint` se ejecuta dentro de `invokeProtectedOperation` (`@EntitySecurity` resuelve primero por verbo HTTP —`GET`/`HEAD`→`readRoles`, `DELETE`→`deleteRoles`, mutaciones→`writeRoles`— más `@RateLimit` e `@Idempotent` activos); coloque `@Transactional` en el `@Lazy @Service` delegado y use `@BusinessAction` para transiciones simples.
 
 | Atributo | Tipo Java | Valor por Defecto | Obligatorio | Valores Aceptados y Ejemplo | Descripción y Notas de Ejecución |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -266,7 +266,7 @@ ApiResponse<Void> deleteById(@AutoVariable("id") UUID id);
 - **Comportamiento en Ejecución**: Se extrae mediante DynamicQueryParameterParserHelper con validación de QueryGuardrailEnforcerUtil.
 - **Cómo Usar**: Colóquelo en parámetros de método como `@AutoParam(name = "status", required = false, defaultValue = "ACTIVE")`.
 - **Cuándo Usar**: Úselo cuando quiera interfaces 100% Pure Java sin imports de Spring Web para parámetros de consulta.
-- **Cuándo NO Usar y Precauciones**: No lo use para placeholders de ruta (`@AutoVariable`) ni cuerpo JSON (`@AutoBody`). `v0.1.1` también soporta `@RequestParam`.
+- **Cuándo NO Usar y Precauciones**: No lo use para placeholders de ruta (`@AutoVariable`) ni cuerpo JSON (`@AutoBody`). `v0.1.2` también soporta `@RequestParam`.
 
 | Atributo | Tipo Java | Valor por Defecto | Obligatorio | Valores Aceptados y Ejemplo | Descripción y Notas de Ejecución |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -1100,7 +1100,7 @@ private String effect; // ALLOW or DENY
 
 | Atributo | Tipo Java | Valor por Defecto | Obligatorio | Valores Aceptados y Ejemplo | Descripción y Notas de Ejecución |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `headerName` | `String` | `"X-Idempotency-Key"` | No (Opcional) | Nombre de cabecera HTTP válido (insensible a mayúsculas en red, ej. `"X-Idempotency-Key"`).<br/>`@Idempotent(headerName = "Idempotency-Key", ttlSeconds = 600L)` | Cabecera HTTP con la clave cliente; si se omite o va vacía se omite la deduplicación.<br/>*Precaución:* El cliente debe enviar un UUIDv7 único por operación y reutilizarlo en reintentos; inclúyalo en CORS `allowedHeaders`. |
+| `headerName` | `String` | `"X-Idempotency-Key"` | No (Opcional) | Nombre de cabecera HTTP válido (insensible a mayúsculas en red, ej. `"X-Idempotency-Key"`).<br/>`@Idempotent(headerName = "Idempotency-Key", ttlSeconds = 600L)` | Cabecera HTTP con la clave cliente; acepta tanto `"Idempotency-Key"` como `"X-Idempotency-Key"` (valores conflictivos en ambas devuelven `400 Bad Request`; ausente o vacía omite el bloqueo).<br/>*Precaución:* El cliente debe enviar un UUIDv7 único por operación y reutilizarlo en reintentos; inclúyalo en CORS `allowedHeaders`. |
 | `ttlSeconds` | `long` | `300L` | No (Opcional) | Número positivo (`>= 1`) en segundos; ej. `300L`.<br/>`@Idempotent(ttlSeconds = 900L)` | Ventana en segundos durante la cual reintentar la clave devuelve HTTP 409 Conflict (300L).<br/>*Precaución:* Ventana de retención en caché/Redis; configure `300L–86400L` según el horizonte de reintento (ej. 24h en pagos). |
 
 ```java
@@ -1204,7 +1204,7 @@ private String effect; // ALLOW or DENY
 | Atributo | Tipo Java | Valor por Defecto | Obligatorio | Valores Aceptados y Ejemplo | Descripción y Notas de Ejecución |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | `value` | `String[]` | `{}` | No (Opcional) | Arreglo de cero o más valores válidos: `{"productCatalog"}` (Caffeine/Redis cache region names).<br/>`@AutoCacheable(value = {"productCatalog"}, key = "#id")` | Nombres lógicos de caché respaldados por Caffeine L1 o Redis L2.<br/>*Precaución:* Los nombres deben coincidir con sus regiones Caffeine/Redis; empareje cada escritura con `@AutoCacheEvict` para evitar datos obsoletos. |
-| `key` | `String` | `""` | No (Opcional) | Expresión SpEL referenciando argumentos del método (ej. `"'product:' + #id"`) o `""` para clave automática.<br/>`@AutoCacheable(value = {"products"}, key = "'sku:' + #skuCode")` | Expresión SpEL de clave (v0.1.1 resuelve `EntityName:id` de forma determinista).<br/>*Precaución:* En aplicaciones multi-tenant, incluya siempre el ID de inquilino en la clave para evitar contaminación entre inquilinos. |
+| `key` | `String` | `""` | No (Opcional) | Expresión SpEL referenciando argumentos del método (ej. `"'product:' + #id"`) o `""` para clave automática.<br/>`@AutoCacheable(value = {"products"}, key = "'sku:' + #skuCode")` | Expresión SpEL de clave (v0.1.2 resuelve `EntityName:id` de forma determinista).<br/>*Precaución:* En aplicaciones multi-tenant, incluya siempre el ID de inquilino en la clave para evitar contaminación entre inquilinos. |
 
 ```java
 @AutoCacheable(value = {"products"}, key = "#id")

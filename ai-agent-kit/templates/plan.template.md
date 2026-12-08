@@ -1,7 +1,7 @@
 # Technical Implementation Plan: <Feature Name>
 
 - **Spec Source:** [`./spec.md`](./spec.md) (`STATUS: APPROVED` — zero unresolved `[NEEDS CLARIFICATION]`)
-- **Target Version:** `io.github.natswarchuan:spring-nwvmc:0.1.1`
+- **Target Version:** `io.github.natswarchuan:spring-nwvmc:0.1.2`
 
 ---
 
@@ -25,9 +25,9 @@
 - [ ] `@StateMachine.transitions` uses colon syntax (`"FROM:TO1,TO2"`), called via `?targetState=`, rejecting illegal jumps with HTTP `422`.
 - [ ] Query operators use exact `FilterOperatorConstant` dot syntax (`.eq`, `.ne`, `.like`, `.startsWith`, `.endsWith`, `.gt`, `.gte`, `.lt`, `.lte`, `.in`, `.notIn`, `.between`, `.null`).
 - [ ] Framework `@AutoComponent` helpers injected via `ObjectProvider<T>`.
-- [ ] AOP `@Service` beans are **non-final**, **`@Lazy`**, and injected lazily (`ObjectProvider<MyService>` / `@Lazy`) by callers; ZERO `@Transactional` on `final` classes (`0.1.1` orders aspects strictly after `ExposeInvocationInterceptor` and supports method-level `@TargetDataSource` natively).
-- [ ] `@Idempotent` uses `HttpHeaderConstant.HEADER_X_IDEMPOTENCY_KEY` (or `AopConstant.HEADER_IDEMPOTENCY_KEY`) when clients send `X-Idempotency-Key`.
-- [ ] `@CustomEndpoint` and `@ServiceOverride` route through `invokeProtectedOperation` (`0.1.1` resolves RBAC by HTTP verb first: `GET`/`HEAD` -> `readRoles`, `DELETE` -> `deleteRoles`, other HTTP verbs -> `writeRoles`; unannotated methods outside `SecurityConstant.READ_OPERATIONS` fail-close to `writeRoles` unless granted via `@SecurityPolicyEntity`/`SecurityIdentityCustomizer`) and delegate beans enforce transactions/domain checks; `readDto` controllers host ONLY routes returning that DTO shape.
+- [ ] AOP `@Service` beans are **non-final**, **`@Lazy`**, and injected lazily (`ObjectProvider<MyService>` / `@Lazy`) by callers; ZERO `@Transactional` on `final` classes (`0.1.2` orders aspects strictly after `ExposeInvocationInterceptor` and supports method-level `@TargetDataSource` natively).
+- [ ] `@Idempotent` uses standard `HttpHeaderConstant.HEADER_IDEMPOTENCY_KEY` (`"Idempotency-Key"`; `"X-Idempotency-Key"` alias also accepted alone without conflicting dual headers).
+- [ ] `@CustomEndpoint` and `@ServiceOverride` route through `invokeProtectedOperation` (`0.1.2` resolves RBAC by HTTP verb first: `GET`/`HEAD` -> `readRoles`, `DELETE` -> `deleteRoles`, other HTTP verbs -> `writeRoles`; unannotated methods outside `SecurityConstant.READ_OPERATIONS` fail-close to `writeRoles` unless granted via `@SecurityPolicyEntity`/`SecurityIdentityCustomizer`) and delegate beans enforce transactions/domain checks; `readDto` controllers host ONLY routes returning that DTO shape.
 - [ ] `application.yml` keeps `studio.enabled: false`, `demo-token-endpoint-enabled: false`, `default-deny-unannotated-entities: true`, `require-authenticated-api-paths: true`, `fail-fast-weak-jwt-secret: true`, `ddl-auto: validate`.
 
 ---

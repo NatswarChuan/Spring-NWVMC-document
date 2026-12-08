@@ -1,7 +1,7 @@
-# Spring-NWVMC `0.1.1` — 技术参考手册（中文）
+# Spring-NWVMC `0.1.2` — 技术参考手册（中文）
 
-> **制品坐标**: `io.github.natswarchuan:spring-nwvmc:0.1.1`（独立 `spring-boot-dependencies:3.3.5` BOM） | JitPack: `com.github.NatswarChuan:Spring-NWVMC:v0.1.1`  
-> **运行基线**: Java 21 LTS (Virtual Threads) · Spring Boot `3.2.5` / `3.3.5` / `3.4.0` · GraalVM AOT `RuntimeHints`  
+> **制品坐标**: `io.github.natswarchuan:spring-nwvmc:0.1.2`（独立 `spring-boot-dependencies:3.3.5` BOM） | JitPack: `com.github.NatswarChuan:Spring-NWVMC:v0.1.2`  
+> **运行基线**: Java 21 LTS (Virtual Threads) · Spring Boot `3.3.5` / `3.4.5` / `3.5.0` · GraalVM AOT `RuntimeHints`  
 > **专题文档（支持全部20种语言）**: [快速上手](topics/zh/01_GETTING_STARTED.md) · [40 项端点契约](topics/zh/02_REST_API_CATALOG.md) · [查询与 GraphQL](topics/zh/03_QUERY_AND_DATA_ACCESS.md) · [安全、指标与 i18n](topics/zh/04_ADVANCED_ENTERPRISE_FEATURES.md) · [8 个 SPI 扩展点](topics/zh/05_SPRING_ECOSYSTEM_SPIS.md) · [60 个声明式注解完整规范](topics/zh/06_DECLARATIVE_ANNOTATIONS.md) · [AI-Agent 集成工具包](topics/zh/07_AI_AGENT_ADOPTION_KIT.md) · [全部20种语言索引](topics/README.md)  
 > **语言切换**: [English](GUIDE_EN.md) | [Tiếng Việt](GUIDE_VI.md) | [日本語](GUIDE_JA.md) | 中文 | [20语言文档门户](index.html)
 
@@ -11,7 +11,7 @@
 
 `controller-to-api-framework` 提供 `60` 个 Pure Java 声明式注解（含数据库驱动动态 RBAC）、`9` 个可组合能力接口（`AutoReadApi`..`AutoAiApi`）、强类型 `@ConfigurationProperties` 配置元数据（`META-INF/spring-configuration-metadata.json`）、多语言资源包（`classpath:i18n/messages*.properties`）以及 GraalVM Native Image `RuntimeHints`（`META-INF/spring/aot.factories`）。
 
-- **双目录极简业务模型（`entity/` 与 `controller/`）**: 应用层仅需继承 `BaseAuditEntity`（内置 `@Version` 乐观锁冲突返回 `409 Conflict` 及 `JpaAssociationReferenceUtil` 外键引用解析）声明 JPA 实体，以及继承 `AutoApiController<E>` 或只读/按需组合接口（如 `AutoReadApi<E>`）声明控制器接口（支持 `@AutoRestController(readDto, createDto, updateDto)` 及标准 Spring MVC 的 `@RequestBody`/`@RequestParam`/`@PathVariable`）。框架本身仅在 AOT、`@ConfigurationProperties`、`AspectOrderConstant`/`@Order`、3 个核心 `@Transactional` 服务与 `CustomContainerErrorController` 中保留 `20` 行静态 Spring 导入（分布于 `18` 个类）。
+- **双目录极简业务模型（`entity/` 与 `controller/`）**: 应用层仅需继承 `BaseAuditEntity`（内置 `@Version` 乐观锁冲突返回 `409 Conflict` 及 `JpaAssociationReferenceUtil` 外键引用解析）声明 JPA 实体，以及继承 `AutoApiController<E>` 或只读/按需组合接口（如 `AutoReadApi<E>`）声明控制器接口（支持 `@AutoRestController(readDto, createDto, updateDto)` 及标准 Spring MVC 的 `@RequestBody`/`@RequestParam`/`@PathVariable`）。框架本身仅在 AOT/自动装配（`autoconfigure/` 3 个类、`AotConstant`、`AotRuntimeHintsUtil`）、`@ConfigurationProperties`（`config/properties/` 4 个类）、`AspectOrderConstant` 与 5 个 `@Order` 切面、3 个核心 `@Transactional` 服务以及 `CustomContainerErrorController` 中保留 `31` 行静态 Spring 导入（分布于 `19` 个基础设施类）。
 - **`MethodHandle` 热路径调用**: `MethodHandleCacheUtil` 与 `LambdaAccessorUtil` 消除动态代理热路径的反射 `Method.invoke` 开销。
 - **UUIDv7 主键（`UuidUtil.generateUuidV7`）**: 基于时间单调递增的 RFC 9562 主键兼顾 B-Tree 顺序写入局部性与 `O(1)` `/keyset` 游标分页。
 - **安全与容错边界**: `GlobalExceptionHandler`、`CustomContainerErrorController`（`/error`）与 `ExceptionCauseUnwrapperUtil` 在服务端记录完整堆栈的同时向调用方返回脱敏 `ApiResponse<Void>` 及 `X-Request-ID` / W3C `traceparent` 响应头。
@@ -29,10 +29,15 @@
   <dependency>
     <groupId>io.github.natswarchuan</groupId>
     <artifactId>spring-nwvmc</artifactId>
-    <version>0.1.1</version>
+    <version>0.1.2</version>
   </dependency>
-  <!-- 可选扩展：如需启用 STOMP /ws-connect 请显式声明（0.1.1 起为 optional） -->
+  <!-- 可选扩展：如需启用 Swagger UI 或 STOMP /ws-connect 请显式声明（0.1.2 起为 optional） -->
   <!--
+  <dependency>
+    <groupId>org.springdoc</groupId>
+    <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
+    <version>2.6.0</version>
+  </dependency>
   <dependency>
     <groupId>org.springframework.boot</groupId>
     <artifactId>spring-boot-starter-websocket</artifactId>
@@ -53,9 +58,11 @@
 </build>
 ```
 
+> **0.1.2 安全与核心增强：** 新增 `require-jwt-tenant-claim: true`、`trust-forwarded-headers: false`、`graphql-introspection-enabled: false`、`graphql-max-query-depth: 6`、`graphql-max-query-complexity: 128`、`websocket-allowed-origin-patterns`；通过无参动态 `CaffeineCacheManager` 自动支持自定义 `@AutoCacheable` 区域；WebSocket/Webhook 广播前执行 `@FieldSecurity` 最小权限脱敏；优先使用标准 `Idempotency-Key` 请求头（兼容 `X-Idempotency-Key`）；可选查询参数支持 `@AutoParam(required = false)`。
+
 ```kotlin
 dependencies {
-  implementation("io.github.natswarchuan:spring-nwvmc:0.1.1")
+  implementation("io.github.natswarchuan:spring-nwvmc:0.1.2")
 }
 tasks.withType<JavaCompile> {
   options.compilerArgs.add("-parameters")
@@ -75,7 +82,7 @@ tasks.withType<JavaCompile> {
   <dependency>
     <groupId>com.github.NatswarChuan</groupId>
     <artifactId>Spring-NWVMC</artifactId>
-    <version>v0.1.1</version>
+    <version>v0.1.2</version>
   </dependency>
 </dependencies>
 ```
@@ -205,13 +212,13 @@ mvn -Ppublish org.cyclonedx:cyclonedx-maven-plugin:2.9.1:makeAggregateBom "-Dcyc
 | :--- | :--- | :--- | :--- |
 | `@AutoRestController` | `basePath=""`, `path=""`, `entityName=""`, `enabledEndpoints={}`, `disabledEndpoints={}`, `enableNestedSubResources=false`, `readDto/createDto/updateDto=Void.class` | 在继承 `AutoApiController<E>` 或 `AutoReadApi<E>` 的接口上声明，零模板代码暴露 CRUD 与统计契约。 | 切勿贴在普通 `@RestController` 实现类或无对应 JPA 实体的流程上；公开只读目录优先继承 `AutoReadApi<E>`。 |
 | `@ServiceOverride` | `targetBean=Void.class`, `beanName=""`, `methodName=""`, `bypassAutoDispatch=true` | 需接管某个自动契约方法并路由到自定义 Spring Bean 逻辑时使用。 | 新增自定义 URL 请用 `@CustomEndpoint`；`targetBean` 必须传 `Class<?>`（按名称路由用 `beanName`）。 |
-| `@CustomEndpoint` | `path=""`, `httpMethod="GET"`, `delegateBean=""`, `delegateMethod=""`, `summary=""`, `description=""` | 在实体下扩展结账、审批等业务子端点并委托给独立 Spring `@Component`/`@Service` 时使用。 | `delegateBean` 不能为空且不可使用框架内部 `@AutoService`；`0.1.1` 起统一经过 `invokeProtectedOperation` 鉴权与限流保护后分发（`ControllerOperationVerbUtil` 按 HTTP 动词优先：`GET`/`HEAD`->`readRoles`、`DELETE`->`deleteRoles`、写操作->`writeRoles`，仅无注解方法回退到 `READ_OPERATIONS`/`writeRoles`）。 |
+| `@CustomEndpoint` | `path=""`, `httpMethod="GET"`, `delegateBean=""`, `delegateMethod=""`, `summary=""`, `description=""` | 在实体下扩展结账、审批等业务子端点并委托给独立 Spring `@Component`/`@Service` 时使用。 | `delegateBean` 不能为空且不可使用框架内部 `@AutoService`；`0.1.2` 起统一经过 `invokeProtectedOperation` 鉴权与限流保护后分发（`ControllerOperationVerbUtil` 按 HTTP 动词优先：`GET`/`HEAD`->`readRoles`、`DELETE`->`deleteRoles`、写操作->`writeRoles`，仅无注解方法回退到 `READ_OPERATIONS`/`writeRoles`）。 |
 | `@EntitySecurity` | `readRoles={}`, `writeRoles={}`, `deleteRoles={}`, `permitAll=false`, `ownerField=""`, `bypassOwnerRoles={"ROLE_ADMIN","ROLE_SUPER_ADMIN"}`, `permissions={}` | 对实体强制执行 RBAC 角色校验与基于 `ownerField` 的行级数据隔离。 | 开启 `permitAll=true` 会同时放行 READ/WRITE/DELETE 全操作（除非被 `@SecurityPolicyEntity` 覆盖），公开目录务必配合 `AutoReadApi<E>` 或 `disabledEndpoints`。 |
 | `@FieldSecurity` | `viewRoles={}`, `maskPattern="******"`, `nullifyInsteadOfMask=false` | 无权调用方查询数据时自动遮蔽敏感列或置 `null`。 | 非字符串类型（`BigDecimal`、日期、`UUID`）已由 `FieldMaskingExecutionHelper` 自动置 `null`；仅当希望 `String` 字段输出 `null` 而非 `"******"` 时开启 `nullifyInsteadOfMask=true`。 |
 | `@MultiTenant` | `tenantField="tenantId"`, `bypassTenantRoles={"ROLE_SUPER_ADMIN"}` | SaaS 多租户行级隔离（缺少租户上下文时拒绝 `403` 并阻断跨租户 IDOR）。 | 切勿贴在全局公共字典表（如货币、国家码）上。 |
 | `@StateMachine` | `initial="ACTIVE"`, `transitions={}`, `deletableStates={}` | 订单、支付单等需要严格约束合法状态流转和允许删除状态的实体。 | 静态分类配置表无需启用；务必将允许软删的状态显式加入 `deletableStates`。 |
 | `@DistributedLock` | `key=""`, `waitTimeMs=3000L`, `leaseTimeMs=5000L` | 库存扣减、账户余额变更等高并发临界区通过 SpEL `key` 串行加锁。 | 高并发下避免留空 `key=""` 造成粗粒度锁争用，应指定细粒度键如 `"'sku:' + #skuCode"`。 |
-| `@Idempotent` | `headerName="X-Idempotency-Key"`, `ttlSeconds=300L` | 创建订单或发起扣款接口防重复提交与并发重放（冲突返回 `409 Conflict`）。 | 只读 `GET` 接口不要标注；空 `X-Idempotency-Key` 头将跳过幂等校验。 |
+| `@Idempotent` | `headerName="X-Idempotency-Key"`, `ttlSeconds=300L` | 创建订单或发起扣款接口防重复提交与并发重放（冲突返回 `409`；同时兼容标准 `Idempotency-Key` 与 `X-Idempotency-Key`）。 | 只读 `GET` 接口不要标注；缺失/空请求头跳过校验，冲突双头返回 `400 Bad Request`；默认 Caffeine 仅支持单 JVM，多实例请注册 `IdempotencyStoreProvider`。 |
 | `@RateLimit` | `requests=60`, `windowSeconds=60`, `partitionKey="IP"` | 按 `"IP"`/`"clientIp"`、`"USER"`（匿名自动回退 IP）、`"TENANT"`、`"GLOBAL"` 或 SpEL `#expr` 限流。 | 需要用户/租户隔离时避免使用 `"GLOBAL"`；允许请求返回 `X-RateLimit-Remaining`/`X-RateLimit-Reset`，超限返回 `HTTP 429` 与 `Retry-After`。 |
 | `@HttpCacheable` | `maxAgeSeconds=60`, `isPrivate=false`, `mustRevalidate=true`, `generateETag=true` | 较稳定的只读响应启用 RFC 7232 弱 ETag（`W/"..."`）与 HTTP `304 Not Modified`。 | 包含个人隐私或租户隔离数据的端点切勿保持 `isPrivate=false`（公有缓存可导致越权缓存污染）。 |
 | `@SecurityRoleEntity` 等 17 个 DB-RBAC | `cacheTtlSeconds=60L`, `enabled=true`, `priority=100` 及 14 个字段标记注解 | 由数据库实时表管理角色、权限、动态字段掩码与 `DENY > ALLOW` 策略规则。 | 缺少必填标记或在同类中重复标注同一单值标记注解均会被 `DatabaseRbacFailFastValidatorUtil` 启动 Fail-Fast 拦截。 |
@@ -222,7 +229,7 @@ mvn -Ppublish org.cyclonedx:cyclonedx-maven-plugin:2.9.1:makeAggregateBom "-Dcyc
 
 > 交互式门户：[`docs/index.html#ai-agent-kit`](index.html#ai-agent-kit) · 中文专题文档：[07. AI-Agent 集成工具包](topics/zh/07_AI_AGENT_ADOPTION_KIT.md) · LLM 索引：[`llms.txt`](../llms.txt)
 
-通过内置的 **SDD + TDD 通用 AI-Agent Adoption Kit**（`INTRO.md`、`RULES.md`、`SKILL.md`、`CHECKLIST.md`、6 份机器校验 `references/01..06` 含 **SDD 与 TDD 实战手册**、`templates/{spec,plan,tasks}.template.md` 模板及 8 套即插 `adapters/`），可让 **所有主流 AI 编程代理与大模型**（Antigravity/Gemini、Claude Code、OpenAI Codex、Cursor、GitHub Copilot、Windsurf、Cline/Roo Code、ChatGPT、DeepSeek、Qwen、Grok 等）按规范驱动与测试驱动零幻觉精准交付 Spring-NWVMC `0.1.1`：
+通过内置的 **SDD + TDD 通用 AI-Agent Adoption Kit**（`INTRO.md`、`RULES.md`、`SKILL.md`、`CHECKLIST.md`、6 份机器校验 `references/01..06` 含 **SDD 与 TDD 实战手册**、`templates/{spec,plan,tasks}.template.md` 模板及 8 套即插 `adapters/`），可让 **所有主流 AI 编程代理与大模型**（Antigravity/Gemini、Claude Code、OpenAI Codex、Cursor、GitHub Copilot、Windsurf、Cline/Roo Code、ChatGPT、DeepSeek、Qwen、Grok 等）按规范驱动与测试驱动零幻觉精准交付 Spring-NWVMC `0.1.2`：
 
 ```powershell
 # Windows（PowerShell — 在您的 Spring Boot 项目根目录直接运行，无需提前克隆仓库）

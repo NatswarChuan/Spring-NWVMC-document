@@ -1,4 +1,4 @@
-# 04. امنیت، ذخیره‌سازی چندابری، `@ServiceOverride`، معیارها و بین‌المللی‌سازی ۲۰ زبانه (`0.1.1`)
+# 04. امنیت، ذخیره‌سازی چندابری، `@ServiceOverride`، معیارها و بین‌المللی‌سازی ۲۰ زبانه (`0.1.2`)
 
 > **زبان‌ها**: **فارسی** | [English](../en/04_ADVANCED_ENTERPRISE_FEATURES.md) | [Tiếng Việt](../vi/04_ADVANCED_ENTERPRISE_FEATURES.md) | [日本語](../ja/04_ADVANCED_ENTERPRISE_FEATURES.md) | [中文](../zh/04_ADVANCED_ENTERPRISE_FEATURES.md) | [هر ۲۰ زبان](../README.md) | [راهنمای کامل (EN)](../../GUIDE_EN.md) | [پورتال تعاملی ۲۰ زبانه](../../index.html#security-rbac)
 

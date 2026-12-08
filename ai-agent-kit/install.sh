@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Installs the Spring-NWVMC (0.1.1) AI-Agent Adoption Kit into any Spring Boot project.
+# Installs the Spring-NWVMC (0.1.2) AI-Agent Adoption Kit into any Spring Boot project.
 # Works BOTH locally (inside a cloned repo) AND remotely (downloads each file once into a
 # temporary staging directory with TLS 1.2 + retries + symlink protection).
 #
@@ -208,9 +208,9 @@ install_skill_tree() {
 }
 
 if [[ "$IS_LOCAL_KIT" == "true" ]]; then
-  echo "Installing Spring-NWVMC (0.1.1) AI-Agent Adoption Kit -> $RESOLVED_TARGET (source=local, agent=$AGENT)"
+  echo "Installing Spring-NWVMC (0.1.2) AI-Agent Adoption Kit -> $RESOLVED_TARGET (source=local, agent=$AGENT)"
 else
-  echo "Installing Spring-NWVMC (0.1.1) AI-Agent Adoption Kit -> $RESOLVED_TARGET (source=$RAW_BASE_URL, agent=$AGENT)"
+  echo "Installing Spring-NWVMC (0.1.2) AI-Agent Adoption Kit -> $RESOLVED_TARGET (source=$RAW_BASE_URL, agent=$AGENT)"
 fi
 echo "  Note: Skill tree files (.agents/skills/... and .claude/skills/...) refresh on each run; existing root adapters are preserved unless --force is passed."
 

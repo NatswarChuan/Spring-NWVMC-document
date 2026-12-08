@@ -1,4 +1,4 @@
-# 05. 8 SPI Customizer Arayüzü, `@CustomEndpoint` ve `@ServiceOverride` (`0.1.1`)
+# 05. 8 SPI Customizer Arayüzü, `@CustomEndpoint` ve `@ServiceOverride` (`0.1.2`)
 
 > **Diller**: **Türkçe** | [English](../en/05_SPRING_ECOSYSTEM_SPIS.md) | [Tiếng Việt](../vi/05_SPRING_ECOSYSTEM_SPIS.md) | [日本語](../ja/05_SPRING_ECOSYSTEM_SPIS.md) | [中文](../zh/05_SPRING_ECOSYSTEM_SPIS.md) | [Tüm 20 Dil](../README.md) | [Tam Kılavuz (EN)](../../GUIDE_EN.md) | [20 Dilli Etkileşimli Portal](../../index.html#customizers)
 
@@ -22,7 +22,7 @@
 `7` çekirdek telemetri grubundaki (`CustomizerGroupConstant`) etkin bean’ler `GET /api/v1/system/customizers` üzerinden incelenebilir (`StorageCustomizer`, `StorageCustomizerRegistryHelper` tarafından ayrı yönetilir).
 
 
-> **Etkin Çalışma Zamanı Kesicisi vs. Meta Veri/Telemetri Kancaları (`0.1.1`):** `SecurityIdentityCustomizer` her istekte `SecurityFilterChainBridge` ve `SecurityAuthorityDecisionHelper` tarafından çalıştırılır; diğer `7` özelleştirici `GET /api/v1/system/customizers` için meta veri/telemetri kaydeder.
+> **Etkin Çalışma Zamanı Kesicisi vs. Meta Veri/Telemetri Kancaları (`0.1.2`):** `SecurityIdentityCustomizer` her istekte `SecurityFilterChainBridge` ve `SecurityAuthorityDecisionHelper` tarafından çalıştırılır; diğer `7` özelleştirici `GET /api/v1/system/customizers` için meta veri/telemetri kaydeder.
 
 ---
 

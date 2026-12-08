@@ -1,4 +1,4 @@
-# 07. यूनिवर्सल AI-Agent एडॉप्शन किट (`SKILL` · `RULES` · `INTRO` · `CHECKLIST` और `llms.txt`, `0.1.1`)
+# 07. यूनिवर्सल AI-Agent एडॉप्शन किट (`SKILL` · `RULES` · `INTRO` · `CHECKLIST` और `llms.txt`, `0.1.2`)
 
 > **भाषाएँ**: **हिन्दी** | [English](../en/07_AI_AGENT_ADOPTION_KIT.md) | [Tiếng Việt](../vi/07_AI_AGENT_ADOPTION_KIT.md) | [日本語](../ja/07_AI_AGENT_ADOPTION_KIT.md) | [中文](../zh/07_AI_AGENT_ADOPTION_KIT.md) | [सभी 20 भाषाएँ](../README.md) | [संपूर्ण मैनुअल (EN)](../../GUIDE_EN.md) | [20-भाषा इंटरैक्टिव पोर्टल](../../index.html#ai-agent-kit)
 
@@ -6,11 +6,11 @@
 
 ## 1. उद्देश्य और किट आर्किटेक्चर (`ai-agent-kit/`)
 
-**Spring-NWVMC AI-Agent Adoption Kit** ([`ai-agent-kit/`](../../../ai-agent-kit/)) बाज़ार के **प्रत्येक AI कोडिंग एजेंट और LLM** को स्रोत कोड से मशीन-सत्यापित 1:1 तथ्य (`6` सटीक Java पैकेज में `60` एनोटेशन, `133` एट्रिब्यूट, `40` ऑटो एंडपॉइंट, सटीक `app.framework.*` कुंजियाँ और प्रमाणित `0.1.1` रनटाइम नियम) प्रदान करता है ताकि बिना किसी भ्रम या त्रुटि के पहली बार में सही एकीकरण हो सके।
+**Spring-NWVMC AI-Agent Adoption Kit** ([`ai-agent-kit/`](../../../ai-agent-kit/)) बाज़ार के **प्रत्येक AI कोडिंग एजेंट और LLM** को स्रोत कोड से मशीन-सत्यापित 1:1 तथ्य (`6` सटीक Java पैकेज में `60` एनोटेशन, `133` एट्रिब्यूट, `40` ऑटो एंडपॉइंट, सटीक `app.framework.*` कुंजियाँ और प्रमाणित `0.1.2` रनटाइम नियम) प्रदान करता है ताकि बिना किसी भ्रम या त्रुटि के पहली बार में सही एकीकरण हो सके।
 
 | फ़ाइल / डायरेक्टरी | भूमिका |
 | :--- | :--- |
-| [`ai-agent-kit/INTRO.md`](../../../ai-agent-kit/INTRO.md) | आर्किटेक्चर परिचय: Maven Central `io.github.natswarchuan:spring-nwvmc:0.1.1` व JitPack `v0.1.1`, 2-डायरेक्टरी अनुबंध (`entity/` + `controller/`), 9 संयोज्य इंटरफ़ेस, 6 एनोटेशन पैकेज, 6 अंतर्निहित सबसिस्टम |
+| [`ai-agent-kit/INTRO.md`](../../../ai-agent-kit/INTRO.md) | आर्किटेक्चर परिचय: Maven Central `io.github.natswarchuan:spring-nwvmc:0.1.2` व JitPack `v0.1.2`, 2-डायरेक्टरी अनुबंध (`entity/` + `controller/`), 9 संयोज्य इंटरफ़ेस, 6 एनोटेशन पैकेज, 6 अंतर्निहित सबसिस्टम |
 | [`ai-agent-kit/RULES.md`](../../../ai-agent-kit/RULES.md) | सख्त एंटी-हैलुसिनेशन नियम जो हर सत्यापित रनटाइम सावधानी दर्ज करते हैं |
 | [`ai-agent-kit/SKILL.md`](../../../ai-agent-kit/SKILL.md) | प्रगतिशील `spring-nwvmc-adoption` कौशल: 7 चरणबद्ध वर्कफ़्लो और 15 मूल-कारण समस्या निवारण तालिका |
 | [`ai-agent-kit/CHECKLIST.md`](../../../ai-agent-kit/CHECKLIST.md) | हैंडओवर से पहले 7-चरणीय सत्यापन द्वार (Pre-Flight -> डिज़ाइन -> रनटाइम सावधानियाँ -> प्रोडक्शन लॉकडाउन -> प्रदर्शन -> `mvn clean verify`) |

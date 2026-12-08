@@ -1,4 +1,4 @@
-# 03. 13 种动态过滤运算符、查询护栏、O(1) 游标分页与 GraphQL SDL（`0.1.1`）
+# 03. 13 种动态过滤运算符、查询护栏、O(1) 游标分页与 GraphQL SDL（`0.1.2`）
 
 > **语言**: [English](../en/03_QUERY_AND_DATA_ACCESS.md) | [Tiếng Việt](../vi/03_QUERY_AND_DATA_ACCESS.md) | [日本語](../ja/03_QUERY_AND_DATA_ACCESS.md) | **中文** | [全部 20 种语言](../README.md) | [完整参考手册](../../GUIDE_ZH.md) | [20 语言互动文档门户](../../index.html#query-operators)
 

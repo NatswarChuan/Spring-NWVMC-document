@@ -1,4 +1,4 @@
-# 05. 8 SPI Customizer इंटरफ़ेस, `@CustomEndpoint` और `@ServiceOverride` (`0.1.1`)
+# 05. 8 SPI Customizer इंटरफ़ेस, `@CustomEndpoint` और `@ServiceOverride` (`0.1.2`)
 
 > **भाषाएँ**: **हिन्दी** | [English](../en/05_SPRING_ECOSYSTEM_SPIS.md) | [Tiếng Việt](../vi/05_SPRING_ECOSYSTEM_SPIS.md) | [日本語](../ja/05_SPRING_ECOSYSTEM_SPIS.md) | [中文](../zh/05_SPRING_ECOSYSTEM_SPIS.md) | [सभी 20 भाषाएँ](../README.md) | [संपूर्ण मैनुअल (EN)](../../GUIDE_EN.md) | [20-भाषा इंटरैक्टिव पोर्टल](../../index.html#customizers)
 
@@ -22,7 +22,7 @@
 `7` मुख्य टेलीमेट्री समूहों (`CustomizerGroupConstant`) के सक्रिय बीन्स `GET /api/v1/system/customizers` द्वारा देखे जा सकते हैं (`StorageCustomizer` को `StorageCustomizerRegistryHelper` अलग से प्रबंधित करता है)।
 
 
-> **सक्रिय रनटाइम इंटरसेप्टर बनाम मेटाडेटा/टेलीमेट्री हुक्स (`0.1.1`):** `SecurityIdentityCustomizer` हर अनुरोध पर `SecurityFilterChainBridge` व `SecurityAuthorityDecisionHelper` द्वारा सक्रिय रूप से चलता है; शेष `7` `*Customizer` केवल मेटाडेटा/टेलीमेट्री विवरण पंजीकृत करते हैं।
+> **सक्रिय रनटाइम इंटरसेप्टर बनाम मेटाडेटा/टेलीमेट्री हुक्स (`0.1.2`):** `SecurityIdentityCustomizer` हर अनुरोध पर `SecurityFilterChainBridge` व `SecurityAuthorityDecisionHelper` द्वारा सक्रिय रूप से चलता है; शेष `7` `*Customizer` केवल मेटाडेटा/टेलीमेट्री विवरण पंजीकृत करते हैं।
 
 ---
 

@@ -1,8 +1,8 @@
-# 06. المواصفات الكاملة لجميع الـ 60 تعليقًا توضيحيًا تصريحيًا (`0.1.1`)
+# 06. المواصفات الكاملة لجميع الـ 60 تعليقًا توضيحيًا تصريحيًا (`0.1.2`)
 
 > **اللغات**: **العربية** | [English](../en/06_DECLARATIVE_ANNOTATIONS.md) | [Tiếng Việt](../vi/06_DECLARATIVE_ANNOTATIONS.md) | [日本語](../ja/06_DECLARATIVE_ANNOTATIONS.md) | [中文](../zh/06_DECLARATIVE_ANNOTATIONS.md) | [جميع اللغات الـ 20](../README.md) | [الدليل الكامل (EN)](../../GUIDE_EN.md) | [البوابة التفاعلية (20 لغة)](../../index.html#annotations)
 
-مرجع تقني شامل لجميع **الـ 60 تعليقًا توضيحيًا تصريحيًا** في `io.github.natswarchuan:spring-nwvmc:0.1.1` المستخرجة مباشرة من شيفرة Java `@interface`: الحزمة الدقيقة، `@Target`، **كل خاصية**، نوع Java، القيمة الافتراضية، حالة الإلزام/الاختيار، **كيفية الاستخدام**، **متى يُستخدم**، **متى لا يُستخدم والمخاطر الشائعة**، مع أمثلة Java موثقة.
+مرجع تقني شامل لجميع **الـ 60 تعليقًا توضيحيًا تصريحيًا** في `io.github.natswarchuan:spring-nwvmc:0.1.2` المستخرجة مباشرة من شيفرة Java `@interface`: الحزمة الدقيقة، `@Target`، **كل خاصية**، نوع Java، القيمة الافتراضية، حالة الإلزام/الاختيار، **كيفية الاستخدام**، **متى يُستخدم**، **متى لا يُستخدم والمخاطر الشائعة**، مع أمثلة Java موثقة.
 
 ## الفهرس السريع (60 تعليقًا توضيحيًا)
 
@@ -135,7 +135,7 @@ ApiResponse<Map<String, String>> getTaxonomyEscapeHatchStats();
 - **السلوك وقت التشغيل**: يستدعي delegateBean.delegateMethod عبر MethodHandle مخزن مؤقتاً مع تحقق ومعاملة متكاملة.
 - **كيفية الاستخدام**: عرّف دالة بالمتحكم مع `path` و`httpMethod` و`delegateBean` و`delegateMethod` لتفويض المهمة إلى Bean مستقل.
 - **متى يُستخدم**: استخدمه لإجراءات المجال المتخصصة مثل الدفع والاسترداد والموافقات والمعاملات متعددة الكيانات.
-- **متى لا يُستخدم والمحاذير**: في `0.1.1` يمر `@CustomEndpoint` عبر `invokeProtectedOperation` (بتطبيق `@EntitySecurity` وفق نوع الطلب أولاً: `GET`/`HEAD`→`readRoles` و`DELETE`→`deleteRoles` والبقية→`writeRoles`، مع تفعيل `@RateLimit` و`@Idempotent`)؛ ضع `@Transactional` داخل `@Lazy @Service` المفوَّض واستخدم `@BusinessAction` للانتقالات البسيطة.
+- **متى لا يُستخدم والمحاذير**: في `0.1.2` يمر `@CustomEndpoint` عبر `invokeProtectedOperation` (بتطبيق `@EntitySecurity` وفق نوع الطلب أولاً: `GET`/`HEAD`→`readRoles` و`DELETE`→`deleteRoles` والبقية→`writeRoles`، مع تفعيل `@RateLimit` و`@Idempotent`)؛ ضع `@Transactional` داخل `@Lazy @Service` المفوَّض واستخدم `@BusinessAction` للانتقالات البسيطة.
 
 | الخاصية | نوع Java | القيمة الافتراضية | مطلوب | القيم المقبولة والمثال | الوصف وملاحظات التشغيل |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -1100,7 +1100,7 @@ private String effect; // ALLOW or DENY
 
 | الخاصية | نوع Java | القيمة الافتراضية | مطلوب | القيم المقبولة والمثال | الوصف وملاحظات التشغيل |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `headerName` | `String` | `"X-Idempotency-Key"` | لا (اختياري) | اسم ترويسة HTTP صالح (غير حساس لحالة الأحرف عبر الشبكة، مثل `"X-Idempotency-Key"`).<br/>`@Idempotent(headerName = "Idempotency-Key", ttlSeconds = 600L)` | رأس HTTP الحامل لمفتاح عدم التكرار؛ الغياب أو الفراغ يتجاوز الفحص.<br/>*تنبيه:* يجب أن يرسل العميل UUIDv7 فريداً لكل عملية ويعيد استخدامه عند إعادة المحاولة، مع إدراجه في CORS `allowedHeaders`. |
+| `headerName` | `String` | `"X-Idempotency-Key"` | لا (اختياري) | اسم ترويسة HTTP صالح (غير حساس لحالة الأحرف عبر الشبكة، مثل `"X-Idempotency-Key"`).<br/>`@Idempotent(headerName = "Idempotency-Key", ttlSeconds = 600L)` | رأس HTTP الحامل لمفتاح عدم التكرار؛ يقبل `"Idempotency-Key"` و`"X-Idempotency-Key"` (تضارب القيم بينهما يرجع `400 Bad Request`؛ الغياب أو الفراغ يتجاوز الفحص).<br/>*تنبيه:* يجب أن يرسل العميل UUIDv7 فريداً لكل عملية ويعيد استخدامه عند إعادة المحاولة، مع إدراجه في CORS `allowedHeaders`. |
 | `ttlSeconds` | `long` | `300L` | لا (اختياري) | رقم موجب (`>= 1`) بوحدة ثانية؛ مثال: `300L`.<br/>`@Idempotent(ttlSeconds = 900L)` | نافذة منع التكرار بالثواني حيث يُرفض تكرار المفتاح بـ HTTP 409 Conflict.<br/>*تنبيه:* مدة حفظ الاستجابة في Redis أو الذاكرة؛ اضبطها بين `300L` و`86400L` وفق نافذة إعادة المحاولة. |
 
 ```java
@@ -1204,7 +1204,7 @@ private String effect; // ALLOW or DENY
 | الخاصية | نوع Java | القيمة الافتراضية | مطلوب | القيم المقبولة والمثال | الوصف وملاحظات التشغيل |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | `value` | `String[]` | `{}` | لا (اختياري) | مصفوفة تضم صفراً أو أكثر من القيم الصالحة: `{"productCatalog"}` (Caffeine/Redis cache region names).<br/>`@AutoCacheable(value = {"productCatalog"}, key = "#id")` | أسماء مساحات التخزين المؤقت في Caffeine أو Redis.<br/>*تنبيه:* يجب تطابق أسماء المناطق مع إعدادات Caffeine/Redis وإقران كل عملية كتابة بـ `@AutoCacheEvict`. |
-| `key` | `String` | `""` | لا (اختياري) | تعبير SpEL يشير لمعاملات الدالة (مثل `"'product:' + #id"`) أو `""` لتوليد المفتاح تلقائياً.<br/>`@AutoCacheable(value = {"products"}, key = "'sku:' + #skuCode")` | تعبير SpEL للمفتاح (`v0.1.1` يولّد `EntityName:id` بأمان دون أخطاء انعكاس).<br/>*تنبيه:* في التطبيقات متعددة المستأجرين، أدرج معرّف المستأجر في المفتاح دائماً لمنع تداخل الكاش. |
+| `key` | `String` | `""` | لا (اختياري) | تعبير SpEL يشير لمعاملات الدالة (مثل `"'product:' + #id"`) أو `""` لتوليد المفتاح تلقائياً.<br/>`@AutoCacheable(value = {"products"}, key = "'sku:' + #skuCode")` | تعبير SpEL للمفتاح (`v0.1.2` يولّد `EntityName:id` بأمان دون أخطاء انعكاس).<br/>*تنبيه:* في التطبيقات متعددة المستأجرين، أدرج معرّف المستأجر في المفتاح دائماً لمنع تداخل الكاش. |
 
 ```java
 @AutoCacheable(value = {"products"}, key = "#id")

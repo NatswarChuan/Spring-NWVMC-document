@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-    Installs the Spring-NWVMC (0.1.1) AI-Agent Adoption Kit into any Spring Boot project.
+    Installs the Spring-NWVMC (0.1.2) AI-Agent Adoption Kit into any Spring Boot project.
 .DESCRIPTION
     Works BOTH locally (when run inside a cloned Spring-NWVMC / Spring-NWVMC-document repo)
     AND standalone remotely (when downloaded with zero local files).
@@ -154,7 +154,7 @@ function Install-SkillTree {
 
 try {
     $SourceMode = if ($IsLocalKit) { "local ($KitRoot)" } else { "remote ($RawBaseUrl)" }
-    Write-Host "Installing Spring-NWVMC (0.1.1) AI-Agent Adoption Kit -> $ResolvedTarget" -ForegroundColor Cyan
+    Write-Host "Installing Spring-NWVMC (0.1.2) AI-Agent Adoption Kit -> $ResolvedTarget" -ForegroundColor Cyan
     Write-Host "  Source: $SourceMode | Agent: $Agent" -ForegroundColor DarkCyan
     Write-Host "  Note: Skill tree files (.agents/skills/... and .claude/skills/...) are refreshed on each run; existing root adapter files are preserved unless -Force is passed." -ForegroundColor DarkGray
 

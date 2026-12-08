@@ -1,4 +1,4 @@
-# 02. Danh Mục 40 Hợp Đồng REST/Stream/Schema & Bộ Điều Khiển Hệ Thống (`0.1.1`)
+# 02. Danh Mục 40 Hợp Đồng REST/Stream/Schema & Bộ Điều Khiển Hệ Thống (`0.1.2`)
 
 > **Ngôn ngữ**: [English](../en/02_REST_API_CATALOG.md) | **Tiếng Việt** | [日本語](../ja/02_REST_API_CATALOG.md) | [中文](../zh/02_REST_API_CATALOG.md) | [Đủ 20 Ngôn Ngữ](../README.md) | [Cẩm Nang Đầy Đủ](../../GUIDE_VI.md) | [Cổng Tài Liệu 20 Ngôn Ngữ](../../index.html#endpoints)
 

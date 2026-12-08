@@ -282,7 +282,7 @@ export const CodeBlock: React.FC<CodeBlockProps> = ({
         </div>
       )}
 
-      <div className={`code-scroll-area ${wrapLines ? 'wrap-lines' : ''}`}>
+      <div className={`code-scroll-area ${wrapLines ? 'wrap-lines' : ''}`} dir="ltr">
         {visibleLines.map((line, index) => {
           const lineNumber = visibleStartIndex + index + 1;
           const isHighlighted = displayHighlights.includes(lineNumber);

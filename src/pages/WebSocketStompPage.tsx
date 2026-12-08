@@ -81,9 +81,11 @@ export const WebSocketStompPage: React.FC<PageProps> = ({ currentLang }) => {
             label: pickText(STAGE6_CONTENT.wsTabYaml, currentLang),
             language: 'yaml',
             fileName: 'application.yml',
-            code: `# Note (0.1.1+): Add spring-boot-starter-websocket explicitly to pom.xml when enabling STOMP (/ws-connect)
+            code: `# Note (0.1.2+): Add spring-boot-starter-websocket explicitly to pom.xml & restrict allowed origins via websocket-allowed-origin-patterns
 app:
   framework:
+    security:
+      websocket-allowed-origin-patterns: https://app.example.com
     realtime:
       sse-enabled: true
       heartbeat-seconds: 15

@@ -1,4 +1,4 @@
-# 02. 40 项自动生成 REST 契约与平台内置控制器目录（`0.1.1`）
+# 02. 40 项自动生成 REST 契约与平台内置控制器目录（`0.1.2`）
 
 > **语言**: [English](../en/02_REST_API_CATALOG.md) | [Tiếng Việt](../vi/02_REST_API_CATALOG.md) | [日本語](../ja/02_REST_API_CATALOG.md) | **中文** | [全部 20 种语言](../README.md) | [完整参考手册](../../GUIDE_ZH.md) | [20 语言互动文档门户](../../index.html#endpoints)
 

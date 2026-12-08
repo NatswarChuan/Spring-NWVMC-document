@@ -1,8 +1,8 @@
-# 06. সকল ৬০টি ডিক্লারেটিভ অ্যানোটেশনের সম্পূর্ণ কারিগরি স্পেসিফিকেশন (`0.1.1`)
+# 06. সকল ৬০টি ডিক্লারেটিভ অ্যানোটেশনের সম্পূর্ণ কারিগরি স্পেসিফিকেশন (`0.1.2`)
 
 > **ভাষাসমূহ**: **বাংলা** | [English](../en/06_DECLARATIVE_ANNOTATIONS.md) | [Tiếng Việt](../vi/06_DECLARATIVE_ANNOTATIONS.md) | [日本語](../ja/06_DECLARATIVE_ANNOTATIONS.md) | [中文](../zh/06_DECLARATIVE_ANNOTATIONS.md) | [সকল ২০টি ভাষা](../README.md) | [সম্পূর্ণ ম্যানুয়াল (EN)](../../GUIDE_EN.md) | [২০-ভাষার ইন্টারঅ্যাক্টিভ পোর্টাল](../../index.html#annotations)
 
-`io.github.natswarchuan:spring-nwvmc:0.1.1`-এর সকল **৬০টি ডিক্লারেটিভ অ্যানোটেশনের** পূর্ণাঙ্গ কারিগরি রেফারেন্স, যা সরাসরি Java `@interface` সোর্স কোড থেকে সংকলিত: সঠিক প্যাকেজ, `@Target`, **প্রতিটি অ্যাট্রিবিউট**, Java টাইপ, ডিফল্ট মান, আবশ্যিক/ঐচ্ছিক অবস্থা, **ব্যবহারের নিয়ম**, **কখন ব্যবহার করবেন**, **কখন ব্যবহার করবেন না এবং সতর্কতা**, এবং যাচাইকৃত Java কোড উদাহরণ।
+`io.github.natswarchuan:spring-nwvmc:0.1.2`-এর সকল **৬০টি ডিক্লারেটিভ অ্যানোটেশনের** পূর্ণাঙ্গ কারিগরি রেফারেন্স, যা সরাসরি Java `@interface` সোর্স কোড থেকে সংকলিত: সঠিক প্যাকেজ, `@Target`, **প্রতিটি অ্যাট্রিবিউট**, Java টাইপ, ডিফল্ট মান, আবশ্যিক/ঐচ্ছিক অবস্থা, **ব্যবহারের নিয়ম**, **কখন ব্যবহার করবেন**, **কখন ব্যবহার করবেন না এবং সতর্কতা**, এবং যাচাইকৃত Java কোড উদাহরণ।
 
 ## দ্রুত সূচিপত্র (৬০টি অ্যানোটেশন)
 
@@ -135,7 +135,7 @@ ApiResponse<Map<String, String>> getTaxonomyEscapeHatchStats();
 - **রানটাইম আচরণ**: সম্পূর্ণ যাচাইকরণ ও ট্রানজ্যাকশনসহ ক্যাশ করা MethodHandle দিয়ে delegateBean.delegateMethod চালায়।
 - **কীভাবে ব্যবহার করবেন**: কন্ট্রোলার মেথডে `path`, `httpMethod`, `delegateBean` এবং `delegateMethod` বসিয়ে স্বতন্ত্র `@Component` হেল্পারে ডেলিগেট করুন।
 - **কখন ব্যবহার করবেন**: চেকআউট, রিফান্ড, অনুমোদন বা একাধিক এন্টিটি জুড়ে ডোমেইন অ্যাকশন তৈরি করতে ব্যবহার করুন।
-- **কখন ব্যবহার করবেন না এবং সতর্কতা**: `0.1.1`-এ `@CustomEndpoint` `invokeProtectedOperation`-এর ভেতর দিয়ে চলে (`@EntitySecurity` HTTP ভার্ব অনুযায়ী `GET`/`HEAD`→`readRoles`, `DELETE`→`deleteRoles`, বাকি→`writeRoles` প্রয়োগ করে, সঙ্গে `@RateLimit` ও `@Idempotent` সক্রিয়); `@Transactional` টার্গেট `@Lazy @Service`-এ রাখুন এবং সহজ স্টেট পরিবর্তনে `@BusinessAction` ব্যবহার করুন।
+- **কখন ব্যবহার করবেন না এবং সতর্কতা**: `0.1.2`-এ `@CustomEndpoint` `invokeProtectedOperation`-এর ভেতর দিয়ে চলে (`@EntitySecurity` HTTP ভার্ব অনুযায়ী `GET`/`HEAD`→`readRoles`, `DELETE`→`deleteRoles`, বাকি→`writeRoles` প্রয়োগ করে, সঙ্গে `@RateLimit` ও `@Idempotent` সক্রিয়); `@Transactional` টার্গেট `@Lazy @Service`-এ রাখুন এবং সহজ স্টেট পরিবর্তনে `@BusinessAction` ব্যবহার করুন।
 
 | অ্যাট্রিবিউট | Java টাইপ | ডিফল্ট মান | আবশ্যিক | গ্রহণযোগ্য মান ও উদাহরণ | বিবরণ ও রানটাইম সতর্কতা |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -1100,7 +1100,7 @@ private String effect; // ALLOW or DENY
 
 | অ্যাট্রিবিউট | Java টাইপ | ডিফল্ট মান | আবশ্যিক | গ্রহণযোগ্য মান ও উদাহরণ | বিবরণ ও রানটাইম সতর্কতা |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `headerName` | `String` | `"X-Idempotency-Key"` | না (ঐচ্ছিক) | বৈধ HTTP হেডার নাম (নেটওয়ার্কে কেস-ইনসেন্সিটিভ, যেমন `"X-Idempotency-Key"`)।<br/>`@Idempotent(headerName = "Idempotency-Key", ttlSeconds = 600L)` | ক্লায়েন্ট-প্রদত্ত আইডেমপোটেন্সি কী ধারণকারী HTTP হেডার।<br/>*সতর্কতা:* ক্লায়েন্টকে প্রতিটি রিকোয়েস্টে অনন্য UUIDv7 পাঠাতে ও রিট্রাইয়ে সেটিই পুনরায় দিতে হবে; CORS `allowedHeaders`-এ যুক্ত করুন। |
+| `headerName` | `String` | `"X-Idempotency-Key"` | না (ঐচ্ছিক) | বৈধ HTTP হেডার নাম (নেটওয়ার্কে কেস-ইনসেন্সিটিভ, যেমন `"X-Idempotency-Key"`)।<br/>`@Idempotent(headerName = "Idempotency-Key", ttlSeconds = 600L)` | ক্লায়েন্ট-প্রদত্ত আইডেমপোটেন্সি কী ধারণকারী HTTP হেডার; `"Idempotency-Key"` ও `"X-Idempotency-Key"` উভয়ই গৃহীত (ভিন্ন মান পাঠালে `400 Bad Request`; ফাঁকা বাইপাস)।<br/>*সতর্কতা:* ক্লায়েন্টকে প্রতিটি রিকোয়েস্টে অনন্য UUIDv7 পাঠাতে ও রিট্রাইয়ে সেটিই পুনরায় দিতে হবে; CORS `allowedHeaders`-এ যুক্ত করুন। |
 | `ttlSeconds` | `long` | `300L` | না (ঐচ্ছিক) | সেকেন্ড-এ ধনাত্মক সংখ্যা (`>= 1`); যেমন `300L`।<br/>`@Idempotent(ttlSeconds = 900L)` | ডুপ্লিকেট ঠেকানোর সময়সীমা সেকেন্ডে (HTTP 409 Conflict; ডিফল্ট 300L)।<br/>*সতর্কতা:* Redis বা মেমোরিতে রেসপন্স ধরে রাখার সময়; রিট্রাই উইন্ডো অনুযায়ী `300L–86400L` দিন। |
 
 ```java
@@ -1204,7 +1204,7 @@ private String effect; // ALLOW or DENY
 | অ্যাট্রিবিউট | Java টাইপ | ডিফল্ট মান | আবশ্যিক | গ্রহণযোগ্য মান ও উদাহরণ | বিবরণ ও রানটাইম সতর্কতা |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | `value` | `String[]` | `{}` | না (ঐচ্ছিক) | শূন্য বা ততোধিক বৈধ মানের অ্যারে: `{"productCatalog"}` (Caffeine/Redis cache region names)।<br/>`@AutoCacheable(value = {"productCatalog"}, key = "#id")` | Caffeine বা Redis ক্যাশ নামের তালিকা।<br/>*সতর্কতা:* ক্যাশে অঞ্চলের নাম Caffeine/Redis কনফিগের সাথে মিলতে হবে; প্রতিটি লেখায় `@AutoCacheEvict` যুক্ত করুন। |
-| `key` | `String` | `""` | না (ঐচ্ছিক) | মেথড আর্গুমেন্ট নির্দেশকারী SpEL এক্সপ্রেশন (যেমন `"'product:' + #id"`) অথবা স্বয়ংক্রিয় কী-এর জন্য `""`।<br/>`@AutoCacheable(value = {"products"}, key = "'sku:' + #skuCode")` | SpEL ক্যাশ কী (v0.1.1 EntityName:id নির্ভুলভাবে সমাধান করে)।<br/>*সতর্কতা:* মাল্টি-টেন্যান্ট অ্যাপে ডেটা মিশে যাওয়া ঠেকাতে ক্যাশে কী-তে অবশ্যই টেন্যান্ট আইডি যুক্ত করুন। |
+| `key` | `String` | `""` | না (ঐচ্ছিক) | মেথড আর্গুমেন্ট নির্দেশকারী SpEL এক্সপ্রেশন (যেমন `"'product:' + #id"`) অথবা স্বয়ংক্রিয় কী-এর জন্য `""`।<br/>`@AutoCacheable(value = {"products"}, key = "'sku:' + #skuCode")` | SpEL ক্যাশ কী (v0.1.2 EntityName:id নির্ভুলভাবে সমাধান করে)।<br/>*সতর্কতা:* মাল্টি-টেন্যান্ট অ্যাপে ডেটা মিশে যাওয়া ঠেকাতে ক্যাশে কী-তে অবশ্যই টেন্যান্ট আইডি যুক্ত করুন। |
 
 ```java
 @AutoCacheable(value = {"products"}, key = "#id")

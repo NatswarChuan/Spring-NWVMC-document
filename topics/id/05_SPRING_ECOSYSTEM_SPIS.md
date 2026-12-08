@@ -1,4 +1,4 @@
-# 05. 8 Antarmuka SPI Customizer, `@CustomEndpoint` & `@ServiceOverride` (`0.1.1`)
+# 05. 8 Antarmuka SPI Customizer, `@CustomEndpoint` & `@ServiceOverride` (`0.1.2`)
 
 > **Bahasa**: **Bahasa Indonesia** | [English](../en/05_SPRING_ECOSYSTEM_SPIS.md) | [Tiếng Việt](../vi/05_SPRING_ECOSYSTEM_SPIS.md) | [日本語](../ja/05_SPRING_ECOSYSTEM_SPIS.md) | [中文](../zh/05_SPRING_ECOSYSTEM_SPIS.md) | [Semua 20 Bahasa](../README.md) | [Panduan Lengkap (EN)](../../GUIDE_EN.md) | [Portal Interaktif 20 Bahasa](../../index.html#customizers)
 
@@ -22,7 +22,7 @@ Seluruh titik ekstensi di bawah `io.github.natswarchuan.customization.customizer
 Bean aktif pada `7` grup telemetri utama (`CustomizerGroupConstant`) dapat diperiksa melalui `GET /api/v1/system/customizers` (`StorageCustomizer` dikelola terpisah oleh `StorageCustomizerRegistryHelper`).
 
 
-> **Interceptor Runtime Aktif vs. Hook Metadata/Telemetri (`0.1.1`):** `SecurityIdentityCustomizer` dipanggil aktif pada setiap permintaan (`SecurityFilterChainBridge` & `SecurityAuthorityDecisionHelper`); `7` customizer lainnya mendaftarkan deskriptor metadata & telemetri pada `GET /api/v1/system/customizers`.
+> **Interceptor Runtime Aktif vs. Hook Metadata/Telemetri (`0.1.2`):** `SecurityIdentityCustomizer` dipanggil aktif pada setiap permintaan (`SecurityFilterChainBridge` & `SecurityAuthorityDecisionHelper`); `7` customizer lainnya mendaftarkan deskriptor metadata & telemetri pada `GET /api/v1/system/customizers`.
 
 ---
 

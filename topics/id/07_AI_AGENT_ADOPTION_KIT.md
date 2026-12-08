@@ -1,4 +1,4 @@
-# 07. Kit Adopsi AI-Agent Universal (`SKILL` · `RULES` · `INTRO` · `CHECKLIST` & `llms.txt`, `0.1.1`)
+# 07. Kit Adopsi AI-Agent Universal (`SKILL` · `RULES` · `INTRO` · `CHECKLIST` & `llms.txt`, `0.1.2`)
 
 > **Bahasa**: **Bahasa Indonesia** | [English](../en/07_AI_AGENT_ADOPTION_KIT.md) | [Tiếng Việt](../vi/07_AI_AGENT_ADOPTION_KIT.md) | [日本語](../ja/07_AI_AGENT_ADOPTION_KIT.md) | [中文](../zh/07_AI_AGENT_ADOPTION_KIT.md) | [Semua 20 Bahasa](../README.md) | [Panduan Lengkap (EN)](../../GUIDE_EN.md) | [Portal Interaktif 20 Bahasa](../../index.html#ai-agent-kit)
 
@@ -6,11 +6,11 @@
 
 ## 1. Tujuan & Arsitektur Kit (`ai-agent-kit/`)
 
-**Spring-NWVMC AI-Agent Adoption Kit** ([`ai-agent-kit/`](../../../ai-agent-kit/)) membekali **setiap agen pemrograman AI dan LLM di pasaran** dengan fakta terverifikasi mesin 1:1 langsung dari kode sumber (`60` anotasi dalam `6` paket Java persis, `133` atribut, `40` endpoint otomatis, kunci `app.framework.*` dan pagar runtime `0.1.1` yang terbukti), agar tim mengintegrasikan Spring-NWVMC dengan akurat sejak percobaan pertama tanpa halusinasi.
+**Spring-NWVMC AI-Agent Adoption Kit** ([`ai-agent-kit/`](../../../ai-agent-kit/)) membekali **setiap agen pemrograman AI dan LLM di pasaran** dengan fakta terverifikasi mesin 1:1 langsung dari kode sumber (`60` anotasi dalam `6` paket Java persis, `133` atribut, `40` endpoint otomatis, kunci `app.framework.*` dan pagar runtime `0.1.2` yang terbukti), agar tim mengintegrasikan Spring-NWVMC dengan akurat sejak percobaan pertama tanpa halusinasi.
 
 | Berkas / Direktori | Peran |
 | :--- | :--- |
-| [`ai-agent-kit/INTRO.md`](../../../ai-agent-kit/INTRO.md) | Orientasi arsitektur: Maven Central `io.github.natswarchuan:spring-nwvmc:0.1.1` & JitPack `v0.1.1`, kontrak 2 direktori (`entity/` + `controller/`), 9 antarmuka komposabel, 6 paket anotasi, 6 subsistem bawaan |
+| [`ai-agent-kit/INTRO.md`](../../../ai-agent-kit/INTRO.md) | Orientasi arsitektur: Maven Central `io.github.natswarchuan:spring-nwvmc:0.1.2` & JitPack `v0.1.2`, kontrak 2 direktori (`entity/` + `controller/`), 9 antarmuka komposabel, 6 paket anotasi, 6 subsistem bawaan |
 | [`ai-agent-kit/RULES.md`](../../../ai-agent-kit/RULES.md) | Pagar ketat anti-halusinasi yang merangkum setiap jebakan runtime terverifikasi |
 | [`ai-agent-kit/SKILL.md`](../../../ai-agent-kit/SKILL.md) | Skill progresif `spring-nwvmc-adoption` berisi 7 alur kerja langkah demi langkah + matriks pemecahan masalah 15 akar penyebab |
 | [`ai-agent-kit/CHECKLIST.md`](../../../ai-agent-kit/CHECKLIST.md) | Gerbang pemeriksaan 7 tahap sebelum serah terima (Pre-Flight -> Desain -> Jebakan Runtime -> Penguncian Produksi -> Performa -> `mvn clean verify`) |

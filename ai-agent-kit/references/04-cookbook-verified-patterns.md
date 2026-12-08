@@ -1,6 +1,6 @@
-# Spring-NWVMC (`0.1.1`) — Verified Copy-Paste Cookbook
+# Spring-NWVMC (`0.1.2`) — Verified Copy-Paste Cookbook
 
-> Every pattern below is grounded in `controller-to-api-framework/` (`625/625` unit tests) and verified against `io.github.natswarchuan:spring-nwvmc:0.1.1` via the clean-room **NovaMart Multi-Merchant E-Commerce** reference (`controller-to-api-implementation/`, `25/25` tests + `1,003`-request JMeter `0.0%` err, `p95 = 106.6 ms`, `108.0 req/s`).
+> Every pattern below is grounded in `controller-to-api-framework/` (`675/675` unit tests) and verified against `io.github.natswarchuan:spring-nwvmc:0.1.2` via the clean-room **NovaMart Multi-Merchant E-Commerce** reference (`controller-to-api-implementation/`, `25/25` tests + `1,003`-request JMeter `0.0%` err, `p95 = 106.6 ms`, `108.0 req/s`).
 
 ---
 
@@ -72,10 +72,10 @@ public class ProductCatalog extends BaseAuditEntity {
 }
 ```
 
-### `controller/PublicCatalogController.java` + Automatic ETag Cache (`0.1.1` Verified!)
-> **Spring-NWVMC `0.1.1` Native Support:** Declare `ResponseEntity<ApiResponse<PublicProductCardDto>>` on `@HttpCacheable` methods! `0.1.1` automatically hashes `ApiResponse.getData()` deterministically (ignoring per-request `traceId`), emits `ETag` + `Cache-Control`, returns `304 Not Modified` on `If-None-Match`, and keeps `@EntityRetry` immune to 4xx `BaseBusinessException`.
+### `controller/PublicCatalogController.java` + Automatic ETag Cache (`0.1.2` Verified!)
+> **Spring-NWVMC `0.1.2` Native Support:** Declare `ResponseEntity<ApiResponse<PublicProductCardDto>>` on `@HttpCacheable` methods! `0.1.2` automatically hashes `ApiResponse.getData()` deterministically (ignoring per-request `traceId`), emits `ETag` + `Cache-Control`, returns `304 Not Modified` on `If-None-Match`, and keeps `@EntityRetry` immune to 4xx `BaseBusinessException`.
 >
-> **Verb-Aware Security Note (`0.1.1`):** `ControllerOperationVerbUtil` inspects HTTP verb annotations first (`@AutoGet`, `@GetMapping`, `@CustomEndpoint(httpMethod = "GET"|"HEAD")` -> `readRoles`; `DELETE` -> `deleteRoles`; `POST`/`PUT`/`PATCH` -> `writeRoles`) before falling back to `SecurityConstant.READ_OPERATIONS` for unannotated methods! Therefore `getCachedProductById` below (annotated `@AutoGet`) evaluates against `readRoles`, while keeping `readDto`-scoped controllers dedicated strictly to that DTO shape.
+> **Verb-Aware Security Note (`0.1.2`):** `ControllerOperationVerbUtil` inspects HTTP verb annotations first (`@AutoGet`, `@GetMapping`, `@CustomEndpoint(httpMethod = "GET"|"HEAD")` -> `readRoles`; `DELETE` -> `deleteRoles`; `POST`/`PUT`/`PATCH` -> `writeRoles`) before falling back to `SecurityConstant.READ_OPERATIONS` for unannotated methods! Therefore `getCachedProductById` below (annotated `@AutoGet`) evaluates against `readRoles`, while keeping `readDto`-scoped controllers dedicated strictly to that DTO shape.
 
 ```java
 package com.example.app.controller;
@@ -370,12 +370,12 @@ public final class AppDataSourceClusterListener
 
 ## Recipe 5 — `@Idempotent` Payment Deduplication (`201 Created` → `409 Conflict`)
 
-> **CRITICAL Header Constant:** Use `HttpHeaderConstant.HEADER_X_IDEMPOTENCY_KEY` (or `AopConstant.HEADER_IDEMPOTENCY_KEY` = `"X-Idempotency-Key"`). NEVER pass `HttpHeaderConstant.HEADER_IDEMPOTENCY_KEY` (`"Idempotency-Key"`) if clients send `"X-Idempotency-Key"` — a mismatched or missing header silently skips deduplication! For multi-pod Kubernetes, plug a Redis/JDBC `IdempotencyStoreProvider` (`io.github.natswarchuan.module.idempotent.provider.IdempotencyStoreProvider`).
+> **CRITICAL Header Constant (`0.1.2`):** Prefer standard **`HttpHeaderConstant.HEADER_IDEMPOTENCY_KEY`** (`"Idempotency-Key"`). Both `"Idempotency-Key"` and `"X-Idempotency-Key"` (`HttpHeaderConstant.HEADER_X_IDEMPOTENCY_KEY`) are accepted seamlessly unless supplied simultaneously with conflicting values. For multi-pod Kubernetes, plug a Redis/JDBC `IdempotencyStoreProvider` (`io.github.natswarchuan.module.idempotent.provider.IdempotencyStoreProvider`).
 
 ```java
 @AutoRestController
 @Idempotent(
-    headerName = HttpHeaderConstant.HEADER_X_IDEMPOTENCY_KEY,
+    headerName = HttpHeaderConstant.HEADER_IDEMPOTENCY_KEY,
     ttlSeconds = AopConstant.SECONDS_PER_DAY)
 public interface PaymentTransactionController extends AutoApiController<PaymentTransaction> {}
 ```
@@ -384,7 +384,7 @@ public interface PaymentTransactionController extends AutoApiController<PaymentT
 
 ## Recipe 6 — `@EntityWebhook` + `@PublishCloudEvent` + `OutboxEventDispatcherProvider`
 
-> **Production Delivery Note (`0.1.1`):** `WebhookDispatcherHelper` signs HMAC-SHA256 payloads, enforces `WebhookSsrfGuardUtil` anti-SSRF checks, and executes real HTTP POST delivery via the pluggable `WebhookHttpTransportProvider` SPI (`JavaHttpClientWebhookTransportProvider` default). Implement `OutboxEventDispatcherProvider` below for real post-commit delivery to Kafka, RabbitMQ, or SQS brokers.
+> **Production Delivery Note (`0.1.2`):** `WebhookDispatcherHelper` applies least-privilege `@FieldSecurity` masking on detached payload copies (`FieldSecurityMaskingHelper.maskBroadcastDetachedCopy`), signs HMAC payloads using `secretHeader`, enforces `WebhookSsrfGuardUtil` anti-SSRF checks, and executes async HTTP POST delivery via `WebhookHttpTransportProvider` SPI (`JavaHttpClientWebhookTransportProvider` default). Implement `OutboxEventDispatcherProvider` below for real post-commit delivery to Kafka, RabbitMQ, or SQS brokers.
 
 ```java
 @Entity

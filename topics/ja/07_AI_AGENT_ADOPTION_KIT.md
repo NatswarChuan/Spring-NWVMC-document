@@ -1,4 +1,4 @@
-# 07. 汎用 AI エージェント導入キット（`SKILL`・`RULES`・`INTRO`・`CHECKLIST`・`llms.txt`、`0.1.1`）
+# 07. 汎用 AI エージェント導入キット（`SKILL`・`RULES`・`INTRO`・`CHECKLIST`・`llms.txt`、`0.1.2`）
 
 > **言語**: [English](../en/07_AI_AGENT_ADOPTION_KIT.md) | [Tiếng Việt](../vi/07_AI_AGENT_ADOPTION_KIT.md) | **日本語** | [中文](../zh/07_AI_AGENT_ADOPTION_KIT.md) | [全 20 言語一覧](../README.md) | [完全リファレンスマニュアル](../../GUIDE_JA.md) | [20言語インタラクティブポータル](../../index.html#ai-agent-kit)
 
@@ -6,11 +6,11 @@
 
 ## 1. 目的とキット構成（`ai-agent-kit/`）
 
-**Spring-NWVMC AI-Agent Adoption Kit**（`../../../ai-agent-kit/`）は、**市場のあらゆる AI コーディングエージェントおよび LLM** に対してコードから機械検証した正確な仕様（`6` パッケージ `60` アノテーション、`133` 属性、`40` 自動エンドポイント、`app.framework.*` 設定キー、実証済み `0.1.1` ランタイム指針）を提供し、ハルシネーションや実行時エラーなく初回から正確に統合できるようにします。
+**Spring-NWVMC AI-Agent Adoption Kit**（`../../../ai-agent-kit/`）は、**市場のあらゆる AI コーディングエージェントおよび LLM** に対してコードから機械検証した正確な仕様（`6` パッケージ `60` アノテーション、`133` 属性、`40` 自動エンドポイント、`app.framework.*` 設定キー、実証済み `0.1.2` ランタイム指針）を提供し、ハルシネーションや実行時エラーなく初回から正確に統合できるようにします。
 
 | ファイル / ディレクトリ | 役割 |
 | :--- | :--- |
-| [`ai-agent-kit/INTRO.md`](../../../ai-agent-kit/INTRO.md) | アーキテクチャ概要：Maven Central `io.github.natswarchuan:spring-nwvmc:0.1.1` & JitPack `v0.1.1`、2 ディレクトリ契約（`entity/` + `controller/`）、9 合成インターフェース、6 アノテーションパッケージ、6 組み込みサブシステム |
+| [`ai-agent-kit/INTRO.md`](../../../ai-agent-kit/INTRO.md) | アーキテクチャ概要：Maven Central `io.github.natswarchuan:spring-nwvmc:0.1.2` & JitPack `v0.1.2`、2 ディレクトリ契約（`entity/` + `controller/`）、9 合成インターフェース、6 アノテーションパッケージ、6 組み込みサブシステム |
 | [`ai-agent-kit/RULES.md`](../../../ai-agent-kit/RULES.md) | ハルシネーション防止ガードレールと実証済みランタイム落とし穴 |
 | [`ai-agent-kit/SKILL.md`](../../../ai-agent-kit/SKILL.md) | 段階的開示型 `spring-nwvmc-adoption` スキル（7 導入ワークフロー + 15 項目トラブルシューティング表） |
 | [`ai-agent-kit/CHECKLIST.md`](../../../ai-agent-kit/CHECKLIST.md) | 7 段階引き渡し前チェックリスト（事前確認 -> 設計 -> ランタイム注意点 -> 本番ロックダウン -> 性能 -> `mvn clean verify`） |

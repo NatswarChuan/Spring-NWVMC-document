@@ -1,4 +1,4 @@
-# 07. یونیورسل AI-Agent ایڈاپشن کٹ (`SKILL` · `RULES` · `INTRO` · `CHECKLIST` اور `llms.txt`، `0.1.1`)
+# 07. یونیورسل AI-Agent ایڈاپشن کٹ (`SKILL` · `RULES` · `INTRO` · `CHECKLIST` اور `llms.txt`، `0.1.2`)
 
 > **زبانیں**: **اردو** | [English](../en/07_AI_AGENT_ADOPTION_KIT.md) | [Tiếng Việt](../vi/07_AI_AGENT_ADOPTION_KIT.md) | [日本語](../ja/07_AI_AGENT_ADOPTION_KIT.md) | [中文](../zh/07_AI_AGENT_ADOPTION_KIT.md) | [تمام 20 زبانیں](../README.md) | [مکمل دستی کتابچہ (EN)](../../GUIDE_EN.md) | [20-زبان انٹرایکٹو پورٹل](../../index.html#ai-agent-kit)
 
@@ -6,11 +6,11 @@
 
 ## 1. مقصد اور کٹ آرکیٹیکچر (`ai-agent-kit/`)
 
-**Spring-NWVMC AI-Agent Adoption Kit** ([`ai-agent-kit/`](../../../ai-agent-kit/)) مارکیٹ کے **ہر AI کوڈنگ ایجنٹ اور LLM** کو سورس کوڈ سے ۱:۱ مشین-تصدیق شدہ حقائق (`6` درست Java پیکجز میں `60` اینوٹیشنز، `133` ایٹری بیوٹس، `40` خودکار اینڈپوائنٹس، درست `app.framework.*` کلیدیں اور آزمائے ہوئے `0.1.1` رن ٹائم اصول) فراہم کرتا ہے تاکہ بغیر کسی غلط فہمی یا رن ٹائم خرابی کے پہلی کوشش میں درست انضمام ہو۔
+**Spring-NWVMC AI-Agent Adoption Kit** ([`ai-agent-kit/`](../../../ai-agent-kit/)) مارکیٹ کے **ہر AI کوڈنگ ایجنٹ اور LLM** کو سورس کوڈ سے ۱:۱ مشین-تصدیق شدہ حقائق (`6` درست Java پیکجز میں `60` اینوٹیشنز، `133` ایٹری بیوٹس، `40` خودکار اینڈپوائنٹس، درست `app.framework.*` کلیدیں اور آزمائے ہوئے `0.1.2` رن ٹائم اصول) فراہم کرتا ہے تاکہ بغیر کسی غلط فہمی یا رن ٹائم خرابی کے پہلی کوشش میں درست انضمام ہو۔
 
 | فائل / ڈائریکٹری | کردار |
 | :--- | :--- |
-| [`ai-agent-kit/INTRO.md`](../../../ai-agent-kit/INTRO.md) | آرکیٹیکچر تعارف: Maven Central `io.github.natswarchuan:spring-nwvmc:0.1.1` اور JitPack `v0.1.1`، دو ڈائریکٹری معاہدہ (`entity/` + `controller/`)، 9 قابلِ ترکیب انٹرفیس، 6 اینوٹیشن پیکجز، 6 بلٹ ان سب سسٹمز |
+| [`ai-agent-kit/INTRO.md`](../../../ai-agent-kit/INTRO.md) | آرکیٹیکچر تعارف: Maven Central `io.github.natswarchuan:spring-nwvmc:0.1.2` اور JitPack `v0.1.2`، دو ڈائریکٹری معاہدہ (`entity/` + `controller/`)، 9 قابلِ ترکیب انٹرفیس، 6 اینوٹیشن پیکجز، 6 بلٹ ان سب سسٹمز |
 | [`ai-agent-kit/RULES.md`](../../../ai-agent-kit/RULES.md) | سخت اینٹی ہیلوسینیشن گارڈ ریلز جن میں ہر تصدیق شدہ رن ٹائم احتیاط شامل ہے |
 | [`ai-agent-kit/SKILL.md`](../../../ai-agent-kit/SKILL.md) | تدریجی `spring-nwvmc-adoption` اسکل مع 7 مرحلہ وار ورک فلوز اور 15 بنیادی وجوہات کی ٹربل شوٹنگ جدول |
 | [`ai-agent-kit/CHECKLIST.md`](../../../ai-agent-kit/CHECKLIST.md) | حوالگی سے قبل 7 مرحلوں کی جانچ (Pre-Flight ← ڈیزائن ← رن ٹائم احتیاطیں ← پروڈکشن لاک ڈاؤن ← کارکردگی ← `mvn clean verify`) |

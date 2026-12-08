@@ -1,8 +1,8 @@
-# 06. 全 60 宣言的アノテーション完全仕様書（`0.1.1`）
+# 06. 全 60 宣言的アノテーション完全仕様書（`0.1.2`）
 
 > **言語**: [English](../en/06_DECLARATIVE_ANNOTATIONS.md) | [Tiếng Việt](../vi/06_DECLARATIVE_ANNOTATIONS.md) | **日本語** | [中文](../zh/06_DECLARATIVE_ANNOTATIONS.md) | [全 20 言語一覧](../README.md) | [完全リファレンスマニュアル](../../GUIDE_JA.md) | [20言語インタラクティブポータル](../../index.html#annotations)
 
-`io.github.natswarchuan:spring-nwvmc:0.1.1` の全 **60 宣言的アノテーション** を Java `@interface` ソースコードから直接抽出した完全仕様書です。正確なパッケージ名、`@Target`、**全属性**、Java 型、既定値、必須/任意区分、**使い方**、**推奨ユースケース**、**非推奨ケースと落とし穴**、検証済み Java コード例を網羅しています。
+`io.github.natswarchuan:spring-nwvmc:0.1.2` の全 **60 宣言的アノテーション** を Java `@interface` ソースコードから直接抽出した完全仕様書です。正確なパッケージ名、`@Target`、**全属性**、Java 型、既定値、必須/任意区分、**使い方**、**推奨ユースケース**、**非推奨ケースと落とし穴**、検証済み Java コード例を網羅しています。
 
 ## クイック索引（60 アノテーション）
 
@@ -135,7 +135,7 @@ ApiResponse<Map<String, String>> getTaxonomyEscapeHatchStats();
 - **実行時動作**: キャッシュ済み MethodHandle を経由し検証とトランザクション管理付きで delegateBean.delegateMethod を実行します。
 - **使い方**: インターフェースのメソッドに `path`・`httpMethod`・`delegateBean`・`delegateMethod` を設定し、処理専用の Spring Helper Bean へ委譲します。
 - **使用すべき場面**: 決済・返金・承認・複数エンティティを跨ぐトランザクションなどの業務アクションエンドポイントに利用します。
-- **使用を避けるべき場面と注意点**: `0.1.1` では `@CustomEndpoint` も `invokeProtectedOperation` 内を通り、`@EntitySecurity`（`ControllerOperationVerbUtil` が HTTP メソッド優先で `GET`/`HEAD`→`readRoles`、`DELETE`→`deleteRoles`、変更系→`writeRoles` を判定し、無注釈メソッドのみ `READ_OPERATIONS` にフォールバック）・`@RateLimit`・`@Idempotent` が適用されます。`@Transactional` は委譲先 `@Lazy @Service` に付与し、単純な状態遷移には `@BusinessAction` を使ってください。
+- **使用を避けるべき場面と注意点**: `0.1.2` では `@CustomEndpoint` も `invokeProtectedOperation` 内を通り、`@EntitySecurity`（`ControllerOperationVerbUtil` が HTTP メソッド優先で `GET`/`HEAD`→`readRoles`、`DELETE`→`deleteRoles`、変更系→`writeRoles` を判定し、無注釈メソッドのみ `READ_OPERATIONS` にフォールバック）・`@RateLimit`・`@Idempotent` が適用されます。`@Transactional` は委譲先 `@Lazy @Service` に付与し、単純な状態遷移には `@BusinessAction` を使ってください。
 
 | 属性 | Java 型 | 既定値 | 必須 | 有効値と使用例 | 説明と実行時の注意点 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -266,7 +266,7 @@ ApiResponse<Void> deleteById(@AutoVariable("id") UUID id);
 - **実行時動作**: QueryGuardrailEnforcerUtil 検証付きで DynamicQueryParameterParserHelper により抽出されます。
 - **使い方**: コントローラーのメソッド引数に `@AutoParam(name = "status", defaultValue = "ACTIVE")` のように指定します。
 - **使用すべき場面**: コントローラーを Spring Web 非依存（Pure Java）に保ったままクエリパラメータを受け取る場合に使います。
-- **使用を避けるべき場面と注意点**: パス変数（`@AutoVariable`）や JSON ボディ（`@AutoBody`）には使いません（`v0.1.1` では Spring `@RequestParam` も併用可）。
+- **使用を避けるべき場面と注意点**: パス変数（`@AutoVariable`）や JSON ボディ（`@AutoBody`）には使いません（`v0.1.2` では Spring `@RequestParam` も併用可）。
 
 | 属性 | Java 型 | 既定値 | 必須 | 有効値と使用例 | 説明と実行時の注意点 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -1100,7 +1100,7 @@ private String effect; // ALLOW or DENY
 
 | 属性 | Java 型 | 既定値 | 必須 | 有効値と使用例 | 説明と実行時の注意点 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `headerName` | `String` | `"X-Idempotency-Key"` | いいえ（任意） | 有効な HTTP ヘッダー名（通信時は大文字小文字を区別しません。例: `"X-Idempotency-Key"`）。<br/>`@Idempotent(headerName = "Idempotency-Key", ttlSeconds = 600L)` | クライアントが送信する HTTP ヘッダー名（未指定・空白時はスキップ）。<br/>*注意点:* クライアントは論理操作ごとに一意な UUIDv7 を送り、リトライ時に同一ヘッダーを再送します。CORS `allowedHeaders` に登録してください。 |
+| `headerName` | `String` | `"X-Idempotency-Key"` | いいえ（任意） | 有効な HTTP ヘッダー名（通信時は大文字小文字を区別しません。例: `"X-Idempotency-Key"`）。<br/>`@Idempotent(headerName = "Idempotency-Key", ttlSeconds = 600L)` | クライアント送信の冪等キー HTTP ヘッダー名。標準 `"Idempotency-Key"` と `"X-Idempotency-Key"` の双方を受理（両者に異なる値がある場合は `400 Bad Request`、空・未指定時はスキップ）。<br/>*注意点:* クライアントは論理操作ごとに一意な UUIDv7 を送り、リトライ時に同一ヘッダーを再送します。CORS `allowedHeaders` に登録してください。 |
 | `ttlSeconds` | `long` | `300L` | いいえ（任意） | 正の数値（`>= 1`、単位: 秒）。例: `300L`。<br/>`@Idempotent(ttlSeconds = 900L)` | 重複送信を HTTP 409 Conflict で拒否する保持期間秒数（既定 300L）。<br/>*注意点:* レスポンスキャッシュ保持期間です。リトライ期間に応じて `300L〜86400L`（決済なら 24 時間等）を設定してください。 |
 
 ```java
@@ -1204,7 +1204,7 @@ private String effect; // ALLOW or DENY
 | 属性 | Java 型 | 既定値 | 必須 | 有効値と使用例 | 説明と実行時の注意点 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | `value` | `String[]` | `{}` | いいえ（任意） | 0 個以上の有効な値を含む配列: `{"productCatalog"}` (Caffeine/Redis cache region names)。<br/>`@AutoCacheable(value = {"productCatalog"}, key = "#id")` | Caffeine L1 / Redis L2 のターゲットキャッシュ名配列。<br/>*注意点:* Caffeine/Redis の設定領域名と一致させ、更新・削除側には必ず対応する `@AutoCacheEvict` を設定してください。 |
-| `key` | `String` | `""` | いいえ（任意） | メソッド引数を参照する SpEL 式（例: `"'product:' + #id"`）、または自動生成の空文字 `""`。<br/>`@AutoCacheable(value = {"products"}, key = "'sku:' + #skuCode")` | SpEL キャッシュキー式（`v0.1.1` は決定論的に `EntityName:id` を解決）。<br/>*注意点:* マルチテナント環境では他テナントへの誤配信を防ぐため必ずテナント識別子をキーに含めてください。 |
+| `key` | `String` | `""` | いいえ（任意） | メソッド引数を参照する SpEL 式（例: `"'product:' + #id"`）、または自動生成の空文字 `""`。<br/>`@AutoCacheable(value = {"products"}, key = "'sku:' + #skuCode")` | SpEL キャッシュキー式（`v0.1.2` は決定論的に `EntityName:id` を解決）。<br/>*注意点:* マルチテナント環境では他テナントへの誤配信を防ぐため必ずテナント識別子をキーに含めてください。 |
 
 ```java
 @AutoCacheable(value = {"products"}, key = "#id")

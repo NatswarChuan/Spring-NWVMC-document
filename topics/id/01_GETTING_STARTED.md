@@ -1,4 +1,4 @@
-# 01. Memulai Cepat, Kontrak Dua Direktori & Diagnostik Fail-Fast (`0.1.1`)
+# 01. Memulai Cepat, Kontrak Dua Direktori & Diagnostik Fail-Fast (`0.1.2`)
 
 > **Bahasa**: **Bahasa Indonesia** | [English](../en/01_GETTING_STARTED.md) | [Tiếng Việt](../vi/01_GETTING_STARTED.md) | [日本語](../ja/01_GETTING_STARTED.md) | [中文](../zh/01_GETTING_STARTED.md) | [Semua 20 Bahasa](../README.md) | [Panduan Lengkap (EN)](../../GUIDE_EN.md) | [Portal Interaktif 20 Bahasa](../../index.html#quickstart)
 
@@ -6,7 +6,7 @@
 
 ## 1. Kontrak Domain Dua Direktori Ketat (`entity/` & `controller/`)
 
-Aplikasi berbasis **`io.github.natswarchuan:spring-nwvmc:0.1.1`** menyusun domain bisnis hanya dalam dua direktori utama:
+Aplikasi berbasis **`io.github.natswarchuan:spring-nwvmc:0.1.2`** menyusun domain bisnis hanya dalam dua direktori utama:
 
 1. `entity/`: Entitas JPA yang memperluas `BaseAuditEntity` (dilengkapi kunci primer UUIDv7 dan optimistic locking `@Version`), berisi validasi Bean Validation (`jakarta.validation.constraints.*`), indeks B-Tree, serta anotasi deklaratif (`@EntitySecurity`, `@FieldSecurity`, `@StateMachine`, `@AutoCode`, `@AutoSlug`, `@UniqueField`, `@ComputedField`, `@AuditTrail`, `@MultiTenant`).
 2. `controller/`: Antarmuka penanda beranotasi `@AutoRestController` yang memperluas `AutoApiController<E>` atau sub-antarmuka komposabel seperti `AutoReadApi<E>` (mendukung pula `@RequestBody`/`@RequestParam`/`@PathVariable` standar Spring MVC).
@@ -26,7 +26,7 @@ Alur domain di luar CRUD standar ditempatkan pada antarmuka `Service` serta bean
   <dependency>
     <groupId>io.github.natswarchuan</groupId>
     <artifactId>spring-nwvmc</artifactId>
-    <version>0.1.1</version>
+    <version>0.1.2</version>
   </dependency>
 </dependencies>
 
@@ -46,7 +46,7 @@ Alur domain di luar CRUD standar ditempatkan pada antarmuka `Service` serta bean
 ```kotlin
 // Gradle (Kotlin DSL — build.gradle.kts)
 dependencies {
-    implementation("io.github.natswarchuan:spring-nwvmc:0.1.1")
+    implementation("io.github.natswarchuan:spring-nwvmc:0.1.2")
 }
 tasks.withType<JavaCompile> {
     options.compilerArgs.add("-parameters")
@@ -67,7 +67,7 @@ Untuk build langsung dari GitHub melalui [JitPack](https://jitpack.io):
   <dependency>
     <groupId>com.github.NatswarChuan</groupId>
     <artifactId>Spring-NWVMC</artifactId>
-    <version>v0.1.1</version>
+    <version>v0.1.2</version>
   </dependency>
 </dependencies>
 ```

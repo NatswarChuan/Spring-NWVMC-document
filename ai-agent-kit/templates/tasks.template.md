@@ -9,7 +9,7 @@
 ## Slice 1 — 2-Directory Entity, Controller & CRUD / Masking Contract (`REQ-001`, `REQ-003`)
 - [ ] **[RED]** Write Tier 2 `MockMvc` tests in `<Feature>ContractTddTest` for `POST` (`201`), `@AutoCode`/`@AutoSlug`, `@Idempotent` replay (`409`), dot-filter, `/keyset`, `@FieldSecurity` masking, and `readDto` stripping; run `mvn test -Dtest=<Feature>ContractTddTest` and confirm failure (`404`/assertion).
 - [ ] **[GREEN]** Implement `entity/<Entity>.java` (extending `BaseAuditEntity`), `controller/<Entity>Controller.java`, and optional `<Entity>ReadOnlyController.java` + `<Entity>ReadDto.java`; re-run → 100% PASS.
-- [ ] **[REFACTOR]** Verify B-Tree `@Index` definitions, zero `@Data` on `@Entity`, `HEADER_X_IDEMPOTENCY_KEY` usage, and no `readDto` contamination; re-run → 100% PASS.
+- [ ] **[REFACTOR]** Verify B-Tree `@Index` definitions, zero `@Data` on `@Entity`, `HEADER_IDEMPOTENCY_KEY` (`Idempotency-Key`) usage, and no `readDto` contamination; re-run → 100% PASS.
 
 ## Slice 2 — Custom Domain Validation, Exceptions & Helpers (Only If Needed) (`REQ-002`)
 - [ ] **[RED]** Write Tier 1 unit tests in `<Action>HelperUnitTest` covering Happy Path, Negative Path (`BaseBusinessException` exact `StandardHttpStatus` & `errorCode`), and null/blank guard clauses; run `mvn test -Dtest=<Action>HelperUnitTest` and verify expected failure.

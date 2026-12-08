@@ -1,4 +1,4 @@
-# 05. ۸ اینترفیس SPI Customizer، `@CustomEndpoint` و `@ServiceOverride` (`0.1.1`)
+# 05. ۸ اینترفیس SPI Customizer، `@CustomEndpoint` و `@ServiceOverride` (`0.1.2`)
 
 > **زبان‌ها**: **فارسی** | [English](../en/05_SPRING_ECOSYSTEM_SPIS.md) | [Tiếng Việt](../vi/05_SPRING_ECOSYSTEM_SPIS.md) | [日本語](../ja/05_SPRING_ECOSYSTEM_SPIS.md) | [中文](../zh/05_SPRING_ECOSYSTEM_SPIS.md) | [هر ۲۰ زبان](../README.md) | [راهنمای کامل (EN)](../../GUIDE_EN.md) | [پورتال تعاملی ۲۰ زبانه](../../index.html#customizers)
 
@@ -22,7 +22,7 @@
 بین‌های فعال در `7` گروه تله‌متری اصلی (`CustomizerGroupConstant`) از طریق `GET /api/v1/system/customizers` قابل مشاهده‌اند (`StorageCustomizer` جداگانه توسط `StorageCustomizerRegistryHelper` مدیریت می‌شود).
 
 
-> **رهگیر فعال زمان اجرا در برابر هوک‌های فراداده/تله‌متری (`0.1.1`):** `SecurityIdentityCustomizer` در هر درخواست به‌صورت فعال توسط `SecurityFilterChainBridge` و `SecurityAuthorityDecisionHelper` اجرا می‌شود؛ `7` رابط دیگر توصیف‌گرهای فراداده و تله‌متری را در `GET /api/v1/system/customizers` ثبت می‌کنند.
+> **رهگیر فعال زمان اجرا در برابر هوک‌های فراداده/تله‌متری (`0.1.2`):** `SecurityIdentityCustomizer` در هر درخواست به‌صورت فعال توسط `SecurityFilterChainBridge` و `SecurityAuthorityDecisionHelper` اجرا می‌شود؛ `7` رابط دیگر توصیف‌گرهای فراداده و تله‌متری را در `GET /api/v1/system/customizers` ثبت می‌کنند.
 
 ---
 

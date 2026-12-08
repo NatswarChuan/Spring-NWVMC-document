@@ -1,4 +1,4 @@
-# 05. 8 อินเทอร์เฟซ SPI Customizer, `@CustomEndpoint` และ `@ServiceOverride` (`0.1.1`)
+# 05. 8 อินเทอร์เฟซ SPI Customizer, `@CustomEndpoint` และ `@ServiceOverride` (`0.1.2`)
 
 > **ภาษา**: **ไทย** | [English](../en/05_SPRING_ECOSYSTEM_SPIS.md) | [Tiếng Việt](../vi/05_SPRING_ECOSYSTEM_SPIS.md) | [日本語](../ja/05_SPRING_ECOSYSTEM_SPIS.md) | [中文](../zh/05_SPRING_ECOSYSTEM_SPIS.md) | [ครบทั้ง 20 ภาษา](../README.md) | [คู่มือฉบับสมบูรณ์ (EN)](../../GUIDE_EN.md) | [พอร์ทัลเอกสารแบบโต้ตอบ 20 ภาษา](../../index.html#customizers)
 
@@ -22,7 +22,7 @@
 ตรวจสอบ Bean ที่ลงทะเบียนใน `7` กลุ่มเทเลเมทรีหลัก (`CustomizerGroupConstant`) ได้ที่ `GET /api/v1/system/customizers` (ส่วน `StorageCustomizer` จัดการแยกผ่าน `StorageCustomizerRegistryHelper`)
 
 
-> **ตัวดักจับรันไทม์จริง vs. ฮุคเมทาดาทา/เทเลเมทรี (`0.1.1`):** `SecurityIdentityCustomizer` ทำงานจริงในทุกคำขอผ่าน `SecurityFilterChainBridge` และ `SecurityAuthorityDecisionHelper` ส่วนอีก `7` ตัวใช้ลงทะเบียนเมทาดาทาและเทเลเมทรีสำหรับ `GET /api/v1/system/customizers`
+> **ตัวดักจับรันไทม์จริง vs. ฮุคเมทาดาทา/เทเลเมทรี (`0.1.2`):** `SecurityIdentityCustomizer` ทำงานจริงในทุกคำขอผ่าน `SecurityFilterChainBridge` และ `SecurityAuthorityDecisionHelper` ส่วนอีก `7` ตัวใช้ลงทะเบียนเมทาดาทาและเทเลเมทรีสำหรับ `GET /api/v1/system/customizers`
 
 ---
 

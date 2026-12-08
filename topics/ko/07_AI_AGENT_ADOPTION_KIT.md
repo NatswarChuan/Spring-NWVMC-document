@@ -1,4 +1,4 @@
-# 07. 범용 AI-Agent 도입 키트 (`SKILL` · `RULES` · `INTRO` · `CHECKLIST` & `llms.txt`, `0.1.1`)
+# 07. 범용 AI-Agent 도입 키트 (`SKILL` · `RULES` · `INTRO` · `CHECKLIST` & `llms.txt`, `0.1.2`)
 
 > **언어**: **한국어** | [English](../en/07_AI_AGENT_ADOPTION_KIT.md) | [Tiếng Việt](../vi/07_AI_AGENT_ADOPTION_KIT.md) | [日本語](../ja/07_AI_AGENT_ADOPTION_KIT.md) | [中文](../zh/07_AI_AGENT_ADOPTION_KIT.md) | [전체 20개 언어](../README.md) | [전체 매뉴얼 (EN)](../../GUIDE_EN.md) | [20개 언어 인터랙티브 포털](../../index.html#ai-agent-kit)
 
@@ -6,11 +6,11 @@
 
 ## 1. 목적 및 키트 아키텍처 (`ai-agent-kit/`)
 
-**Spring-NWVMC AI-Agent Adoption Kit**([`ai-agent-kit/`](../../../ai-agent-kit/))는 **시중의 모든 AI 코딩 에이전트 및 LLM**에 소스에서 기계 검증된 프레임워크 명세(`6`개 정확한 Java 패키지의 `60`개 애노테이션, `133`개 속성, `40`개 자동 엔드포인트, `app.framework.*` YAML 키 및 검증된 `0.1.1` 런타임 규칙)를 제공하여 환각이나 런타임 오류 없이 첫 시도에 정확히 통합할 수 있도록 합니다.
+**Spring-NWVMC AI-Agent Adoption Kit**([`ai-agent-kit/`](../../../ai-agent-kit/))는 **시중의 모든 AI 코딩 에이전트 및 LLM**에 소스에서 기계 검증된 프레임워크 명세(`6`개 정확한 Java 패키지의 `60`개 애노테이션, `133`개 속성, `40`개 자동 엔드포인트, `app.framework.*` YAML 키 및 검증된 `0.1.2` 런타임 규칙)를 제공하여 환각이나 런타임 오류 없이 첫 시도에 정확히 통합할 수 있도록 합니다.
 
 | 파일 / 디렉터리 | 역할 |
 | :--- | :--- |
-| [`ai-agent-kit/INTRO.md`](../../../ai-agent-kit/INTRO.md) | 아키텍처 안내: Maven Central `io.github.natswarchuan:spring-nwvmc:0.1.1` & JitPack `v0.1.1`, 2-디렉터리 계약(`entity/` + `controller/`), 9개 조합 인터페이스, 6개 애노테이션 패키지, 6개 내장 서브시스템 |
+| [`ai-agent-kit/INTRO.md`](../../../ai-agent-kit/INTRO.md) | 아키텍처 안내: Maven Central `io.github.natswarchuan:spring-nwvmc:0.1.2` & JitPack `v0.1.2`, 2-디렉터리 계약(`entity/` + `controller/`), 9개 조합 인터페이스, 6개 애노테이션 패키지, 6개 내장 서브시스템 |
 | [`ai-agent-kit/RULES.md`](../../../ai-agent-kit/RULES.md) | 엄격한 환각 방지 가드레일 및 검증된 런타임 함정 총정리 |
 | [`ai-agent-kit/SKILL.md`](../../../ai-agent-kit/SKILL.md) | 점진적 공개형 `spring-nwvmc-adoption` 스킬(7단계 도입 워크플로 + 15항목 원인별 트러블슈팅 매트릭스) |
 | [`ai-agent-kit/CHECKLIST.md`](../../../ai-agent-kit/CHECKLIST.md) | 7단계 배포 전 최종 점검 게이트(사전 점검 -> 설계 -> 런타임 주의점 -> 프로덕션 잠금 -> 성능 -> `mvn clean verify`) |

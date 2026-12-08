@@ -1,4 +1,4 @@
-# 07. کیت جامع پذیرش برای ایجنت‌های هوش مصنوعی (`SKILL` · `RULES` · `INTRO` · `CHECKLIST` و `llms.txt`، `0.1.1`)
+# 07. کیت جامع پذیرش برای ایجنت‌های هوش مصنوعی (`SKILL` · `RULES` · `INTRO` · `CHECKLIST` و `llms.txt`، `0.1.2`)
 
 > **زبان‌ها**: **فارسی** | [English](../en/07_AI_AGENT_ADOPTION_KIT.md) | [Tiếng Việt](../vi/07_AI_AGENT_ADOPTION_KIT.md) | [日本語](../ja/07_AI_AGENT_ADOPTION_KIT.md) | [中文](../zh/07_AI_AGENT_ADOPTION_KIT.md) | [هر ۲۰ زبان](../README.md) | [راهنمای کامل (EN)](../../GUIDE_EN.md) | [پورتال تعاملی ۲۰ زبانه](../../index.html#ai-agent-kit)
 
@@ -6,11 +6,11 @@
 
 ## 1. هدف و معماری کیت (`ai-agent-kit/`)
 
-**Spring-NWVMC AI-Agent Adoption Kit** ([`ai-agent-kit/`](../../../ai-agent-kit/)) تمامی **ایجنت‌های برنامه‌نویسی هوش مصنوعی و مدل‌های LLM موجود در بازار** را به واقعیت‌های ۱:۱ بررسی‌شده با ماشین از کد منبع مجهز می‌کند (`60` حاشیه‌نویسی در `6` پکیج دقیق Java، `133` ویژگی، `40` مسیر خودکار، کلیدهای دقیق `app.framework.*` و قواعد آزمایش‌شده زمان اجرا `0.1.1`) تا ادغام در همان تلاش اول بدون توهم و خطا انجام شود.
+**Spring-NWVMC AI-Agent Adoption Kit** ([`ai-agent-kit/`](../../../ai-agent-kit/)) تمامی **ایجنت‌های برنامه‌نویسی هوش مصنوعی و مدل‌های LLM موجود در بازار** را به واقعیت‌های ۱:۱ بررسی‌شده با ماشین از کد منبع مجهز می‌کند (`60` حاشیه‌نویسی در `6` پکیج دقیق Java، `133` ویژگی، `40` مسیر خودکار، کلیدهای دقیق `app.framework.*` و قواعد آزمایش‌شده زمان اجرا `0.1.2`) تا ادغام در همان تلاش اول بدون توهم و خطا انجام شود.
 
 | فایل / پوشه | نقش |
 | :--- | :--- |
-| [`ai-agent-kit/INTRO.md`](../../../ai-agent-kit/INTRO.md) | نمای معماری: Maven Central `io.github.natswarchuan:spring-nwvmc:0.1.1` و JitPack `v0.1.1`، قرارداد ۲ پوشه‌ای (`entity/` + `controller/`)، ۹ اینترفیس ترکیبی، ۶ پکیج حاشیه‌نویسی و ۶ زیرسیستم داخلی |
+| [`ai-agent-kit/INTRO.md`](../../../ai-agent-kit/INTRO.md) | نمای معماری: Maven Central `io.github.natswarchuan:spring-nwvmc:0.1.2` و JitPack `v0.1.2`، قرارداد ۲ پوشه‌ای (`entity/` + `controller/`)، ۹ اینترفیس ترکیبی، ۶ پکیج حاشیه‌نویسی و ۶ زیرسیستم داخلی |
 | [`ai-agent-kit/RULES.md`](../../../ai-agent-kit/RULES.md) | قواعد سخت‌گیرانه ضدتوهم شامل همه دام‌های تاییدشده زمان اجرا |
 | [`ai-agent-kit/SKILL.md`](../../../ai-agent-kit/SKILL.md) | مهارت مرحله‌ای `spring-nwvmc-adoption` با ۷ گردش‌کار گام‌به‌گام و ماتریس عیب‌یابی ۱۵ علت ریشه‌ای |
 | [`ai-agent-kit/CHECKLIST.md`](../../../ai-agent-kit/CHECKLIST.md) | دروازه بررسی ۷ مرحله‌ای پیش از تحویل (پیش‌بررسی ← طراحی ← دام‌های زمان اجرا ← قفل تولید ← کارایی ← `mvn clean verify`) |

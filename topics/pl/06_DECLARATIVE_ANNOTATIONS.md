@@ -1,8 +1,8 @@
-# 06. Pełna specyfikacja wszystkich 60 adnotacji deklaratywnych (`0.1.1`)
+# 06. Pełna specyfikacja wszystkich 60 adnotacji deklaratywnych (`0.1.2`)
 
 > **Języki**: **Polski** | [English](../en/06_DECLARATIVE_ANNOTATIONS.md) | [Tiếng Việt](../vi/06_DECLARATIVE_ANNOTATIONS.md) | [日本語](../ja/06_DECLARATIVE_ANNOTATIONS.md) | [中文](../zh/06_DECLARATIVE_ANNOTATIONS.md) | [Wszystkie 20 języków](../README.md) | [Pełny podręcznik (EN)](../../GUIDE_EN.md) | [Interaktywny portal (20 języków)](../../index.html#annotations)
 
-Wyczerpująca dokumentacja techniczna wszystkich **60 adnotacji deklaratywnych** w `io.github.natswarchuan:spring-nwvmc:0.1.1`, wyodrębniona bezpośrednio z deklaracji Java `@interface`: dokładny pakiet, `@Target`, **każdy atrybut**, typ Java, wartość domyślna, wymagalność, **jak używać**, **kiedy używać**, **kiedy NIE używać i typowe pułapki**, wraz ze zweryfikowanymi przykładami w Javie.
+Wyczerpująca dokumentacja techniczna wszystkich **60 adnotacji deklaratywnych** w `io.github.natswarchuan:spring-nwvmc:0.1.2`, wyodrębniona bezpośrednio z deklaracji Java `@interface`: dokładny pakiet, `@Target`, **każdy atrybut**, typ Java, wartość domyślna, wymagalność, **jak używać**, **kiedy używać**, **kiedy NIE używać i typowe pułapki**, wraz ze zweryfikowanymi przykładami w Javie.
 
 ## Szybki indeks (60 adnotacji)
 
@@ -135,7 +135,7 @@ ApiResponse<Map<String, String>> getTaxonomyEscapeHatchStats();
 - **Zachowanie w czasie wykonania**: Wywołuje delegateBean.delegateMethod przez buforowany MethodHandle z pełną walidacją i obsługą transakcji.
 - **Jak używać**: Zadeklaruj metodę w interfejsie z `path`, `httpMethod`, `delegateBean` i `delegateMethod` wskazującymi na bean pomocniczy Springa.
 - **Kiedy używać**: Stosuj do dedykowanych akcji domenowych, takich jak realizacja zamówienia, zwrot płatności czy transakcje wieloencyjne.
-- **Kiedy NIE używać i pułapki**: W `0.1.1` `@CustomEndpoint` przechodzi przez `invokeProtectedOperation` (`@EntitySecurity` najpierw sprawdza metodę HTTP — `GET`/`HEAD`→`readRoles`, `DELETE`→`deleteRoles`, zapisy→`writeRoles` — oraz `@RateLimit` i `@Idempotent` są aktywne); `@Transactional` umieść na docelowym `@Lazy @Service`, a do prostych przejść użyj `@BusinessAction`.
+- **Kiedy NIE używać i pułapki**: W `0.1.2` `@CustomEndpoint` przechodzi przez `invokeProtectedOperation` (`@EntitySecurity` najpierw sprawdza metodę HTTP — `GET`/`HEAD`→`readRoles`, `DELETE`→`deleteRoles`, zapisy→`writeRoles` — oraz `@RateLimit` i `@Idempotent` są aktywne); `@Transactional` umieść na docelowym `@Lazy @Service`, a do prostych przejść użyj `@BusinessAction`.
 
 | Atrybut | Typ Java | Wartość domyślna | Wymagany | Dozwolone wartości i przykład | Opis i uwagi runtime |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -1100,7 +1100,7 @@ private String effect; // ALLOW or DENY
 
 | Atrybut | Typ Java | Wartość domyślna | Wymagany | Dozwolone wartości i przykład | Opis i uwagi runtime |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `headerName` | `String` | `"X-Idempotency-Key"` | Nie (Opcjonalny) | Poprawna nazwa nagłówka HTTP (bez rozróżniania wielkości liter w sieci, np. `"X-Idempotency-Key"`).<br/>`@Idempotent(headerName = "Idempotency-Key", ttlSeconds = 600L)` | Nagłówek HTTP z kluczem idempotentności (brak lub pusty pomija mechanizm).<br/>*Uwaga:* Klient musi wysyłać unikalny UUIDv7 na operację i powtarzać go przy ponowieniach; dodaj nagłówek do CORS `allowedHeaders`. |
+| `headerName` | `String` | `"X-Idempotency-Key"` | Nie (Opcjonalny) | Poprawna nazwa nagłówka HTTP (bez rozróżniania wielkości liter w sieci, np. `"X-Idempotency-Key"`).<br/>`@Idempotent(headerName = "Idempotency-Key", ttlSeconds = 600L)` | Nagłówek HTTP z kluczem idempotentności; akceptuje `"Idempotency-Key"` i `"X-Idempotency-Key"` (sprzeczne wartości dają `400 Bad Request`; brak/pusty omija blokadę).<br/>*Uwaga:* Klient musi wysyłać unikalny UUIDv7 na operację i powtarzać go przy ponowieniach; dodaj nagłówek do CORS `allowedHeaders`. |
 | `ttlSeconds` | `long` | `300L` | Nie (Opcjonalny) | Liczba dodatnia (`>= 1`) w jednostce sekundach; np. `300L`.<br/>`@Idempotent(ttlSeconds = 900L)` | Okno deduplikacji w sekundach zwracające HTTP 409 przy ponownym wysłaniu (300L).<br/>*Uwaga:* Czas przechowywania odpowiedzi w Redis/pamięci; ustaw `300L–86400L` zależnie od okna ponowień. |
 
 ```java
@@ -1204,7 +1204,7 @@ private String effect; // ALLOW or DENY
 | Atrybut | Typ Java | Wartość domyślna | Wymagany | Dozwolone wartości i przykład | Opis i uwagi runtime |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | `value` | `String[]` | `{}` | Nie (Opcjonalny) | Tablica zera lub więcej poprawnych wartości: `{"productCatalog"}` (Caffeine/Redis cache region names).<br/>`@AutoCacheable(value = {"productCatalog"}, key = "#id")` | Logiczne nazwy pamięci podręcznych w Caffeine L1 lub Redis L2.<br/>*Uwaga:* Nazwy muszą odpowiadać regionom Caffeine/Redis; paruj każdą operację zapisu z `@AutoCacheEvict`. |
-| `key` | `String` | `""` | Nie (Opcjonalny) | Wyrażenie SpEL odwołujące się do parametrów metody (np. `"'product:' + #id"`) lub `""` dla automatycznego klucza.<br/>`@AutoCacheable(value = {"products"}, key = "'sku:' + #skuCode")` | Wyrażenie klucza SpEL (w v0.1.1 bezpiecznie rozwiązuje `EntityName:id`).<br/>*Uwaga:* W aplikacjach multi-tenant zawsze dodawaj tenantId do klucza, aby zapobiec wyciekom między najemcami. |
+| `key` | `String` | `""` | Nie (Opcjonalny) | Wyrażenie SpEL odwołujące się do parametrów metody (np. `"'product:' + #id"`) lub `""` dla automatycznego klucza.<br/>`@AutoCacheable(value = {"products"}, key = "'sku:' + #skuCode")` | Wyrażenie klucza SpEL (w v0.1.2 bezpiecznie rozwiązuje `EntityName:id`).<br/>*Uwaga:* W aplikacjach multi-tenant zawsze dodawaj tenantId do klucza, aby zapobiec wyciekom między najemcami. |
 
 ```java
 @AutoCacheable(value = {"products"}, key = "#id")

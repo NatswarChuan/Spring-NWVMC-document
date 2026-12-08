@@ -1,9 +1,9 @@
-# GEMINI.md — Spring-NWVMC (`v0.1.1`) Consumer Workspace Directives
+# GEMINI.md — Spring-NWVMC (`v0.1.2`) Consumer Workspace Directives
 
 > Drop this file at the root of your consumer Spring Boot project when using **Google Antigravity**, **Gemini CLI**, or **Gemini Code Assist**.
 
 ## 1. Auto-Discovered Skill & Reference Files
-This project consumes **Spring-NWVMC (`io.github.natswarchuan:spring-nwvmc:0.1.1` on Maven Central; optional JitPack `v0.1.1`)** on **Java 21 LTS** + **Spring Boot 3.x**.
+This project consumes **Spring-NWVMC (`io.github.natswarchuan:spring-nwvmc:0.1.2` on Maven Central; optional JitPack `v0.1.2`)** on **Java 21 LTS** + **Spring Boot 3.x**.
 Activate the `spring-nwvmc-adoption` skill in `.agents/skills/spring-nwvmc-adoption/SKILL.md` and consult its references before writing Spring-NWVMC code:
 - [SKILL.md](.agents/skills/spring-nwvmc-adoption/SKILL.md) — Step-by-step SDD+TDD workflows & troubleshooting matrix
 - [INTRO.md](.agents/skills/spring-nwvmc-adoption/INTRO.md) — Architecture, Maven Central setup, 9 composable interfaces
@@ -21,7 +21,7 @@ Activate the `spring-nwvmc-adoption` skill in `.agents/skills/spring-nwvmc-adopt
 - **TDD (Test-First):** Follow strict **RED → GREEN → REFACTOR** per `REQ-ID` (and failing regression test first for every bug fix). Run `mvn test -Dtest=...` to verify RED failure before coding, NEVER weaken assertions or use `@Disabled`, and verify all 4 tiers (Unit, `MockMvc` Integration, Contract Drift, Concurrency/JMeter).
 
 ## 2. Strict Non-Negotiable Rules
-1. **Build:** Java 21 LTS + `maven-compiler-plugin` `<parameters>true</parameters>` + Maven Central `io.github.natswarchuan:spring-nwvmc:0.1.1`.
+1. **Build:** Java 21 LTS + `maven-compiler-plugin` `<parameters>true</parameters>` + Maven Central `io.github.natswarchuan:spring-nwvmc:0.1.2`.
 2. **2-Directory Contract:** `entity/` (extends `BaseAuditEntity`, NEVER `@Data`, NEVER `@SoftDelete`) + `controller/` (`@AutoRestController` interface extending `AutoApiController<E>` or narrow `AutoReadApi<E>`..`AutoAiApi<E>`). Do not create manual CRUD repositories/services/controllers for auto-managed entities.
 3. **Exact 6 Annotation Packages Only:**
    - `io.github.natswarchuan.core.annotation.*` (54 annotations)
@@ -35,10 +35,10 @@ Activate the `spring-nwvmc-adoption` skill in `.agents/skills/spring-nwvmc-adopt
    - Query operators: dot syntax (`retailPrice.gte=1000&productName.like=MacBook`), NEVER `__gte`.
    - CamelCase routes: `ECommerceOrder` → `/api/v1/e-commerce-orders` (or set explicit `basePath`).
    - Inject framework `@AutoComponent` helpers (`DynamicEntityAiMetadataProviderHelper`, `AiNaturalLanguageQueryParserHelper`, `ThirdPartyRestClientHelper`, `WebhookDispatcherHelper`) via `ObjectProvider<T>` and call `.getObject()` at runtime.
-   - Consumer `@Service` beans using framework AOP (`@DistributedLock`, `@AutoCacheable`, `@AutoCacheEvict`, `@TargetDataSource`) MUST be **non-final** and **`@Lazy`**, AND callers injecting them MUST use **`ObjectProvider<MyService>`** or **`@Lazy`** (`0.1.1` supports method-level `@TargetDataSource` natively). NEVER place `@Transactional` on `public final class` Helpers. Use `HttpHeaderConstant.HEADER_X_IDEMPOTENCY_KEY` for `"X-Idempotency-Key"`.
+   - Consumer `@Service` beans using framework AOP (`@DistributedLock`, `@AutoCacheable`, `@AutoCacheEvict`, `@TargetDataSource`) MUST be **non-final** and **`@Lazy`**, AND callers injecting them MUST use **`ObjectProvider<MyService>`** or **`@Lazy`** (`0.1.2` supports method-level `@TargetDataSource` natively). NEVER place `@Transactional` on `public final class` Helpers. Prefer `HttpHeaderConstant.HEADER_IDEMPOTENCY_KEY` for `"Idempotency-Key"` (`"X-Idempotency-Key"` alias supported; conflicting headers reject with `400`). Built-in Caffeine stores target Single-JVM — plug Redis/JDBC `IdempotencyStoreProvider` & `DistributedLockProvider` SPIs for multi-pod scaling.
    - Dev JWT endpoint is **`POST /api/v1/auth/token?username=admin&role=ROLE_ADMIN`**; `JwtTokenService.generateToken(username, userId, roles)` takes **`username` FIRST**.
    - Controllers with `readDto = X.class` project ALL responses through `X`; mount other DTO routes on a controller without `readDto`.
-   - Both `@ServiceOverride` and `@CustomEndpoint` pass through `invokeProtectedOperation` (`0.1.1` resolves HTTP verb annotations first: `GET`/`HEAD` -> `readRoles`, `DELETE` -> `deleteRoles`, other HTTP verbs -> `writeRoles`; unannotated methods fallback to `SecurityConstant.READ_OPERATIONS` / `writeRoles`); keep `@Transactional` on the delegated `@Lazy @Service` bean.
+   - Both `@ServiceOverride` and `@CustomEndpoint` pass through `invokeProtectedOperation` (`0.1.2` resolves HTTP verb annotations first: `GET`/`HEAD` -> `readRoles`, `DELETE` -> `deleteRoles`, other HTTP verbs -> `writeRoles`; unannotated methods fallback to `SecurityConstant.READ_OPERATIONS` / `writeRoles`); keep `@Transactional` on the delegated `@Lazy @Service` bean.
    - Outbox event types use `EventConstant` (`ENTITY_CREATED`); `POST /api/v1/storage/upload` returns `201 Created`.
 5. **Production Lockdown:** Keep `app.framework.studio.enabled: false`, `demo-token-endpoint-enabled: false`, `fail-fast-weak-jwt-secret: true`, and `JWT_SECRET >= 32` UTF-8 bytes in `application.yml` / `application-prod.yml`. Enable Dev Studio only in `application-dev.yml`.
 

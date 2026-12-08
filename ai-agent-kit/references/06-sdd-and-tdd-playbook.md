@@ -1,6 +1,6 @@
-# 06 — SDD (Spec-Driven Development) & TDD (Test-Driven Development) Playbook for Spring-NWVMC (`0.1.1`)
+# 06 — SDD (Spec-Driven Development) & TDD (Test-Driven Development) Playbook for Spring-NWVMC (`0.1.2`)
 
-> **Purpose:** Turn every AI coding agent and developer into a disciplined, zero-defect **Spec-First + Test-First** engineer when building on **`io.github.natswarchuan:spring-nwvmc:0.1.1`**.
+> **Purpose:** Turn every AI coding agent and developer into a disciplined, zero-defect **Spec-First + Test-First** engineer when building on **`io.github.natswarchuan:spring-nwvmc:0.1.2`**.
 >
 > **Core Principle:** **No production Java code is written before an unambiguous specification (`spec.md`), technical plan (`plan.md`), atomic task list (`tasks.md`), and failing test (`RED`) exist.**
 
@@ -63,7 +63,7 @@ Copy starter templates directly from `../templates/`:
 
 1. **Zero Silent Guessing (`[NEEDS CLARIFICATION]` Gate):** If role permissions, tenant claim verification, deletable states, uniqueness keys, rate limits, or public DTO fields are unspecified, insert `[NEEDS CLARIFICATION: <exact question>]` in `spec.md` and ask the user before proceeding to `plan.md`.
 2. **Traceable Requirement IDs (`REQ-001`, `REQ-002`, …):** Every acceptance criterion in `spec.md` MUST have a unique `REQ-ID` written in testable **Given / When / Then** format and appear in BOTH `plan.md`'s Traceability Matrix and the JUnit 5 `@DisplayName("REQ-001: ...")` test annotation.
-3. **2-Directory Contract First:** In `plan.md`, justify why a feature fits `@AutoRestController` + composable interface (`AutoReadApi<E>`..`AutoAiApi<E>`), `@CustomEndpoint` (in `0.1.1+`, routes through `invokeProtectedOperation` with verb-first `@EntitySecurity`, `@RateLimit`, and `@Idempotent`), `@ServiceOverride`, or SPI `*Customizer`. Never plan hand-written CRUD boilerplate for auto-managed entities.
+3. **2-Directory Contract First:** In `plan.md`, justify why a feature fits `@AutoRestController` + composable interface (`AutoReadApi<E>`..`AutoAiApi<E>`), `@CustomEndpoint` (in `0.1.2+`, routes through `invokeProtectedOperation` with verb-first `@EntitySecurity`, `@RateLimit`, and `@Idempotent`), `@ServiceOverride`, or SPI `*Customizer`. Never plan hand-written CRUD boilerplate for auto-managed entities.
 4. **Living Specification (Zero Drift):** If an implementation discovery requires altering a URI, HTTP status code, DTO field, state transition, or security role, update `spec.md` in the same atomic commit.
 5. **Machine-Verified Spec-vs-Runtime Parity:** Spring-NWVMC publishes live contracts at `GET /v3/api-docs`, `GET /api/v1/{entity}/metadata`, `GET /api/v1/{entity}/schema/{json,typescript,zod,client}`, and `GET /api/v1/graphql/schema`. Assert both positive fields/routes AND absence of sensitive internal fields (and diff against committed OpenAPI/Zod golden snapshots in CI for multi-team repos).
 
@@ -77,7 +77,7 @@ Copy starter templates directly from `../templates/`:
 
 ---
 
-## Part B — Test-Driven Development (TDD) Protocol for Spring-NWVMC (`0.1.1`)
+## Part B — Test-Driven Development (TDD) Protocol for Spring-NWVMC (`0.1.2`)
 
 ### B.1 — The Strict Red → Green → Refactor Cycle
 
@@ -115,7 +115,7 @@ Execute this loop for **every** `REQ-ID` in `tasks.md`:
 
 ---
 
-## Part D — Copy-Paste Verified TDD Recipes for Spring-NWVMC (`0.1.1`)
+## Part D — Copy-Paste Verified TDD Recipes for Spring-NWVMC (`0.1.2`)
 
 > **Prerequisite:** Create `src/test/resources/application-test.yml` (see `03-yaml-properties-and-profiles.md` §4) with H2 + `ddl-auto: create-drop` + test `jwt-secret` (`>= 32` bytes) so `@ActiveProfiles("test")` boots cleanly.
 
@@ -169,7 +169,7 @@ class VoucherContractAndSecurityTddTest {
   }
 
   @Test
-  @DisplayName("REQ-001: Creates voucher (201) and rejects duplicate X-Idempotency-Key replay (409)")
+  @DisplayName("REQ-001: Creates voucher (201) and rejects duplicate Idempotency-Key replay (409)")
   void shouldCreateVoucherAndRejectIdempotentReplay() throws Exception {
     String adminJwt = bearer("admin", "01900000-0000-7000-8000-000000000001", "ROLE_ADMIN");
     String payload = """
@@ -178,7 +178,7 @@ class VoucherContractAndSecurityTddTest {
 
     mockMvc.perform(post("/api/v1/discount-vouchers")
             .header("Authorization", adminJwt)
-            .header("X-Idempotency-Key", "idem-req-001-001")
+            .header("Idempotency-Key", "idem-req-001-001")
             .contentType(MediaType.APPLICATION_JSON)
             .content(payload))
         .andExpect(status().isCreated())
@@ -187,7 +187,7 @@ class VoucherContractAndSecurityTddTest {
 
     mockMvc.perform(post("/api/v1/discount-vouchers")
             .header("Authorization", adminJwt)
-            .header("X-Idempotency-Key", "idem-req-001-001")
+            .header("Idempotency-Key", "idem-req-001-001")
             .contentType(MediaType.APPLICATION_JSON)
             .content(payload))
         .andExpect(status().isConflict());
@@ -201,7 +201,7 @@ class VoucherContractAndSecurityTddTest {
 
     String createJson = mockMvc.perform(post("/api/v1/discount-vouchers")
             .header("Authorization", adminJwt)
-            .header("X-Idempotency-Key", "idem-req-003-002")
+            .header("Idempotency-Key", "idem-req-003-002")
             .contentType(MediaType.APPLICATION_JSON)
             .content("""
                 {"title":"Mask Test","discountPercent":15.00,"internalCostBudget":9000.00,"issuerContactPhone":"+84901234567"}

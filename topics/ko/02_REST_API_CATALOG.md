@@ -1,4 +1,4 @@
-# 02. 자동 생성 40개 REST 계약 및 플랫폼 컨트롤러 카탈로그 (`0.1.1`)
+# 02. 자동 생성 40개 REST 계약 및 플랫폼 컨트롤러 카탈로그 (`0.1.2`)
 
 > **언어**: **한국어** | [English](../en/02_REST_API_CATALOG.md) | [Tiếng Việt](../vi/02_REST_API_CATALOG.md) | [日本語](../ja/02_REST_API_CATALOG.md) | [中文](../zh/02_REST_API_CATALOG.md) | [전체 20개 언어](../README.md) | [전체 매뉴얼 (EN)](../../GUIDE_EN.md) | [20개 언어 인터랙티브 포털](../../index.html#endpoints)
 

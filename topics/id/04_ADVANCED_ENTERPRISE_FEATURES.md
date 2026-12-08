@@ -1,4 +1,4 @@
-# 04. Keamanan, Penyimpanan Multi-Cloud, `@ServiceOverride`, Metrik & i18n 20 Bahasa (`0.1.1`)
+# 04. Keamanan, Penyimpanan Multi-Cloud, `@ServiceOverride`, Metrik & i18n 20 Bahasa (`0.1.2`)
 
 > **Bahasa**: **Bahasa Indonesia** | [English](../en/04_ADVANCED_ENTERPRISE_FEATURES.md) | [Tiếng Việt](../vi/04_ADVANCED_ENTERPRISE_FEATURES.md) | [日本語](../ja/04_ADVANCED_ENTERPRISE_FEATURES.md) | [中文](../zh/04_ADVANCED_ENTERPRISE_FEATURES.md) | [Semua 20 Bahasa](../README.md) | [Panduan Lengkap (EN)](../../GUIDE_EN.md) | [Portal Interaktif 20 Bahasa](../../index.html#security-rbac)
 

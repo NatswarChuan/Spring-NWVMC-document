@@ -1,4 +1,4 @@
-# 07. ইউনিভার্সাল AI-Agent অ্যাডপশন কিট (`SKILL` · `RULES` · `INTRO` · `CHECKLIST` ও `llms.txt`, `0.1.1`)
+# 07. ইউনিভার্সাল AI-Agent অ্যাডপশন কিট (`SKILL` · `RULES` · `INTRO` · `CHECKLIST` ও `llms.txt`, `0.1.2`)
 
 > **ভাষাসমূহ**: **বাংলা** | [English](../en/07_AI_AGENT_ADOPTION_KIT.md) | [Tiếng Việt](../vi/07_AI_AGENT_ADOPTION_KIT.md) | [日本語](../ja/07_AI_AGENT_ADOPTION_KIT.md) | [中文](../zh/07_AI_AGENT_ADOPTION_KIT.md) | [সকল ২০টি ভাষা](../README.md) | [সম্পূর্ণ ম্যানুয়াল (EN)](../../GUIDE_EN.md) | [২০-ভাষার ইন্টারঅ্যাক্টিভ পোর্টাল](../../index.html#ai-agent-kit)
 
@@ -6,11 +6,11 @@
 
 ## 1. উদ্দেশ্য ও কিট আর্কিটেকচার (`ai-agent-kit/`)
 
-**Spring-NWVMC AI-Agent Adoption Kit** ([`ai-agent-kit/`](../../../ai-agent-kit/)) বাজারের **প্রতিটি AI কোডিং এজেন্ট এবং LLM**-কে সোর্স কোড থেকে ১:১ মেশিন-যাচাইকৃত তথ্য (`6`টি সঠিক Java প্যাকেজে `60`টি অ্যানোটেশন, `133`টি অ্যাট্রিবিউট, `40`টি অটো এন্ডপয়েন্ট, সঠিক `app.framework.*` কী এবং প্রমাণিত `0.1.1` রানটাইম নির্দেশিকা) দেয়, ফলে প্রথম চেষ্টাতেই কোনো হ্যালুসিনেশন ছাড়াই নির্ভুল ইন্টিগ্রেশন সম্ভব হয়।
+**Spring-NWVMC AI-Agent Adoption Kit** ([`ai-agent-kit/`](../../../ai-agent-kit/)) বাজারের **প্রতিটি AI কোডিং এজেন্ট এবং LLM**-কে সোর্স কোড থেকে ১:১ মেশিন-যাচাইকৃত তথ্য (`6`টি সঠিক Java প্যাকেজে `60`টি অ্যানোটেশন, `133`টি অ্যাট্রিবিউট, `40`টি অটো এন্ডপয়েন্ট, সঠিক `app.framework.*` কী এবং প্রমাণিত `0.1.2` রানটাইম নির্দেশিকা) দেয়, ফলে প্রথম চেষ্টাতেই কোনো হ্যালুসিনেশন ছাড়াই নির্ভুল ইন্টিগ্রেশন সম্ভব হয়।
 
 | ফাইল / ডিরেক্টরি | ভূমিকা |
 | :--- | :--- |
-| [`ai-agent-kit/INTRO.md`](../../../ai-agent-kit/INTRO.md) | আর্কিটেকচার পরিচিতি: Maven Central `io.github.natswarchuan:spring-nwvmc:0.1.1` ও JitPack `v0.1.1`, ২-ডিরেক্টরি চুক্তি (`entity/` + `controller/`), ৯টি কম্পোজেবল ইন্টারফেস, ৬টি অ্যানোটেশন প্যাকেজ, ৬টি বিল্ট-ইন সাবসিস্টেম |
+| [`ai-agent-kit/INTRO.md`](../../../ai-agent-kit/INTRO.md) | আর্কিটেকচার পরিচিতি: Maven Central `io.github.natswarchuan:spring-nwvmc:0.1.2` ও JitPack `v0.1.2`, ২-ডিরেক্টরি চুক্তি (`entity/` + `controller/`), ৯টি কম্পোজেবল ইন্টারফেস, ৬টি অ্যানোটেশন প্যাকেজ, ৬টি বিল্ট-ইন সাবসিস্টেম |
 | [`ai-agent-kit/RULES.md`](../../../ai-agent-kit/RULES.md) | কঠোর হ্যালুসিনেশন-বিরোধী নিয়ম যা প্রতিটি প্রমাণিত রানটাইম সতর্কতা নথিভুক্ত করে |
 | [`ai-agent-kit/SKILL.md`](../../../ai-agent-kit/SKILL.md) | ধাপে ধাপে `spring-nwvmc-adoption` স্কিল: ৭টি অ্যাডপশন ওয়ার্কফ্লো এবং ১৫টি মূল-কারণ ট্রাবলশুটিং ম্যাট্রিক্স |
 | [`ai-agent-kit/CHECKLIST.md`](../../../ai-agent-kit/CHECKLIST.md) | হ্যান্ডওভারের আগে ৭-ধাপের যাচাই গেট (Pre-Flight -> ডিজাইন -> রানটাইম সতর্কতা -> প্রোডাকশন লকডাউন -> পারফরম্যান্স -> `mvn clean verify`) |

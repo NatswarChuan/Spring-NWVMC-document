@@ -1,4 +1,4 @@
-# 05. 8 SPI Customizer انٹرفیسز، `@CustomEndpoint` اور `@ServiceOverride` (`0.1.1`)
+# 05. 8 SPI Customizer انٹرفیسز، `@CustomEndpoint` اور `@ServiceOverride` (`0.1.2`)
 
 > **زبانیں**: **اردو** | [English](../en/05_SPRING_ECOSYSTEM_SPIS.md) | [Tiếng Việt](../vi/05_SPRING_ECOSYSTEM_SPIS.md) | [日本語](../ja/05_SPRING_ECOSYSTEM_SPIS.md) | [中文](../zh/05_SPRING_ECOSYSTEM_SPIS.md) | [تمام 20 زبانیں](../README.md) | [مکمل دستی کتابچہ (EN)](../../GUIDE_EN.md) | [20-زبان انٹرایکٹو پورٹل](../../index.html#customizers)
 
@@ -22,7 +22,7 @@
 `7` بنیادی ٹیلی میٹری گروپس (`CustomizerGroupConstant`) کے فعال بینز `GET /api/v1/system/customizers` پر دیکھے جا سکتے ہیں (`StorageCustomizer` الگ سے `StorageCustomizerRegistryHelper` سنبھالتا ہے)۔
 
 
-> **فعال رن ٹائم انٹرسیپٹر بمقابلہ میٹادیٹا/ٹیلی میٹری ہُکس (`0.1.1`):** `SecurityIdentityCustomizer` ہر درخواست پر فعال طور پر چلتا ہے؛ باقی `7` کسٹمائزرز `GET /api/v1/system/customizers` میں میٹادیٹا اور ٹیلی میٹری رجسٹر کرتے ہیں۔
+> **فعال رن ٹائم انٹرسیپٹر بمقابلہ میٹادیٹا/ٹیلی میٹری ہُکس (`0.1.2`):** `SecurityIdentityCustomizer` ہر درخواست پر فعال طور پر چلتا ہے؛ باقی `7` کسٹمائزرز `GET /api/v1/system/customizers` میں میٹادیٹا اور ٹیلی میٹری رجسٹر کرتے ہیں۔
 
 ---
 

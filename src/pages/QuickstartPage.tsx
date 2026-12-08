@@ -41,8 +41,18 @@ export const QuickstartPage: React.FC<QuickstartPageProps> = ({ currentLang }) =
             code: `<dependency>
   <groupId>io.github.natswarchuan</groupId>
   <artifactId>spring-nwvmc</artifactId>
-  <version>0.1.1</version>
+  <version>0.1.2</version>
 </dependency>
+
+<!-- Optional: enable Swagger UI by matching your Spring Boot baseline:
+     SpringDoc 2.6.0 (Boot 3.3.x) or 2.8.9+ (Boot 3.4.x / 3.5.x) -->
+<!--
+<dependency>
+  <groupId>org.springdoc</groupId>
+  <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
+  <version>2.6.0</version>
+</dependency>
+-->
 
 <!-- Required for the 5-minute in-memory H2 quickstart below (or substitute postgresql) -->
 <dependency>
@@ -67,7 +77,7 @@ export const QuickstartPage: React.FC<QuickstartPageProps> = ({ currentLang }) =
             fileName: 'build.gradle.kts',
             highlightLines: [2, 3, 7],
             code: `dependencies {
-  implementation("io.github.natswarchuan:spring-nwvmc:0.1.1")
+  implementation("io.github.natswarchuan:spring-nwvmc:0.1.2")
   runtimeOnly("com.h2database:h2")
 }
 
@@ -91,7 +101,7 @@ tasks.withType<JavaCompile> {
 <dependency>
   <groupId>com.github.NatswarChuan</groupId>
   <artifactId>Spring-NWVMC</artifactId>
-  <version>v0.1.1</version>
+  <version>v0.1.2</version>
 </dependency>`,
           },
         ]}
@@ -448,7 +458,7 @@ class PostgresContainerSmokeTest {
             label: 'Try Live (curl)',
             language: 'bash',
             fileName: '01-quickstart-novamart.sh',
-            code: `# 1. Start the live NovaMart reference app in dev profile (Spring-NWVMC 0.1.1 + Dev Studio + demo JWT)
+            code: `# 1. Start the live NovaMart reference app in dev profile (Spring-NWVMC 0.1.2 + Dev Studio + demo JWT)
 mvn -f controller-to-api-implementation/pom.xml spring-boot:run "-Dspring-boot.run.profiles=dev"
 
 # 2. Mint a development ADMIN JWT token (POST /api/v1/auth/token — returns 200 OK with data.token)

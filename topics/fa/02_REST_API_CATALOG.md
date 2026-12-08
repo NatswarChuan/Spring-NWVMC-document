@@ -1,4 +1,4 @@
-# 02. فهرست ۴۰ قرارداد REST خودکار و کنترلرهای داخلی پلتفرم (`0.1.1`)
+# 02. فهرست ۴۰ قرارداد REST خودکار و کنترلرهای داخلی پلتفرم (`0.1.2`)
 
 > **زبان‌ها**: **فارسی** | [English](../en/02_REST_API_CATALOG.md) | [Tiếng Việt](../vi/02_REST_API_CATALOG.md) | [日本語](../ja/02_REST_API_CATALOG.md) | [中文](../zh/02_REST_API_CATALOG.md) | [هر ۲۰ زبان](../README.md) | [راهنمای کامل (EN)](../../GUIDE_EN.md) | [پورتال تعاملی ۲۰ زبانه](../../index.html#endpoints)
 

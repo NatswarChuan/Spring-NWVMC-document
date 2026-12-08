@@ -1,4 +1,4 @@
-# 07. Kit Universal de Adoção para Agentes IA (`SKILL` · `RULES` · `INTRO` · `CHECKLIST` e `llms.txt`, `0.1.1`)
+# 07. Kit Universal de Adoção para Agentes IA (`SKILL` · `RULES` · `INTRO` · `CHECKLIST` e `llms.txt`, `0.1.2`)
 
 > **Idiomas**: **Português** | [English](../en/07_AI_AGENT_ADOPTION_KIT.md) | [Tiếng Việt](../vi/07_AI_AGENT_ADOPTION_KIT.md) | [日本語](../ja/07_AI_AGENT_ADOPTION_KIT.md) | [中文](../zh/07_AI_AGENT_ADOPTION_KIT.md) | [Todos os 20 Idiomas](../README.md) | [Manual Completo (EN)](../../GUIDE_EN.md) | [Portal Interativo (20 Idiomas)](../../index.html#ai-agent-kit)
 
@@ -6,11 +6,11 @@
 
 ## 1. Propósito e Arquitetura do Kit (`ai-agent-kit/`)
 
-O **Spring-NWVMC AI-Agent Adoption Kit** ([`ai-agent-kit/`](../../../ai-agent-kit/)) fornece a **todos os agentes de código IA e LLMs do mercado** fatos verificados por máquina 1:1 no código-fonte (`60` anotações em `6` pacotes Java exatos, `133` atributos, `40` endpoints automáticos, chaves `app.framework.*` e regras runtime comprovadas na `0.1.1`) para adotar o Spring-NWVMC corretamente já na primeira tentativa.
+O **Spring-NWVMC AI-Agent Adoption Kit** ([`ai-agent-kit/`](../../../ai-agent-kit/)) fornece a **todos os agentes de código IA e LLMs do mercado** fatos verificados por máquina 1:1 no código-fonte (`60` anotações em `6` pacotes Java exatos, `133` atributos, `40` endpoints automáticos, chaves `app.framework.*` e regras runtime comprovadas na `0.1.2`) para adotar o Spring-NWVMC corretamente já na primeira tentativa.
 
 | Arquivo / Diretório | Papel |
 | :--- | :--- |
-| [`ai-agent-kit/INTRO.md`](../../../ai-agent-kit/INTRO.md) | Orientação arquitetural: Maven Central `io.github.natswarchuan:spring-nwvmc:0.1.1` e JitPack `v0.1.1`, contrato de 2 diretórios (`entity/` + `controller/`), 9 interfaces combináveis, 6 pacotes de anotações e 6 subsistemas integrados |
+| [`ai-agent-kit/INTRO.md`](../../../ai-agent-kit/INTRO.md) | Orientação arquitetural: Maven Central `io.github.natswarchuan:spring-nwvmc:0.1.2` e JitPack `v0.1.2`, contrato de 2 diretórios (`entity/` + `controller/`), 9 interfaces combináveis, 6 pacotes de anotações e 6 subsistemas integrados |
 | [`ai-agent-kit/RULES.md`](../../../ai-agent-kit/RULES.md) | Barreiras estritas anti-alucinação documentando cada armadilha de runtime comprovada |
 | [`ai-agent-kit/SKILL.md`](../../../ai-agent-kit/SKILL.md) | Skill progressiva `spring-nwvmc-adoption` com 7 fluxos passo a passo e matriz de solução de problemas com 15 causas raiz |
 | [`ai-agent-kit/CHECKLIST.md`](../../../ai-agent-kit/CHECKLIST.md) | Portão de verificação em 7 fases antes da entrega (Pre-Flight -> Design -> Armadilhas Runtime -> Bloqueio Produção -> Performance -> `mvn clean verify`) |

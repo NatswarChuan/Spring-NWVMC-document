@@ -1,4 +1,4 @@
-# 02. Catalogo dei 40 Contratti REST Autogenerati e Controller di Piattaforma (`0.1.1`)
+# 02. Catalogo dei 40 Contratti REST Autogenerati e Controller di Piattaforma (`0.1.2`)
 
 > **Lingue**: **Italiano** | [English](../en/02_REST_API_CATALOG.md) | [Tiếng Việt](../vi/02_REST_API_CATALOG.md) | [日本語](../ja/02_REST_API_CATALOG.md) | [中文](../zh/02_REST_API_CATALOG.md) | [Tutte le 20 Lingue](../README.md) | [Manuale Completo (EN)](../../GUIDE_EN.md) | [Portale Interattivo (20 Lingue)](../../index.html#endpoints)
 

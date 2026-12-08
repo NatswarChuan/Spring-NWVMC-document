@@ -2,7 +2,7 @@
 name: spring-nwvmc-adoption
 description: >-
   Complete, empirically verified Spec-Driven (SDD) & Test-Driven (TDD) runbook for adopting,
-  extending, securing, and debugging Spring-NWVMC (0.1.1) in Java 21 + Spring Boot 3.x projects.
+  extending, securing, and debugging Spring-NWVMC (0.1.2) in Java 21 + Spring Boot 3.x projects.
   Activate whenever a user asks to add Spring-NWVMC to a project, write feature specs/plans/tasks
   or TDD Red-Green-Refactor tests, create @AutoRestController APIs, configure @EntitySecurity /
   @FieldSecurity / @MultiTenant / DB-RBAC / @StateMachine / @CustomEndpoint / @ServiceOverride /
@@ -11,9 +11,9 @@ description: >-
   or troubleshoot Spring-NWVMC startup or runtime errors.
 ---
 
-# Spring-NWVMC (`0.1.1`) — Master SDD + TDD AI-Agent Adoption Skill
+# Spring-NWVMC (`0.1.2`) — Master SDD + TDD AI-Agent Adoption Skill
 
-This skill guides any AI coding agent step by step to deliver **Spring-NWVMC `0.1.1`** (`io.github.natswarchuan:spring-nwvmc:0.1.1`) features using strict **Spec-Driven Development (SDD)** and **Test-Driven Development (TDD)**, grounded 1:1 in verified framework APIs (`625/625` framework unit tests + clean-room NovaMart `25/25` tests & `1,003`-request JMeter `0.0%` error rate, `p95 = 106.6 ms`, `108.0 req/s`).
+This skill guides any AI coding agent step by step to deliver **Spring-NWVMC `0.1.2`** (`io.github.natswarchuan:spring-nwvmc:0.1.2`) features using strict **Spec-Driven Development (SDD)** and **Test-Driven Development (TDD)**, grounded 1:1 in verified framework APIs (`675/675` framework unit tests + clean-room NovaMart `25/25` tests & `1,003`-request JMeter `0.0%` error rate, `p95 = 106.6 ms`, `108.0 req/s`).
 
 ## Progressive Disclosure References & SDD Templates (Load On Demand)
 
@@ -59,7 +59,7 @@ NEVER jump directly into writing Java production code on a new feature or bug fi
 
 ## Workflow 1 — Bootstrap Spring-NWVMC in a New or Existing Spring Boot 3.x Project
 
-1. **Add dependency** (`pom.xml` with Maven Central `io.github.natswarchuan:spring-nwvmc:0.1.1` [no `v` prefix, standalone `spring-boot-dependencies:3.3.5` BOM; add `spring-boot-starter-websocket` explicitly if using STOMP], Java 21, and `<parameters>true</parameters>` — optional JitPack mirror: `com.github.NatswarChuan:Spring-NWVMC:v0.1.1` [with `v` prefix]). See [INTRO.md](./INTRO.md) §2.
+1. **Add dependency** (`pom.xml` with Maven Central `io.github.natswarchuan:spring-nwvmc:0.1.2` [no `v` prefix, standalone `spring-boot-dependencies:3.3.5` BOM; add `spring-boot-starter-websocket` explicitly if using STOMP], Java 21, and `<parameters>true</parameters>` — optional JitPack mirror: `com.github.NatswarChuan:Spring-NWVMC:v0.1.2` [with `v` prefix]). See [INTRO.md](./INTRO.md) §2.
 2. **Create `application.yml` (secure production baseline)** and **`application-dev.yml` (local Dev Studio + demo JWT)** from [references/03-yaml-properties-and-profiles.md](./references/03-yaml-properties-and-profiles.md).
 3. **Verify boot:** Run `mvn spring-boot:run "-Dspring-boot.run.profiles=dev"` and confirm:
    - Swagger UI loads at `http://localhost:8080/swagger-ui/index.html`
@@ -91,16 +91,16 @@ Choose the exact pattern from [references/04-cookbook-verified-patterns.md](./re
 
 - **Lightweight custom route (`@CustomEndpoint`):** Declare `@CustomEndpoint(path, httpMethod, delegateBean, delegateMethod)` on the controller interface pointing to a `@Component("beanName")` `public final class` Helper or `@Lazy @Service("beanName")` Service.
 - **Override or standard Spring MVC binding (`@ServiceOverride`):** Combine `@AutoGet` / `@PostMapping` + `@PathVariable` / `@RequestParam` / `@RequestBody` + `@ServiceOverride(targetBean = ..., methodName = ...)` on the controller interface.
-- **Prevent double-charges (`@Idempotent`):** Place `@Idempotent(headerName = HttpHeaderConstant.HEADER_X_IDEMPOTENCY_KEY, ttlSeconds = AopConstant.SECONDS_PER_DAY)` (or `AopConstant.HEADER_IDEMPOTENCY_KEY`, NOT `HttpHeaderConstant.HEADER_IDEMPOTENCY_KEY` which equals `"Idempotency-Key"`) on the controller interface; clients send `X-Idempotency-Key` (implement `IdempotencyStoreProvider` backed by Redis/JDBC for multi-pod Kubernetes).
+- **Prevent double-charges (`@Idempotent`):** Place `@Idempotent(headerName = HttpHeaderConstant.HEADER_IDEMPOTENCY_KEY, ttlSeconds = AopConstant.SECONDS_PER_DAY)` on the controller interface; clients send standard `Idempotency-Key` (or `X-Idempotency-Key` alias without conflicting headers -> `400 Bad Request`). **Built-in Caffeine store is single-JVM only — implement `IdempotencyStoreProvider` backed by Redis/JDBC for multi-pod Kubernetes**.
 - **Prevent concurrent overselling (`@DistributedLock`):** Place `@DistributedLock(key = "'SKU_STOCK_' + #stockSkuCode", waitTimeMs = 3000L, leaseTimeMs = 5000L)` on a non-final `@Lazy @Service` (in production, acquire the lock in an outer non-transactional facade calling the `@Transactional` service, and plug a Redis/JDBC `DistributedLockProvider` for multi-pod deployments).
-- **Offload read-heavy analytics (`@TargetDataSource` + `@AutoCacheable`):** Place `@TargetDataSource(DataSourceConstant.DATASOURCE_REPLICA)` (method-level or class-level — both work natively in `0.1.1` with `AspectOrderConstant` safely ordered after `ExposeInvocationInterceptor`) + `@AutoCacheable` / `@AutoCacheEvict` on a non-final `@Lazy @Service`, and mount the route on a controller **without** `readDto`.
+- **Offload read-heavy analytics (`@TargetDataSource` + `@AutoCacheable`):** Place `@TargetDataSource(DataSourceConstant.DATASOURCE_REPLICA)` (method-level or class-level — both work natively in `0.1.2` with `AspectOrderConstant` safely ordered after `ExposeInvocationInterceptor`) + `@AutoCacheable` / `@AutoCacheEvict` on a non-final `@Lazy @Service`, and mount the route on a controller **without** `readDto`.
 - **Public traffic protection:** Attach `@RateLimit`, `@EntityCircuitBreaker`, `@EntityRetry` on the controller interface, and `@HttpCacheable` on read methods returning `ResponseEntity<ApiResponse<T>>`.
 
 ---
 
 ## Workflow 4 — Wire Events, Webhooks, Security Customizers, Storage, AI & Frontend SDKs
 
-1. **Webhooks & CloudEvents:** Annotate entity with `@EntityWebhook` + `@PublishCloudEvent`; register subscribers via `ObjectProvider<WebhookDispatcherHelper>` (`0.1.1` dispatches real HTTP POST via pluggable `WebhookHttpTransportProvider` SPI guarded by `WebhookSsrfGuardUtil`).
+1. **Webhooks & CloudEvents:** Annotate entity with `@EntityWebhook` + `@PublishCloudEvent`; register subscribers via `ObjectProvider<WebhookDispatcherHelper>` (`0.1.2` dispatches real HTTP POST via pluggable `WebhookHttpTransportProvider` SPI guarded by `WebhookSsrfGuardUtil`).
 2. **Transactional Outbox Relay:** Implement `OutboxEventDispatcherProvider` (`@Component`) to push committed `OutboxEvent` records (matching `EventConstant.EVENT_TYPE_CREATED` = `"ENTITY_CREATED"`) to Kafka / RabbitMQ / SQS.
 3. **Custom Spring Security / ABAC:** Implement `SecurityIdentityCustomizer` (`@Component`) to tune `HttpSecurity`, augment subject authorities, or vote (`TRUE` / `FALSE` / `null` abstain).
 4. **Outbound Partner HTTP Calls:** Inject `ObjectProvider<ThirdPartyRestClientHelper>` to propagate W3C `traceparent` + UUIDv7 `X-Request-ID` automatically.
@@ -114,12 +114,12 @@ Choose the exact pattern from [references/04-cookbook-verified-patterns.md](./re
 | Observed Error | Exact Root Cause | Verified Fix |
 | :--- | :--- | :--- |
 | `NoSuchBeanDefinitionException` for `*Helper` (`DynamicEntityAiMetadataProviderHelper`, `ThirdPartyRestClientHelper`, etc.) | Consumer `@Component` initialized before `ControllerToApiAutoConfiguration` registered `@AutoComponent` beans | Inject via `ObjectProvider<T>` and call `.getObject()` at runtime |
-| `@DistributedLock`, `@AutoCacheable`, or `@TargetDataSource` aspect does not fire on consumer `@Service` | Bean was `final`, missing `@Lazy`, OR injected eagerly by another `@Component` before aspects registered | Make `@Service` non-final + `@Lazy`, and inject it via `ObjectProvider<MyService>` or `@Lazy` in callers (`0.1.1` orders aspects strictly after `ExposeInvocationInterceptor` and supports method/class `@TargetDataSource`) |
+| `@DistributedLock`, `@AutoCacheable`, or `@TargetDataSource` aspect does not fire on consumer `@Service` | Bean was `final`, missing `@Lazy`, OR injected eagerly by another `@Component` before aspects registered | Make `@Service` non-final + `@Lazy`, and inject it via `ObjectProvider<MyService>` or `@Lazy` in callers (`0.1.2` orders aspects strictly after `ExposeInvocationInterceptor` and supports method/class `@TargetDataSource`) |
 | `AopConfigException: Cannot subclass final class *Helper` at startup | Put `@Transactional` (or another CGLIB AOP annotation) on a `public final class` Helper | Remove `@Transactional` from `final` Helper; place `@Transactional` only on non-final `@Lazy @Service` |
 | `404` on `/system/studio/demo-token` or `405` on `GET /api/v1/auth/token` | Wrong demo JWT URL or HTTP verb | Use **`POST /api/v1/auth/token?username=admin&role=ROLE_ADMIN`** (`dev` profile) |
 | DB-RBAC test gets `403` for valid `NovaUserRole` row | Passed `(userId, username, roles)` to `JwtTokenService.generateToken` | Use exact order: `generateToken(username, userId, roles)` (`username` FIRST!) |
-| `@Idempotent` duplicate call returns `201 Created` instead of `409 Conflict` | Used `HttpHeaderConstant.HEADER_IDEMPOTENCY_KEY` (`"Idempotency-Key"`) while client sent `"X-Idempotency-Key"` (or header was omitted) | Use `HttpHeaderConstant.HEADER_X_IDEMPOTENCY_KEY` (or `AopConstant.HEADER_IDEMPOTENCY_KEY`) and validate header presence on payment endpoints |
-| `@HttpCacheable` + `@ServiceOverride` returns double-wrapped JSON or `4xx` becomes `500 RetryExhaustedException` | Running legacy `v0.0.3` JAR instead of `0.1.1` | Upgrade to `io.github.natswarchuan:spring-nwvmc:0.1.1` (natively unwraps `ApiResponse.getData()` for ETag, preserves `ResponseEntity` headers, and passes 4xx `BaseBusinessException` through `@EntityRetry`) |
+| `@Idempotent` duplicate call returns `201 Created` or `409 Conflict` unexpectedly | Conflicting values sent across `Idempotency-Key` & `X-Idempotency-Key`, or idempotency header was omitted | Prefer standard `HttpHeaderConstant.HEADER_IDEMPOTENCY_KEY` (`"Idempotency-Key"`; `"X-Idempotency-Key"` alias also accepted alone) and pass one consistent key on mutating endpoints |
+| `@HttpCacheable` + `@ServiceOverride` returns double-wrapped JSON or `4xx` becomes `500 RetryExhaustedException` | Running legacy `v0.0.3` JAR instead of `0.1.2` | Upgrade to `io.github.natswarchuan:spring-nwvmc:0.1.2` (natively unwraps `ApiResponse.getData()` for ETag, preserves `ResponseEntity` headers, and passes 4xx `BaseBusinessException` through `@EntityRetry`) |
 | `404 Not Found` on `/api/v1/ecommerce-orders` | CamelCase `ECommerceOrder` splits to `/api/v1/e-commerce-orders` | Use `/api/v1/e-commerce-orders` or declare explicit `@AutoRestController(basePath = "...")` |
 | `422 Unprocessable Entity` on `POST /{id}/transition` | Passed JSON body instead of `?targetState=` query parameter | Call `POST /api/v1/{entity}/{id}/transition?targetState=PENDING_PAYMENT` |
 | `@StateMachine` rejects valid transitions | Used `"DRAFT -> PAID"` arrow syntax instead of colon syntax | Change to `"CREATED:PENDING_PAYMENT,CANCELLED"` (`"FROM:TO1,TO2"`) |

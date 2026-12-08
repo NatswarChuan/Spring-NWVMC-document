@@ -1,4 +1,4 @@
-# 05. ৮টি SPI Customizer ইন্টারফেস, `@CustomEndpoint` এবং `@ServiceOverride` (`0.1.1`)
+# 05. ৮টি SPI Customizer ইন্টারফেস, `@CustomEndpoint` এবং `@ServiceOverride` (`0.1.2`)
 
 > **ভাষাসমূহ**: **বাংলা** | [English](../en/05_SPRING_ECOSYSTEM_SPIS.md) | [Tiếng Việt](../vi/05_SPRING_ECOSYSTEM_SPIS.md) | [日本語](../ja/05_SPRING_ECOSYSTEM_SPIS.md) | [中文](../zh/05_SPRING_ECOSYSTEM_SPIS.md) | [সকল ২০টি ভাষা](../README.md) | [সম্পূর্ণ ম্যানুয়াল (EN)](../../GUIDE_EN.md) | [২০-ভাষার ইন্টারঅ্যাক্টিভ পোর্টাল](../../index.html#customizers)
 
@@ -22,7 +22,7 @@
 `7`টি মূল টেলিমেট্রি গ্রুপের (`CustomizerGroupConstant`) সক্রিয় বিনগুলো `GET /api/v1/system/customizers`-এ দেখা যায় (`StorageCustomizer` আলাদাভাবে `StorageCustomizerRegistryHelper` পরিচালনা করে)।
 
 
-> **সক্রিয় রানটাইম ইন্টারসেপ্টর বনাম মেটাডেটা/টেলিমেট্রি হুক (`0.1.1`):** `SecurityIdentityCustomizer` প্রতিটি অনুরোধে সক্রিয়ভাবে চলে; বাকি `7`টি `*Customizer` `GET /api/v1/system/customizers`-এ মেটাডেটা ও টেলিমেট্রি নিবন্ধন করে।
+> **সক্রিয় রানটাইম ইন্টারসেপ্টর বনাম মেটাডেটা/টেলিমেট্রি হুক (`0.1.2`):** `SecurityIdentityCustomizer` প্রতিটি অনুরোধে সক্রিয়ভাবে চলে; বাকি `7`টি `*Customizer` `GET /api/v1/system/customizers`-এ মেটাডেটা ও টেলিমেট্রি নিবন্ধন করে।
 
 ---
 

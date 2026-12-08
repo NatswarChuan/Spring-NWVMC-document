@@ -1,9 +1,9 @@
-# CLAUDE.md — Spring-NWVMC (`v0.1.1`) Project Guide for Claude Code
+# CLAUDE.md — Spring-NWVMC (`v0.1.2`) Project Guide for Claude Code
 
 > Drop this file at the root of your Spring Boot project when using **Anthropic Claude Code** (Claude Opus / Sonnet / Haiku).
 
 ## Project Stack & Framework
-This project uses **Spring-NWVMC (`io.github.natswarchuan:spring-nwvmc:0.1.1` on Maven Central; optional JitPack mirror `v0.1.1`)** on **Java 21 LTS** and **Spring Boot 3.x** (`maven-compiler-plugin` `<parameters>true</parameters>` required).
+This project uses **Spring-NWVMC (`io.github.natswarchuan:spring-nwvmc:0.1.2` on Maven Central; optional JitPack mirror `v0.1.2`)** on **Java 21 LTS** and **Spring Boot 3.x** (`maven-compiler-plugin` `<parameters>true</parameters>` required).
 
 ## Installed Skill & Reference Documentation
 Read on demand before writing or modifying Spring-NWVMC code (never guess annotation attributes, routes, or YAML keys):
@@ -38,10 +38,10 @@ Read on demand before writing or modifying Spring-NWVMC code (never guess annota
 - **Query Operators:** Dot syntax (`retailPrice.gte=1000&productName.like=MacBook`), NEVER `__gte`.
 - **CamelCase Base Paths:** `ECommerceOrder` resolves to `/api/v1/e-commerce-orders`. Set `@AutoRestController(basePath = "...")` when you want a custom URI.
 - **Bean Registration Order (`ObjectProvider`):** Inject framework `@AutoComponent` helpers (`DynamicEntityAiMetadataProviderHelper`, `AiNaturalLanguageQueryParserHelper`, `ThirdPartyRestClientHelper`, `WebhookDispatcherHelper`) via `ObjectProvider<T>` and call `.getObject()` at invocation time.
-- **AOP Proxying (`@Lazy` + non-final + Lazy Injection):** Consumer `@Service` beans using `@DistributedLock`, `@AutoCacheable`, `@AutoCacheEvict`, or `@TargetDataSource` MUST be **non-final** and **`@Lazy`**, AND any `@Component` injecting them MUST use **`ObjectProvider<MyService>`** or **`@Lazy`** (`0.1.1` supports method-level `@TargetDataSource` natively). NEVER put `@Transactional` on `public final class` Helpers. Use `HttpHeaderConstant.HEADER_X_IDEMPOTENCY_KEY` (or `AopConstant.HEADER_IDEMPOTENCY_KEY`) for `"X-Idempotency-Key"`.
+- **AOP Proxying (`@Lazy` + non-final + Lazy Injection):** Consumer `@Service` beans using `@DistributedLock`, `@AutoCacheable`, `@AutoCacheEvict`, or `@TargetDataSource` MUST be **non-final** and **`@Lazy`**, AND any `@Component` injecting them MUST use **`ObjectProvider<MyService>`** or **`@Lazy`** (`0.1.2` supports method-level `@TargetDataSource` natively). NEVER put `@Transactional` on `public final class` Helpers. Prefer `HttpHeaderConstant.HEADER_IDEMPOTENCY_KEY` for `"Idempotency-Key"` (`HEADER_X_IDEMPOTENCY_KEY` alias supported; conflicting dual headers -> `400`). Built-in Caffeine stores are Single-JVM only — plug Redis/JDBC `IdempotencyStoreProvider` & `DistributedLockProvider` SPIs for multi-pod scaling.
 - **Dev JWT & Testing:** Use `POST /api/v1/auth/token?username=admin&role=ROLE_ADMIN` (NOT `/system/studio/demo-token`) and `JwtTokenService.generateToken(username, userId, roles)` (`username` FIRST!).
 - **`readDto` Scoping:** Controllers declaring `readDto = X.class` map ALL responses through `X`. Put endpoints returning other DTOs on a controller without `readDto`.
-- **Unified Custom Route Security (`0.1.1`):** Both `@ServiceOverride` and `@CustomEndpoint` pass through `invokeProtectedOperation` (`@EntitySecurity`, `@RateLimit`, `@Idempotent`, where HTTP verb resolves first: `GET`/`HEAD` -> `readRoles`, `DELETE` -> `deleteRoles`, other HTTP verbs -> `writeRoles`; unannotated methods fallback to `SecurityConstant.READ_OPERATIONS` / `writeRoles`); keep `@Transactional` and domain checks inside the delegated Spring bean.
+- **Unified Custom Route Security (`0.1.2`):** Both `@ServiceOverride` and `@CustomEndpoint` pass through `invokeProtectedOperation` (`@EntitySecurity`, `@RateLimit`, `@Idempotent`, where HTTP verb resolves first: `GET`/`HEAD` -> `readRoles`, `DELETE` -> `deleteRoles`, other HTTP verbs -> `writeRoles`; unannotated methods fallback to `SecurityConstant.READ_OPERATIONS` / `writeRoles`); keep `@Transactional` and domain checks inside the delegated Spring bean.
 - **Outbox & Storage:** Outbox event types use `EventConstant` (`ENTITY_CREATED`); `POST /api/v1/storage/upload` returns `201 Created`.
 - **Production Lockdown:** `application.yml` MUST keep `app.framework.studio.enabled: false`, `demo-token-endpoint-enabled: false`, `fail-fast-weak-jwt-secret: true`, and `JWT_SECRET` `>= 32` UTF-8 bytes from env vars. Enable Dev Studio ONLY in `application-dev.yml`.
 

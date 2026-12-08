@@ -1,4 +1,4 @@
-# 04. Security, Multi-Cloud Storage, `@ServiceOverride`, Metrics & 20-Language i18n (`0.1.1`)
+# 04. Security, Multi-Cloud Storage, `@ServiceOverride`, Metrics & 20-Language i18n (`0.1.2`)
 
 > **Languages**: **English** | [Tiếng Việt](../vi/04_ADVANCED_ENTERPRISE_FEATURES.md) | [日本語](../ja/04_ADVANCED_ENTERPRISE_FEATURES.md) | [中文](../zh/04_ADVANCED_ENTERPRISE_FEATURES.md) | [All 20 Languages](../README.md) | [Complete Manual](../../GUIDE_EN.md) | [20-Language Interactive Portal](../../index.html#security-rbac)
 
@@ -64,4 +64,4 @@ When individual endpoints outgrow dynamic CRUD semantics:
 
 Built-in `FileStorageController` (`/api/v1/storage/*`) exposes `POST /upload`, `GET /download/{fileId}`, `GET /metadata/{fileId}`, `GET /exists/{fileId}`, `DELETE /{fileId}`, and `POST /presigned-url` backed by `app.framework.storage.provider` (`LOCAL`, `S3`, or `GCS`) and `StorageCustomizer`.
 
-> **Production Security Lockdown:** Enable `app.framework.security.require-authenticated-api-paths: true` and protect `/api/v1/storage/**` via Spring Security `SecurityFilterChain` (and configure `app.framework.storage.max-file-size-bytes` + allowed MIME/extensions) before exposing storage endpoints to untrusted networks.
+> **Production Security Lockdown:** Enable `app.framework.security.require-authenticated-api-paths: true` and protect `/api/v1/storage/**` via Spring Security `SecurityFilterChain` (and configure `app.framework.storage.max-file-size` + allowed MIME/extensions) before exposing storage endpoints to untrusted networks.

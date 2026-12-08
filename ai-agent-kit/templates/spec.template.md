@@ -2,7 +2,7 @@
 
 - **Feature Slug:** `<feature-slug>`
 - **Bounded Context / Module:** `<domain-module>`
-- **Framework Baseline:** `io.github.natswarchuan:spring-nwvmc:0.1.1` (Java 21 LTS + Spring Boot 3.x)
+- **Framework Baseline:** `io.github.natswarchuan:spring-nwvmc:0.1.2` (Java 21 LTS + Spring Boot 3.x)
 - **Status:** `DRAFT` | `CLARIFIED` | `APPROVED` | `IMPLEMENTED`
 
 ---
@@ -21,7 +21,7 @@
 
 | REQ-ID | User Story / Scenario | Given | When | Then (Exact Expected Outcome & HTTP Status) |
 | :--- | :--- | :--- | :--- | :--- |
-| `REQ-001` | Create resource + idempotency | Authenticated `ROLE_ADMIN` | `POST /api/v1/<resources>` with valid JSON + `X-Idempotency-Key` (and replay) | First call returns `201 Created` (`UUIDv7` `id`, `X-Request-ID`, auto-code/slug); replay returns `409 Conflict` |
+| `REQ-001` | Create resource + idempotency | Authenticated `ROLE_ADMIN` | `POST /api/v1/<resources>` with valid JSON + `Idempotency-Key` (and replay) | First call returns `201 Created` (`UUIDv7` `id`, `X-Request-ID`, auto-code/slug); replay returns `409 Conflict` |
 | `REQ-002` | Reject invalid input / domain rule | Authenticated `ROLE_ADMIN` or Helper input | `POST /api/v1/<resources>` violating validation or Helper domain guard | Returns `400 Bad Request` with typed `BaseBusinessException` + explicit `errorCode` |
 | `REQ-003` | Security & field masking | Authenticated `ROLE_USER` | `GET /api/v1/<resources>/{id}` & public `readDto` route | Returns `200 OK`; `@FieldSecurity` masks/nullifies secrets; `readDto` omits internal columns |
 | `REQ-004` | Tenant / ownership isolation | Tenant B token (or missing `X-Tenant-ID`) | `GET/PUT/DELETE /api/v1/<resources>/{tenantA_id}` | Returns `403 Forbidden` (fail-closed IDOR + JWT `tenantId` claim parity) |
@@ -52,7 +52,7 @@ Extends `BaseAuditEntity` (inherits UUIDv7 `id`, `@Version`, `deleted`, audit ti
 - **Disabled Auto Endpoints:** `disabledEndpoints = {}` *(exact `AutoApiController` method names; evaluated before `enabledEndpoints`)*
 - **Custom Endpoints / Overrides:**
 
-> **Security Envelope (`0.1.1`):** Both `@CustomEndpoint` and `@ServiceOverride` execute inside `ControllerProxyInvocationHandler.invokeProtectedOperation` (enforcing `@EntitySecurity`, `@RateLimit`, `@Idempotent`, `@EntityCircuitBreaker`/`@EntityRetry`, `@TargetDataSource`, and `@FieldSecurity`). `ControllerOperationVerbUtil` resolves RBAC by HTTP verb first (`GET`/`HEAD` -> `readRoles`, `DELETE` -> `deleteRoles`, mutations -> `writeRoles`; unannotated methods fallback to `SecurityConstant.READ_OPERATIONS` / `writeRoles`); keep `@Transactional` and fine-grained domain checks inside the delegated `@Lazy @Service` bean.
+> **Security Envelope (`0.1.2`):** Both `@CustomEndpoint` and `@ServiceOverride` execute inside `ControllerProxyInvocationHandler.invokeProtectedOperation` (enforcing `@EntitySecurity`, `@RateLimit`, `@Idempotent`, `@EntityCircuitBreaker`/`@EntityRetry`, `@TargetDataSource`, and `@FieldSecurity`). `ControllerOperationVerbUtil` resolves RBAC by HTTP verb first (`GET`/`HEAD` -> `readRoles`, `DELETE` -> `deleteRoles`, mutations -> `writeRoles`; unannotated methods fallback to `SecurityConstant.READ_OPERATIONS` / `writeRoles`); keep `@Transactional` and fine-grained domain checks inside the delegated `@Lazy @Service` bean.
 
 | HTTP | Full Path | Mechanism (`@CustomEndpoint` / `@ServiceOverride`) | Delegate Bean & Method | Auth Guard & Request / Response DTO | Status Codes |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -67,11 +67,11 @@ Extends `BaseAuditEntity` (inherits UUIDv7 `id`, `@Version`, `deleted`, audit ti
 - **DB-RBAC Policies (if enabled):** Document explicit `DENY` / `ALLOW` rows; protect all 4 DB-RBAC entities with `ROLE_SUPER_ADMIN` write roles.
 - **Resilience & Multi-Pod Concurrency:**
   - `@DistributedLock(key = "...")` on outer non-transactional facade calling `@Lazy @Service` (`@Transactional`); Redis/JDBC `DistributedLockProvider` required for > 1 pod.
-  - `@Idempotent(headerName = HttpHeaderConstant.HEADER_X_IDEMPOTENCY_KEY)` on `<controller/method>`; Redis/JDBC `IdempotencyStoreProvider` required for > 1 pod.
+  - `@Idempotent(headerName = HttpHeaderConstant.HEADER_IDEMPOTENCY_KEY)` on `<controller/method>`; Redis/JDBC `IdempotencyStoreProvider` required for > 1 pod.
   - `@RateLimit(requests = ..., windowSeconds = ..., partitionKey = "IP|USER|TENANT")`
 - **Caching & Data Source:**
   - Read/Write ratio analysis: `<justify @AutoCacheable / @HttpCacheable or NO cache>`
-  - DataSource routing: `PRIMARY` | `REPLICA` (method-level or class-level `@TargetDataSource` ordered cleanly after `ExposeInvocationInterceptor` in `0.1.1`)
+  - DataSource routing: `PRIMARY` | `REPLICA` (method-level or class-level `@TargetDataSource` ordered cleanly after `ExposeInvocationInterceptor` in `0.1.2`)
 - **Database Migrations, Retention & i18n:**
   - Schema migration: Flyway/Liquibase script (`V<N>__<slug>.sql`) + rollback notes (`ddl-auto: validate` in prod).
   - Soft-delete (`BaseAuditEntity.deleted`) vs GDPR physical purge retention policy: `<policy>`.

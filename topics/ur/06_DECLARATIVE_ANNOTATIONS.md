@@ -1,8 +1,8 @@
-# 06. تمام 60 ڈیکلیریٹو اینوٹیشنز کی مکمل تکنیکی تفصیل (`0.1.1`)
+# 06. تمام 60 ڈیکلیریٹو اینوٹیشنز کی مکمل تکنیکی تفصیل (`0.1.2`)
 
 > **زبانیں**: **اردو** | [English](../en/06_DECLARATIVE_ANNOTATIONS.md) | [Tiếng Việt](../vi/06_DECLARATIVE_ANNOTATIONS.md) | [日本語](../ja/06_DECLARATIVE_ANNOTATIONS.md) | [中文](../zh/06_DECLARATIVE_ANNOTATIONS.md) | [تمام 20 زبانیں](../README.md) | [مکمل دستی کتابچہ (EN)](../../GUIDE_EN.md) | [20-زبان انٹرایکٹو پورٹل](../../index.html#annotations)
 
-`io.github.natswarchuan:spring-nwvmc:0.1.1` کی تمام **60 ڈیکلیریٹو اینوٹیشنز** کا جامع تکنیکی حوالہ، جو براہ راست Java `@interface` سورس کوڈ سے اخذ کیا گیا ہے: درست پیکج، `@Target`، **ہر ایٹری بیوٹ**، Java قسم، ڈیفالٹ قدر، لازمی یا اختیاری حیثیت، **استعمال کا طریقہ**، **کب استعمال کریں**، **کب استعمال نہ کریں اور احتیاطیں**، اور تصدیق شدہ Java کوڈ مثالیں۔
+`io.github.natswarchuan:spring-nwvmc:0.1.2` کی تمام **60 ڈیکلیریٹو اینوٹیشنز** کا جامع تکنیکی حوالہ، جو براہ راست Java `@interface` سورس کوڈ سے اخذ کیا گیا ہے: درست پیکج، `@Target`، **ہر ایٹری بیوٹ**، Java قسم، ڈیفالٹ قدر، لازمی یا اختیاری حیثیت، **استعمال کا طریقہ**، **کب استعمال کریں**، **کب استعمال نہ کریں اور احتیاطیں**، اور تصدیق شدہ Java کوڈ مثالیں۔
 
 ## فوری فہرست (60 اینوٹیشنز)
 
@@ -135,7 +135,7 @@ ApiResponse<Map<String, String>> getTaxonomyEscapeHatchStats();
 - **رن ٹائم رویہ**: مکمل توثیق اور ٹرانزیکشن کے ساتھ کیش شدہ MethodHandle کے ذریعے delegateBean.delegateMethod چلاتا ہے۔
 - **استعمال کا طریقہ**: کنٹرولر میتھڈ پر `path`، `httpMethod`، `delegateBean` اور `delegateMethod` واضح کر کے Spring ہیلپر کو تفویض کریں۔
 - **کب استعمال کریں**: چیک آؤٹ، ریفنڈ، منظوری یا متعدد اینٹیٹیز پر مشتمل ڈومین ایکشنز کے لیے استعمال کریں۔
-- **کب استعمال نہ کریں اور احتیاطیں**: `0.1.1` میں `@CustomEndpoint` `invokeProtectedOperation` کے اندر چلتا ہے (`@EntitySecurity` HTTP طریقہ کار کے مطابق `GET`/`HEAD`→`readRoles`، `DELETE`→`deleteRoles`، دیگر→`writeRoles` لاگو کرتا ہے، اور `@RateLimit` و `@Idempotent` بھی نافذ ہوتے ہیں)؛ `@Transactional` کو ہدف `@Lazy @Service` پر رکھیں اور سادہ تبدیلیوں کے لیے `@BusinessAction` استعمال کریں۔
+- **کب استعمال نہ کریں اور احتیاطیں**: `0.1.2` میں `@CustomEndpoint` `invokeProtectedOperation` کے اندر چلتا ہے (`@EntitySecurity` HTTP طریقہ کار کے مطابق `GET`/`HEAD`→`readRoles`، `DELETE`→`deleteRoles`، دیگر→`writeRoles` لاگو کرتا ہے، اور `@RateLimit` و `@Idempotent` بھی نافذ ہوتے ہیں)؛ `@Transactional` کو ہدف `@Lazy @Service` پر رکھیں اور سادہ تبدیلیوں کے لیے `@BusinessAction` استعمال کریں۔
 
 | ایٹری بیوٹ | Java قسم | ڈیفالٹ قدر | لازمی | قابل قبول اقدار اور مثال | تفصیل اور رن ٹائم تنبیہات |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -1100,7 +1100,7 @@ private String effect; // ALLOW or DENY
 
 | ایٹری بیوٹ | Java قسم | ڈیفالٹ قدر | لازمی | قابل قبول اقدار اور مثال | تفصیل اور رن ٹائم تنبیہات |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `headerName` | `String` | `"X-Idempotency-Key"` | نہیں (اختیاری) | درست HTTP ہیڈر نام (نیٹ ورک پر کیس-ان سینسٹو، مثلاً `"X-Idempotency-Key"`)۔<br/>`@Idempotent(headerName = "Idempotency-Key", ttlSeconds = 600L)` | کلائنٹ کی دی گئی آئیڈیمپوٹینسی کلید والا HTTP ہیڈر۔<br/>*تنبیہ:* کلائنٹ کو ہر آپریشن کے لیے منفرد UUIDv7 بھیجنا اور ری ٹرائی پر وہی دہرانا چاہیے؛ اسے CORS میں شامل کریں۔ |
+| `headerName` | `String` | `"X-Idempotency-Key"` | نہیں (اختیاری) | درست HTTP ہیڈر نام (نیٹ ورک پر کیس-ان سینسٹو، مثلاً `"X-Idempotency-Key"`)۔<br/>`@Idempotent(headerName = "Idempotency-Key", ttlSeconds = 600L)` | کلائنٹ کلید والا HTTP ہیڈر؛ `"Idempotency-Key"` اور `"X-Idempotency-Key"` دونوں قبول ہیں (متضاد اقدار پر `400 Bad Request`؛ خالی بائی پاس)۔<br/>*تنبیہ:* کلائنٹ کو ہر آپریشن کے لیے منفرد UUIDv7 بھیجنا اور ری ٹرائی پر وہی دہرانا چاہیے؛ اسے CORS میں شامل کریں۔ |
 | `ttlSeconds` | `long` | `300L` | نہیں (اختیاری) | سیکنڈ میں مثبت عدد (`>= 1`)؛ مثلاً `300L`۔<br/>`@Idempotent(ttlSeconds = 900L)` | ڈوپلیکیٹ روکنے کی مدت سیکنڈز میں (دہرانے پر HTTP 409 Conflict)۔<br/>*تنبیہ:* Redis یا میموری میں جواب محفوظ رکھنے کی مدت؛ ری ٹرائی کے مطابق `300L–86400L` رکھیں۔ |
 
 ```java
@@ -1204,7 +1204,7 @@ private String effect; // ALLOW or DENY
 | ایٹری بیوٹ | Java قسم | ڈیفالٹ قدر | لازمی | قابل قبول اقدار اور مثال | تفصیل اور رن ٹائم تنبیہات |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | `value` | `String[]` | `{}` | نہیں (اختیاری) | صفر یا زیادہ درست اقدار کی صف: `{"productCatalog"}` (Caffeine/Redis cache region names)۔<br/>`@AutoCacheable(value = {"productCatalog"}, key = "#id")` | Caffeine یا Redis کیش ناموں کی فہرست۔<br/>*تنبیہ:* کیش نام Caffeine/Redis کنفیگ سے ملنے چاہئیں؛ ہر رائٹ آپریشن کے ساتھ `@AutoCacheEvict` لگائیں۔ |
-| `key` | `String` | `""` | نہیں (اختیاری) | میتھڈ پیرامیٹرز کا حوالہ دینے والا SpEL ایکسپریشن (مثلاً `"'product:' + #id"`) یا خودکار کلید کے لیے `""`۔<br/>`@AutoCacheable(value = {"products"}, key = "'sku:' + #skuCode")` | SpEL کیش کلید (v0.1.1 میں EntityName:id خودکار اور محفوظ حل ہوتا ہے)۔<br/>*تنبیہ:* ملٹی ٹیننٹ ایپس میں کیش کلید میں ہمیشہ ٹیننٹ آئی ڈی شامل کریں۔ |
+| `key` | `String` | `""` | نہیں (اختیاری) | میتھڈ پیرامیٹرز کا حوالہ دینے والا SpEL ایکسپریشن (مثلاً `"'product:' + #id"`) یا خودکار کلید کے لیے `""`۔<br/>`@AutoCacheable(value = {"products"}, key = "'sku:' + #skuCode")` | SpEL کیش کلید (v0.1.2 میں EntityName:id خودکار اور محفوظ حل ہوتا ہے)۔<br/>*تنبیہ:* ملٹی ٹیننٹ ایپس میں کیش کلید میں ہمیشہ ٹیننٹ آئی ڈی شامل کریں۔ |
 
 ```java
 @AutoCacheable(value = {"products"}, key = "#id")

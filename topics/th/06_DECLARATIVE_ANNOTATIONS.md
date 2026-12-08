@@ -1,8 +1,8 @@
-# 06. ข้อกำหนดทางเทคนิคฉบับสมบูรณ์ของ 60 Declarative Annotations (`0.1.1`)
+# 06. ข้อกำหนดทางเทคนิคฉบับสมบูรณ์ของ 60 Declarative Annotations (`0.1.2`)
 
 > **ภาษา**: **ไทย** | [English](../en/06_DECLARATIVE_ANNOTATIONS.md) | [Tiếng Việt](../vi/06_DECLARATIVE_ANNOTATIONS.md) | [日本語](../ja/06_DECLARATIVE_ANNOTATIONS.md) | [中文](../zh/06_DECLARATIVE_ANNOTATIONS.md) | [ครบทั้ง 20 ภาษา](../README.md) | [คู่มือฉบับสมบูรณ์ (EN)](../../GUIDE_EN.md) | [พอร์ทัลเอกสารแบบโต้ตอบ 20 ภาษา](../../index.html#annotations)
 
-เอกสารอ้างอิงทางเทคนิคฉบับสมบูรณ์สำหรับ **60 Declarative Annotations** ทั้งหมดใน `io.github.natswarchuan:spring-nwvmc:0.1.1` ซึ่งดึงตรงจากซอร์สโค้ด Java `@interface`: แพ็กเกจที่แน่นอน, `@Target`, **ทุกแอตทริบิวต์**, ชนิดข้อมูล Java, ค่าเริ่มต้น, สถานะบังคับ/ไม่บังคับ, **วิธีใช้งาน**, **เมื่อใดควรใช้**, **เมื่อใดไม่ควรใช้และข้อควรระวัง**, พร้อมตัวอย่างโค้ด Java ที่ทดสอบแล้ว
+เอกสารอ้างอิงทางเทคนิคฉบับสมบูรณ์สำหรับ **60 Declarative Annotations** ทั้งหมดใน `io.github.natswarchuan:spring-nwvmc:0.1.2` ซึ่งดึงตรงจากซอร์สโค้ด Java `@interface`: แพ็กเกจที่แน่นอน, `@Target`, **ทุกแอตทริบิวต์**, ชนิดข้อมูล Java, ค่าเริ่มต้น, สถานะบังคับ/ไม่บังคับ, **วิธีใช้งาน**, **เมื่อใดควรใช้**, **เมื่อใดไม่ควรใช้และข้อควรระวัง**, พร้อมตัวอย่างโค้ด Java ที่ทดสอบแล้ว
 
 ## ดัชนีสรุปอย่างเร็ว (60 แอนโนเทชัน)
 
@@ -135,7 +135,7 @@ ApiResponse<Map<String, String>> getTaxonomyEscapeHatchStats();
 - **พฤติกรรมขณะรันไทม์**: เรียกใช้ delegateBean.delegateMethod ผ่าน MethodHandle ที่แคชไว้พร้อมการตรวจสอบและทรานแซกชันครบถ้วน
 - **วิธีใช้งาน**: ประกาศเมธอดบนอินเทอร์เฟซพร้อม `path`, `httpMethod`, `delegateBean` และ `delegateMethod` ไปยัง Spring Helper
 - **เมื่อใดควรใช้**: ใช้สำหรับสร้าง endpoint การทำงานเฉพาะทาง เช่น การชำระเงิน, คืนเงิน, อนุมัติ หรือธุรกรรมข้ามหลาย Entity
-- **เมื่อใดไม่ควรใช้และข้อควรระวัง**: ใน `0.1.1` `@CustomEndpoint` ทำงานภายใต้ `invokeProtectedOperation` (`@EntitySecurity` ประเมินตาม HTTP verb ก่อน: `GET`/`HEAD`→`readRoles`, `DELETE`→`deleteRoles`, เมธอดแก้ไข→`writeRoles`, พร้อม `@RateLimit` และ `@Idempotent` ครบถ้วน) ให้กำหนด `@Transactional` ที่ `@Lazy @Service` ปลายทาง และใช้ `@BusinessAction` สำหรับเปลี่ยนสถานะง่ายๆ
+- **เมื่อใดไม่ควรใช้และข้อควรระวัง**: ใน `0.1.2` `@CustomEndpoint` ทำงานภายใต้ `invokeProtectedOperation` (`@EntitySecurity` ประเมินตาม HTTP verb ก่อน: `GET`/`HEAD`→`readRoles`, `DELETE`→`deleteRoles`, เมธอดแก้ไข→`writeRoles`, พร้อม `@RateLimit` และ `@Idempotent` ครบถ้วน) ให้กำหนด `@Transactional` ที่ `@Lazy @Service` ปลายทาง และใช้ `@BusinessAction` สำหรับเปลี่ยนสถานะง่ายๆ
 
 | แอตทริบิวต์ | ชนิดข้อมูล Java | ค่าเริ่มต้น | จำเป็น | ค่าที่รองรับและตัวอย่าง | คำอธิบายและข้อควรระวังขณะรันไทม์ |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -266,7 +266,7 @@ ApiResponse<Void> deleteById(@AutoVariable("id") UUID id);
 - **พฤติกรรมขณะรันไทม์**: สกัดค่าผ่าน DynamicQueryParameterParserHelper พร้อมตรวจสอบความปลอดภัยด้วย QueryGuardrailEnforcerUtil
 - **วิธีใช้งาน**: วาง `@AutoParam("status")` บนพารามิเตอร์ของเมธอดในอินเทอร์เฟซคอนโทรลเลอร์
 - **เมื่อใดควรใช้**: ใช้เมื่อต้องการให้อินเทอร์เฟซเป็น Pure Java 100% โดยไม่ import Spring Web แต่ยังรับ query params ได้
-- **เมื่อใดไม่ควรใช้และข้อควรระวัง**: ห้ามใช้กับตัวแปรพาธ (`@AutoVariable`) หรือ JSON body (`@AutoBody`) ทั้งนี้ `v0.1.1` รองรับ `@RequestParam` ด้วย
+- **เมื่อใดไม่ควรใช้และข้อควรระวัง**: ห้ามใช้กับตัวแปรพาธ (`@AutoVariable`) หรือ JSON body (`@AutoBody`) ทั้งนี้ `v0.1.2` รองรับ `@RequestParam` ด้วย
 
 | แอตทริบิวต์ | ชนิดข้อมูล Java | ค่าเริ่มต้น | จำเป็น | ค่าที่รองรับและตัวอย่าง | คำอธิบายและข้อควรระวังขณะรันไทม์ |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -1100,7 +1100,7 @@ private String effect; // ALLOW or DENY
 
 | แอตทริบิวต์ | ชนิดข้อมูล Java | ค่าเริ่มต้น | จำเป็น | ค่าที่รองรับและตัวอย่าง | คำอธิบายและข้อควรระวังขณะรันไทม์ |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `headerName` | `String` | `"X-Idempotency-Key"` | ไม่ (ทางเลือก) | ชื่อ HTTP Header ที่ถูกต้อง (ไม่แยกตัวพิมพ์เล็กใหญ่ เช่น `"X-Idempotency-Key"`)<br/>`@Idempotent(headerName = "Idempotency-Key", ttlSeconds = 600L)` | ชื่อ HTTP header ที่ส่งคีย์ Idempotency (หากไม่ส่งหรือว่างจะข้าม)<br/>*ข้อควรระวัง:* ไคลเอนต์ต้องส่ง UUIDv7 เฉพาะต่อหนึ่งธุรกรรมและใช้ค่าเดิมเมื่อลองใหม่ อย่าลืมเพิ่มหัวข้อนี้ใน CORS `allowedHeaders` |
+| `headerName` | `String` | `"X-Idempotency-Key"` | ไม่ (ทางเลือก) | ชื่อ HTTP Header ที่ถูกต้อง (ไม่แยกตัวพิมพ์เล็กใหญ่ เช่น `"X-Idempotency-Key"`)<br/>`@Idempotent(headerName = "Idempotency-Key", ttlSeconds = 600L)` | ชื่อ HTTP header ส่งคีย์ Idempotency; รองรับทั้ง `"Idempotency-Key"` และ `"X-Idempotency-Key"` (ค่าขัดแย้งคืน `400 Bad Request`; ไม่ส่งหรือว่างจะข้าม)<br/>*ข้อควรระวัง:* ไคลเอนต์ต้องส่ง UUIDv7 เฉพาะต่อหนึ่งธุรกรรมและใช้ค่าเดิมเมื่อลองใหม่ อย่าลืมเพิ่มหัวข้อนี้ใน CORS `allowedHeaders` |
 | `ttlSeconds` | `long` | `300L` | ไม่ (ทางเลือก) | จำนวนบวก (`>= 1`) ในหน่วย วินาที เช่น `300L`<br/>`@Idempotent(ttlSeconds = 900L)` | ช่วงเวลาป้องกันการส่งซ้ำเป็นวินาที (ส่งซ้ำจะได้ HTTP 409; ค่าเริ่มต้น 300L)<br/>*ข้อควรระวัง:* ระยะเวลาเก็บผลลัพธ์ใน Redis/หน่วยความจำ ตั้งค่าระหว่าง `300L–86400L` ตามกรอบเวลาลองใหม่ของไคลเอนต์ |
 
 ```java
@@ -1204,7 +1204,7 @@ private String effect; // ALLOW or DENY
 | แอตทริบิวต์ | ชนิดข้อมูล Java | ค่าเริ่มต้น | จำเป็น | ค่าที่รองรับและตัวอย่าง | คำอธิบายและข้อควรระวังขณะรันไทม์ |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | `value` | `String[]` | `{}` | ไม่ (ทางเลือก) | อาร์เรย์ของค่าที่ถูกต้องตั้งแต่ 0 ค่าขึ้นไป: `{"productCatalog"}` (Caffeine/Redis cache region names)<br/>`@AutoCacheable(value = {"productCatalog"}, key = "#id")` | ชื่อของพื้นที่เก็บแคชบน Caffeine หรือ Redis<br/>*ข้อควรระวัง:* ชื่อแคชต้องตรงกับการตั้งค่า Caffeine/Redis และควรจับคู่ `@AutoCacheEvict` ในเมธอดเขียน/ลบเพื่อกันข้อมูลเก่า |
-| `key` | `String` | `""` | ไม่ (ทางเลือก) | นิพจน์ SpEL ที่อ้างอิงพารามิเตอร์เมธอด (เช่น `"'product:' + #id"`) หรือ `""` เพื่อสร้างคีย์อัตโนมัติ<br/>`@AutoCacheable(value = {"products"}, key = "'sku:' + #skuCode")` | นิพจน์ SpEL สำหรับคีย์แคช (`v0.1.1` จัดการ `EntityName:id` อย่างปลอดภัย)<br/>*ข้อควรระวัง:* ในระบบ multi-tenant ต้องใส่ tenantId ไว้ในคีย์แคชเสมอเพื่อป้องกันข้อมูลปะปนข้ามผู้เช่า |
+| `key` | `String` | `""` | ไม่ (ทางเลือก) | นิพจน์ SpEL ที่อ้างอิงพารามิเตอร์เมธอด (เช่น `"'product:' + #id"`) หรือ `""` เพื่อสร้างคีย์อัตโนมัติ<br/>`@AutoCacheable(value = {"products"}, key = "'sku:' + #skuCode")` | นิพจน์ SpEL สำหรับคีย์แคช (`v0.1.2` จัดการ `EntityName:id` อย่างปลอดภัย)<br/>*ข้อควรระวัง:* ในระบบ multi-tenant ต้องใส่ tenantId ไว้ในคีย์แคชเสมอเพื่อป้องกันข้อมูลปะปนข้ามผู้เช่า |
 
 ```java
 @AutoCacheable(value = {"products"}, key = "#id")

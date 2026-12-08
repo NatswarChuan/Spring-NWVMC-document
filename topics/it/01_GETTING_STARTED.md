@@ -1,4 +1,4 @@
-# 01. Guida Rapida, Contratto a Due Directory e Diagnostica Fail-Fast (`0.1.1`)
+# 01. Guida Rapida, Contratto a Due Directory e Diagnostica Fail-Fast (`0.1.2`)
 
 > **Lingue**: **Italiano** | [English](../en/01_GETTING_STARTED.md) | [Tiếng Việt](../vi/01_GETTING_STARTED.md) | [日本語](../ja/01_GETTING_STARTED.md) | [中文](../zh/01_GETTING_STARTED.md) | [Tutte le 20 Lingue](../README.md) | [Manuale Completo (EN)](../../GUIDE_EN.md) | [Portale Interattivo (20 Lingue)](../../index.html#quickstart)
 
@@ -6,7 +6,7 @@
 
 ## 1. Contratto Rigoroso a Due Directory (`entity/` e `controller/`)
 
-Le applicazioni realizzate con **`io.github.natswarchuan:spring-nwvmc:0.1.1`** organizzano i domini applicativi in due sole directory:
+Le applicazioni realizzate con **`io.github.natswarchuan:spring-nwvmc:0.1.2`** organizzano i domini applicativi in due sole directory:
 
 1. `entity/`: Entità JPA che estendono `BaseAuditEntity` (chiave primaria UUIDv7 e optimistic locking `@Version` integrati), con vincoli Bean Validation (`jakarta.validation.constraints.*`), indici B-Tree e annotazioni dichiarative (`@EntitySecurity`, `@FieldSecurity`, `@StateMachine`, `@AutoCode`, `@AutoSlug`, `@UniqueField`, `@ComputedField`, `@AuditTrail`, `@MultiTenant`).
 2. `controller/`: Interfacce marker annotate `@AutoRestController` che estendono `AutoApiController<E>` o sottoinsiemi componibili come `AutoReadApi<E>` (compatibili anche con `@RequestBody`/`@RequestParam`/`@PathVariable` di Spring MVC).
@@ -26,7 +26,7 @@ I flussi di dominio oltre il CRUD generico vivono in interfacce `Service` e bean
   <dependency>
     <groupId>io.github.natswarchuan</groupId>
     <artifactId>spring-nwvmc</artifactId>
-    <version>0.1.1</version>
+    <version>0.1.2</version>
   </dependency>
 </dependencies>
 
@@ -46,7 +46,7 @@ I flussi di dominio oltre il CRUD generico vivono in interfacce `Service` e bean
 ```kotlin
 // Gradle (Kotlin DSL — build.gradle.kts)
 dependencies {
-    implementation("io.github.natswarchuan:spring-nwvmc:0.1.1")
+    implementation("io.github.natswarchuan:spring-nwvmc:0.1.2")
 }
 tasks.withType<JavaCompile> {
     options.compilerArgs.add("-parameters")
@@ -67,7 +67,7 @@ Per build dirette da GitHub tramite [JitPack](https://jitpack.io):
   <dependency>
     <groupId>com.github.NatswarChuan</groupId>
     <artifactId>Spring-NWVMC</artifactId>
-    <version>v0.1.1</version>
+    <version>v0.1.2</version>
   </dependency>
 </dependencies>
 ```

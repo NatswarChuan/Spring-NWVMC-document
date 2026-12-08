@@ -1,4 +1,4 @@
-# 04. Sicurezza, Storage Multi-Cloud, `@ServiceOverride`, Metriche e i18n in 20 Lingue (`0.1.1`)
+# 04. Sicurezza, Storage Multi-Cloud, `@ServiceOverride`, Metriche e i18n in 20 Lingue (`0.1.2`)
 
 > **Lingue**: **Italiano** | [English](../en/04_ADVANCED_ENTERPRISE_FEATURES.md) | [Tiếng Việt](../vi/04_ADVANCED_ENTERPRISE_FEATURES.md) | [日本語](../ja/04_ADVANCED_ENTERPRISE_FEATURES.md) | [中文](../zh/04_ADVANCED_ENTERPRISE_FEATURES.md) | [Tutte le 20 Lingue](../README.md) | [Manuale Completo (EN)](../../GUIDE_EN.md) | [Portale Interattivo (20 Lingue)](../../index.html#security-rbac)
 

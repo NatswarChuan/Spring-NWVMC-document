@@ -1,4 +1,4 @@
-# 02. Katalog 40 automatycznych kontraktów REST i kontrolerów platformy (`0.1.1`)
+# 02. Katalog 40 automatycznych kontraktów REST i kontrolerów platformy (`0.1.2`)
 
 > **Języki**: **Polski** | [English](../en/02_REST_API_CATALOG.md) | [Tiếng Việt](../vi/02_REST_API_CATALOG.md) | [日本語](../ja/02_REST_API_CATALOG.md) | [中文](../zh/02_REST_API_CATALOG.md) | [Wszystkie 20 języków](../README.md) | [Pełny podręcznik (EN)](../../GUIDE_EN.md) | [Interaktywny portal (20 języków)](../../index.html#endpoints)
 

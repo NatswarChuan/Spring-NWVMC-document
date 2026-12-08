@@ -1,4 +1,4 @@
-# 04. セキュリティ、マルチクラウドストレージ、`@ServiceOverride`、Metrics および 20 言語 i18n（`0.1.1`）
+# 04. セキュリティ、マルチクラウドストレージ、`@ServiceOverride`、Metrics および 20 言語 i18n（`0.1.2`）
 
 > **言語**: [English](../en/04_ADVANCED_ENTERPRISE_FEATURES.md) | [Tiếng Việt](../vi/04_ADVANCED_ENTERPRISE_FEATURES.md) | **日本語** | [中文](../zh/04_ADVANCED_ENTERPRISE_FEATURES.md) | [全 20 言語一覧](../README.md) | [完全リファレンスマニュアル](../../GUIDE_JA.md) | [20言語インタラクティブポータル](../../index.html#security-rbac)
 

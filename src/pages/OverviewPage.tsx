@@ -199,12 +199,12 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
           <tbody>
             <tr>
               <td>{pickText(STAGE1_CONTENT.ovCompatRowRuntime, currentLang)}</td>
-              <td><code>Java 21 LTS · Spring Boot 3.2.5 / 3.3.5 / 3.4.0</code></td>
+              <td><code>Java 21 LTS · Spring Boot 3.3.5 / 3.4.5 / 3.5.0</code></td>
               <td><code>spring.threads.virtual.enabled=true</code></td>
             </tr>
             <tr>
               <td>{pickText(STAGE1_CONTENT.ovCompatRowLicense, currentLang)}</td>
-              <td><code>io.github.natswarchuan:spring-nwvmc:0.1.1</code></td>
+              <td><code>io.github.natswarchuan:spring-nwvmc:0.1.2</code></td>
               <td><code>Apache-2.0 · &lt;parameters&gt;true&lt;/parameters&gt;</code></td>
             </tr>
             <tr>
@@ -214,7 +214,7 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
             </tr>
             <tr>
               <td>{pickText(STAGE1_CONTENT.ovCompatRowOpt, currentLang)}</td>
-              <td><code>redis · websocket (optional=true) · built-in HttpClient S3 · pure-Java AI parser</code></td>
+              <td><code>redis · websocket · springdoc-openapi-starter-webmvc-ui (optional=true) · pure-Java S3/AI</code></td>
               <td><RichDocText text={STAGE1_CONTENT.ovCompatRowOptDesc} currentLang={currentLang} /></td>
             </tr>
           </tbody>
@@ -258,7 +258,7 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
             code: `<dependency>
   <groupId>io.github.natswarchuan</groupId>
   <artifactId>spring-nwvmc</artifactId>
-  <version>0.1.1</version>
+  <version>0.1.2</version>
 </dependency>
 
 <!-- Mandatory: retain parameter names for SpEL keys & Spring MVC bindings -->
@@ -277,7 +277,7 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
             fileName: 'build.gradle.kts',
             highlightLines: [2, 6],
             code: `dependencies {
-  implementation("io.github.natswarchuan:spring-nwvmc:0.1.1")
+  implementation("io.github.natswarchuan:spring-nwvmc:0.1.2")
 }
 
 tasks.withType<JavaCompile> {
@@ -301,7 +301,7 @@ tasks.withType<JavaCompile> {
 <dependency>
   <groupId>com.github.NatswarChuan</groupId>
   <artifactId>Spring-NWVMC</artifactId>
-  <version>v0.1.1</version>
+  <version>v0.1.2</version>
 </dependency>`,
           },
         ]}
